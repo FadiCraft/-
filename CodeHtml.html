@@ -500,7 +500,6 @@
       100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
     }
 
-    /* Search Box (TV-Keyboard-Safe: activates input only on click/Enter) */
     .search-box {
       position: relative;
       max-width: 680px;
@@ -529,7 +528,7 @@
       pointer-events: none;
     }
 
-    /* Unified Horizontal Pill Bar for Channels (Mobile, Tablet, Laptop, TV) */
+    /* Unified Horizontal Pill Bar for Channels */
     .cat-bar-wrap {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -1210,7 +1209,7 @@
             </div>
             <div>
               <span class="setting-title" data-i18n="matchTimeTitle">توقيت المباريات</span>
-              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 05:27</span>
+              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 05:43</span>
             </div>
           </div>
         </button>
@@ -1346,7 +1345,7 @@
           catFav: 'المفضلة', loading: 'جاري تحميل البيانات...',
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
           themeTitle: 'المظهر والثيمات', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
-          matchTimeTitle: 'توقيت المباريات', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
+          matchTimeTitle: 'توقيت المباريات (حسب جهازك)', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
           pipTitle: 'النافذة المنبثقة (PiP)', pipDesc: 'تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى',
           clearFavTitle: 'مسح سجل المفضلة', clearFavDesc: 'إزالة جميع القنوات الفضائية المحفوظة',
           resetTitle: 'إعادة الضبط', resetDesc: 'إعادة ضبط التطبيق وحذف الملفات المؤقتة',
@@ -1361,7 +1360,7 @@
           catFav: 'Favorites', loading: 'Loading...',
           settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
           themeTitle: 'Themes', themeDesc: 'Selected theme is saved automatically',
-          matchTimeTitle: 'Match Time Format', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
+          matchTimeTitle: 'Match Time (Local)', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
           pipTitle: 'Picture-in-Picture (PiP)', pipDesc: 'Watch matches in a floating mini window',
           clearFavTitle: 'Clear Favorites', clearFavDesc: 'Remove all saved satellite channels',
           resetTitle: 'Reset App', resetDesc: 'Restore default settings and clear cache',
@@ -1376,7 +1375,7 @@
           catFav: 'Favoris', loading: 'Chargement...',
           settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
           themeTitle: 'Thèmes', themeDesc: 'Thème sauvegardé automatiquement',
-          matchTimeTitle: 'Heure des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
+          matchTimeTitle: 'Heure locale des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
           pipTitle: 'Image dans l’image (PiP)', pipDesc: 'Regardez en mini-fenêtre flottante',
           clearFavTitle: 'Vider les favoris', clearFavDesc: 'Supprimer toutes les chaînes enregistrées',
           resetTitle: 'Réinitialiser', resetDesc: 'Restaurer les paramètres par défaut',
@@ -1406,7 +1405,7 @@
           catFav: 'دڵخوازەکان', loading: 'بارکردن...',
           settingsTitle: 'ڕێکخستنەکان', tzLabel: 'کاتی ناوچە', langTitle: 'زمانی بەرنامە', langDesc: 'بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           themeTitle: 'ڕووکارەکان', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
-          matchTimeTitle: 'کاتی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
+          matchTimeTitle: 'کاتی ناوخۆیی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
           pipTitle: 'پەنجەرەی بچووک (PiP)', pipDesc: 'سەیرکردنی یاری لە پەنجەرەیەکی بچووکدا',
           clearFavTitle: 'سڕینەوەی دڵخوازەکان', clearFavDesc: 'لابردنی هەموو کەناڵە پاشەکەوتکراوەکان',
           resetTitle: 'ڕێکخستنەوە', resetDesc: 'گەڕاندنەوەی ڕێکخستنە سەرەتاییەکان',
@@ -1421,7 +1420,7 @@
           catFav: 'Favoritos', loading: 'Cargando...',
           settingsTitle: 'Ajustes', tzLabel: 'Zona horaria', langTitle: 'Idioma', langDesc: 'Se guarda automáticamente',
           themeTitle: 'Temas', themeDesc: 'El tema elegido se guarda automáticamente',
-          matchTimeTitle: 'Formato de hora', shareTitle: 'Compartir', shareDesc: 'Invita a tus amigos',
+          matchTimeTitle: 'Hora local de partidos', shareTitle: 'Compartir', shareDesc: 'Invita a tus amigos',
           pipTitle: 'Imagen en imagen (PiP)', pipDesc: 'Mira partidos en una ventana flotante',
           clearFavTitle: 'Borrar favoritos', clearFavDesc: 'Eliminar todos los canales guardados',
           resetTitle: 'Restablecer', resetDesc: 'Restaurar ajustes predeterminados',
@@ -1451,11 +1450,14 @@
         prevPage: 'matches',
         matchStatus: 'live',
         matches: [],
-        matchesLoading: true,
+        matchesLoaded: false,
+        matchesLoading: false,
         topics: [],
+        topicsLoaded: false,
         activeTopic: 'hot_now',
         channelsByTopic: {},
         channelsLoading: false,
+        searchResults: null,
         channelQuery: '',
         favorites: loadStore('yacine_fav_channels_v2', []),
         pipEnabled: loadStore('yacine_pip', true),
@@ -1463,6 +1465,10 @@
         lang: loadStore('yacine_lang_v2', 'ar'),
         theme: loadStore('yacine_theme_v2', 'amoled-black')
       };
+
+      let activeChannelCtrl = null;
+      let activeSearchCtrl = null;
+      let searchTimer = null;
 
       function t(key) {
         const dict = I18N[state.lang] || I18N.ar;
@@ -1477,30 +1483,67 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
-      // Smart TV-safe image error handler: tries HTTPS upgrade once if HTTP fails, then shows crisp fallback SVG
+      // Multi-stage Smart TV image error recovery (HTTP <-> HTTPS, then referrerPolicy toggle, then SVG)
       window.__ytvImgErr = function (img) {
+        const stage = Number(img.dataset.errStage || '0');
         const src = img.getAttribute('src') || '';
-        if (src.startsWith('http://') && !img.dataset.retriedHttps) {
-          img.dataset.retriedHttps = '1';
+        if (stage === 0 && src.startsWith('http://')) {
+          img.dataset.errStage = '1';
           img.src = src.replace('http://', 'https://');
+          return;
+        }
+        if (stage <= 1 && img.hasAttribute('referrerpolicy')) {
+          img.dataset.errStage = '2';
+          img.removeAttribute('referrerpolicy');
+          img.src = src;
           return;
         }
         img.style.display = 'none';
         if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
       };
 
-      async function fetchWithFallback(endpoint) {
+      // Convert Istanbul (UTC+03:00) match time to the user's device local timezone
+      function formatMatchLocalTime(timeStr) {
+        if (!timeStr) return '--:--';
+        const m = String(timeStr).match(/(\d{1,2}):(\d{2})/);
+        if (!m) return timeStr;
+        const hh = m[1].padStart(2, '0');
+        const mm = m[2].padStart(2, '0');
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const istanbulDate = new Date(`${yyyy}-${mo}-${dd}T${hh}:${mm}:00+03:00`);
+        if (isNaN(istanbulDate.getTime())) return `${hh}:${mm}`;
+        return istanbulDate.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: state.hour12 });
+      }
+
+      function getLocalGmtOffsetString() {
+        const offsetMin = -new Date().getTimezoneOffset();
+        const sign = offsetMin >= 0 ? '+' : '-';
+        const abs = Math.abs(offsetMin);
+        const h = String(Math.floor(abs / 60)).padStart(2, '0');
+        const m = String(abs % 60).padStart(2, '0');
+        return `GMT${sign}${h}:${m}`;
+      }
+
+      async function fetchWithFallback(endpoint, externalSignal) {
         for (const base of API_BASES) {
+          if (externalSignal && externalSignal.aborted) return null;
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 6500);
+          const onAbort = () => controller.abort();
+          if (externalSignal) externalSignal.addEventListener('abort', onAbort, { once: true });
           try {
             const res = await fetch(`${base}${endpoint}`, { signal: controller.signal });
             clearTimeout(timer);
             if (!res.ok) continue;
             const data = await res.json();
-            if (Array.isArray(data) && data.length > 0) return data;
+            if (Array.isArray(data)) return data;
           } catch (err) {
             clearTimeout(timer);
+          } finally {
+            if (externalSignal) externalSignal.removeEventListener('abort', onAbort);
           }
         }
         return null;
@@ -1513,40 +1556,82 @@
         return 'upcoming';
       }
 
-      async function loadMatches() {
+      async function ensureMatchesLoaded() {
+        if (state.matchesLoaded) return renderMatches();
         state.matchesLoading = true;
         renderMatches();
         const data = await fetchWithFallback('/mach');
         state.matchesLoading = false;
-        state.matches = data || FALLBACK_MATCHES;
+        state.matchesLoaded = true;
+        state.matches = (data && data.length) ? data : FALLBACK_MATCHES;
         const hasLive = state.matches.some(m => normalizeMatchStatus(m.status) === 'live');
         if (!hasLive && state.matchStatus === 'live') {
           state.matchStatus = 'upcoming';
           document.querySelectorAll('[data-mstatus]').forEach(b => b.classList.toggle('active', b.dataset.mstatus === 'upcoming'));
         }
-        renderMatches();
+        if (state.page === 'matches') renderMatches();
       }
 
-      async function loadTopicsAndChannels() {
-        const topics = await fetchWithFallback('/get-all-topics');
-        state.topics = topics || FALLBACK_TOPICS;
-        if (state.topics.length && state.activeTopic !== 'fav' && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
-          state.activeTopic = state.topics[0].id_topic;
+      async function ensureChannelsLoaded() {
+        if (!state.topicsLoaded) {
+          const topics = await fetchWithFallback('/get-all-topics');
+          state.topics = (topics && topics.length) ? topics : FALLBACK_TOPICS;
+          state.topicsLoaded = true;
+          if (state.topics.length && state.activeTopic !== 'fav' && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
+            state.activeTopic = state.topics[0].id_topic;
+          }
+          renderChannelCats();
         }
-        renderChannelCats();
-        await loadChannelsForTopic(state.activeTopic);
+        if (state.page === 'channels') {
+          await loadChannelsForTopic(state.activeTopic);
+        }
       }
 
       async function loadChannelsForTopic(topicId) {
+        if (state.searchResults !== null) return renderChannels();
         if (topicId === 'fav') return renderChannels();
         if (state.channelsByTopic[topicId]) return renderChannels();
 
+        if (activeChannelCtrl) activeChannelCtrl.abort();
+        activeChannelCtrl = new AbortController();
+
         state.channelsLoading = true;
         renderChannels();
-        const list = await fetchWithFallback(`/channels?topic=${encodeURIComponent(topicId)}`);
+        const list = await fetchWithFallback(`/channels?topic=${encodeURIComponent(topicId)}`, activeChannelCtrl.signal);
+        if (activeChannelCtrl.signal.aborted) return;
+
         state.channelsLoading = false;
         state.channelsByTopic[topicId] = list || (topicId === 'hot_now' ? FALLBACK_CHANNELS : []);
+        if (state.page === 'channels') renderChannels();
+      }
+
+      async function runChannelSearch(q) {
+        const trimmed = q.trim();
+        if (!trimmed) {
+          if (activeSearchCtrl) activeSearchCtrl.abort();
+          state.searchResults = null;
+          state.channelsLoading = false;
+          return loadChannelsForTopic(state.activeTopic);
+        }
+
+        if (activeSearchCtrl) activeSearchCtrl.abort();
+        activeSearchCtrl = new AbortController();
+        state.channelsLoading = true;
         renderChannels();
+
+        const res = await fetchWithFallback(`/search?q=${encodeURIComponent(trimmed)}`, activeSearchCtrl.signal);
+        if (activeSearchCtrl.signal.aborted) return;
+
+        state.channelsLoading = false;
+        if (res !== null) {
+          state.searchResults = res;
+        } else {
+          // Local fallback across loaded channels if offline
+          const allLoaded = Object.values(state.channelsByTopic).flat();
+          const low = trimmed.toLowerCase();
+          state.searchResults = allLoaded.filter(c => (c.name || '').toLowerCase().includes(low));
+        }
+        if (state.page === 'channels') renderChannels();
       }
 
       function applyTheme(themeId) {
@@ -1573,9 +1658,11 @@
 
         updateSettingsClock();
         renderThemesGrid();
-        renderMatches();
-        renderChannelCats();
-        renderChannels();
+        if (state.page === 'matches') renderMatches();
+        if (state.page === 'channels') {
+          renderChannelCats();
+          renderChannels();
+        }
       }
 
       function renderThemesGrid() {
@@ -1590,12 +1677,14 @@
       }
 
       function teamLogoHtml(url, alt) {
-        const fallbackSvg = `<svg class="mono-icon" style="${url ? 'display:none;' : ''}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>`;
-        const imgTag = url ? `<img class="team-logo-img" src="${url}" alt="${alt}" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+        const cleanUrl = (url || '').trim();
+        const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>`;
+        const imgTag = cleanUrl ? `<img class="team-logo-img" src="${cleanUrl}" alt="${alt}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
         return `<span class="team-logo-wrap">${imgTag}${fallbackSvg}</span>`;
       }
 
       function renderMatches() {
+        if (state.page !== 'matches') return;
         const grid = document.getElementById('matchesGrid');
         if (state.matchesLoading) {
           grid.innerHTML = `<div class="empty-state">${t('loading')}</div>`;
@@ -1612,19 +1701,20 @@
           const norm = normalizeMatchStatus(m.status);
           let statusBadge = '';
           const cleanScore = (m.score && m.score.trim() !== '-' && m.score.trim() !== '') ? m.score : '';
-          let centerTop = cleanScore || m.time || '--:--';
+          const localTime = formatMatchLocalTime(m.time);
+          let centerTop = cleanScore || localTime;
 
           if (norm === 'live') {
             statusBadge = `<span class="state-pill state-live"><span class="live-dot"></span> ${m.status || t('live')}</span>`;
           } else if (norm === 'upcoming') {
-            centerTop = m.time || '--:--';
+            centerTop = localTime;
             statusBadge = `<span class="state-pill state-upcoming">${m.status || t('upcoming')}</span>`;
           } else {
             statusBadge = `<span class="state-pill state-done">${m.status || t('done')}</span>`;
           }
 
           return `
-            <button class="match-card anim-card" style="animation-delay:${idx * 25}ms" data-focusable="true" data-open-match="${idx}">
+            <button class="match-card anim-card" style="animation-delay:${idx * 20}ms" data-focusable="true" data-open-match="${idx}">
               <div class="match-head">
                 ${statusBadge}
                 <span class="channel-badge">
@@ -1651,7 +1741,6 @@
         }).join('');
       }
 
-      // Favorites FIRST in the horizontal categories bar
       function renderChannelCats() {
         const pills = [
           { id: 'fav', label: `★ ${t('catFav')}` },
@@ -1663,6 +1752,7 @@
       }
 
       function renderChannels() {
+        if (state.page !== 'channels') return;
         const grid = document.getElementById('channelsGrid');
         if (state.channelsLoading) {
           grid.innerHTML = `<div class="empty-state">${t('loading')}</div>`;
@@ -1670,27 +1760,27 @@
         }
 
         let list = [];
-        if (state.activeTopic === 'fav') {
+        if (state.searchResults !== null) {
+          list = state.searchResults;
+        } else if (state.activeTopic === 'fav') {
           list = state.favorites;
         } else {
           list = state.channelsByTopic[state.activeTopic] || [];
         }
 
-        const q = state.channelQuery.trim().toLowerCase();
-        const filtered = q ? list.filter(c => (c.name || '').toLowerCase().includes(q)) : list;
-
-        if (!filtered.length) {
+        if (!list.length) {
           grid.innerHTML = `<div class="empty-state">${t('emptyChannels')}</div>`;
           return;
         }
 
-        grid.innerHTML = filtered.map((c, idx) => {
+        grid.innerHTML = list.map((c, idx) => {
           const isFav = state.favorites.some(f => f.id_live === c.id_live);
-          const fallbackSvg = `<svg class="mono-icon" style="${c.img_url ? 'display:none;' : ''}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
-          const imgTag = c.img_url ? `<img class="channel-logo-img" src="${c.img_url}" alt="${c.name}" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+          const cleanUrl = (c.img_url || '').trim();
+          const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
+          const imgTag = cleanUrl ? `<img class="channel-logo-img" src="${cleanUrl}" alt="${c.name}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
 
           return `
-            <div class="channel-cube anim-card" style="animation-delay:${idx * 18}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
+            <div class="channel-cube anim-card" style="animation-delay:${idx * 15}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
               <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id_live}" aria-label="تفضيل ${c.name}" title="مفضلة">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
@@ -1703,10 +1793,11 @@
 
       function updateSettingsClock() {
         const now = new Date();
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Istanbul';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+        const gmt = getLocalGmtOffsetString();
         document.getElementById('timezonePill').textContent = `${t('tzLabel')}: (${tz})`;
         const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: state.hour12 });
-        document.getElementById('liveClockDesc').textContent = `GMT+03:00 | ${timeStr}`;
+        document.getElementById('liveClockDesc').textContent = `${gmt} | ${timeStr}`;
       }
 
       function syncPipUI() {
@@ -1716,6 +1807,7 @@
         btn.setAttribute('aria-checked', String(state.pipEnabled));
       }
 
+      // Smart Page Switcher: frees DOM of hidden pages & lazy-loads only active page
       function switchPage(page) {
         if (page !== 'settings') state.prevPage = page;
         state.page = page;
@@ -1726,11 +1818,23 @@
         document.getElementById('page-matches').classList.toggle('hidden', page !== 'matches');
         document.getElementById('page-channels').classList.toggle('hidden', page !== 'channels');
         document.getElementById('page-settings').classList.toggle('hidden', page !== 'settings');
+
+        // Unload hidden grids to free memory on Smart TVs / low-end phones
+        if (page !== 'matches') document.getElementById('matchesGrid').innerHTML = '';
+        if (page !== 'channels') {
+          if (activeChannelCtrl) activeChannelCtrl.abort();
+          if (activeSearchCtrl) activeSearchCtrl.abort();
+          document.getElementById('channelsGrid').innerHTML = '';
+        }
+
+        if (page === 'matches') ensureMatchesLoaded();
+        if (page === 'channels') ensureChannelsLoaded();
         if (page === 'settings') updateSettingsClock();
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Click Handling (Preserving Focus on Category Selection — No Refresh/Reset!)
+      // Click Handling
       document.addEventListener('click', (e) => {
         const themeBtn = e.target.closest('[data-pick-theme]');
         if (themeBtn) return applyTheme(themeBtn.dataset.pickTheme);
@@ -1743,8 +1847,8 @@
           if (idx > -1) {
             state.favorites.splice(idx, 1);
           } else {
-            const currentList = state.channelsByTopic[state.activeTopic] || [];
-            const chObj = currentList.find(c => c.id_live === id);
+            const sourceList = state.searchResults || state.channelsByTopic[state.activeTopic] || [];
+            const chObj = sourceList.find(c => c.id_live === id);
             if (chObj) state.favorites.push(chObj);
           }
           saveStore('yacine_fav_channels_v2', state.favorites);
@@ -1766,6 +1870,9 @@
         const ccatBtn = e.target.closest('[data-ccat]');
         if (ccatBtn) {
           state.activeTopic = ccatBtn.dataset.ccat;
+          state.searchResults = null;
+          searchInput.value = '';
+          state.channelQuery = '';
           document.querySelectorAll('#channelCats .cat-pill').forEach(p => {
             p.classList.toggle('active', p.dataset.ccat === state.activeTopic);
           });
@@ -1786,13 +1893,13 @@
         const chCube = e.target.closest('[data-open-channel]');
         if (chCube) {
           const id = chCube.dataset.openChannel;
-          const list = state.activeTopic === 'fav' ? state.favorites : (state.channelsByTopic[state.activeTopic] || []);
+          const list = state.searchResults || (state.activeTopic === 'fav' ? state.favorites : (state.channelsByTopic[state.activeTopic] || []));
           const ch = list.find(c => c.id_live === id);
           if (ch) showToast(ch.name);
         }
       });
 
-      // TV-Keyboard-Safe Search Input: unlock readonly only on intentional click or Enter
+      // TV-Keyboard-Safe Search Input + Debounced /search?q= API
       const searchInput = document.getElementById('channelSearchInput');
       searchInput.addEventListener('click', () => {
         searchInput.removeAttribute('readonly');
@@ -1803,7 +1910,8 @@
       });
       searchInput.addEventListener('input', (e) => {
         state.channelQuery = e.target.value;
-        renderChannels();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => runChannelSearch(state.channelQuery), 320);
       });
 
       document.getElementById('langSelect').addEventListener('change', (e) => {
@@ -1946,12 +2054,11 @@
         }
       });
 
-      // Init
+      // Init: Only load Matches on startup (Channels lazy-load when opened)
       applyTheme(state.theme);
       applyLanguage(state.lang);
       syncPipUI();
-      loadMatches();
-      loadTopicsAndChannels();
+      ensureMatchesLoaded();
     })();
   </script>
 </body>
