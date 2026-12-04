@@ -9,6 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
+      /* Default Primary Theme: AMOLED Black + Yacine Red */
+      --bg-base: #070709;
+      --bg-surface: #111115;
+      --bg-card: #16161b;
+      --bg-card-2: #121216;
+      --bg-card-hover: #1f1f27;
+      --bg-header: rgba(12, 12, 16, 0.96);
+      --accent: #ef4444;
+      --accent-mid: #dc2626;
+      --accent-dark: #991b1b;
+      --accent-glow: rgba(239, 68, 68, 0.38);
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(239, 68, 68, 0.55);
+      --emerald: #34d399;
+      --icon-gray: #9ca3af;
+      --text-main: #ffffff;
+      --text-muted: #e2e8f0;
+      --text-dim: #94a3b8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --nav-height: 64px;
+      --bottom-nav-height: 60px;
+      --ease-120: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body[data-theme="yacine-red"] {
       --bg-base: #180606;
       --bg-surface: #250a0a;
       --bg-card: #330e0e;
@@ -20,33 +48,7 @@
       --accent-dark: #7d0b0b;
       --accent-glow: rgba(230, 36, 36, 0.45);
       --accent-soft: rgba(230, 36, 36, 0.22);
-      --border-subtle: rgba(255, 255, 255, 0.13);
       --border-strong: rgba(255, 115, 115, 0.6);
-      --emerald: #34d399;
-      --text-main: #ffffff;
-      --text-muted: #f1f5f9;
-      --text-dim: #cbd5e1;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --nav-height: 64px;
-      --bottom-nav-height: 60px;
-      --ease-120: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* 7 Popular Themes */
-    body[data-theme="amoled-black"] {
-      --bg-base: #000000;
-      --bg-surface: #0b0b0e;
-      --bg-card: #141418;
-      --bg-card-2: #0a0a0d;
-      --bg-card-hover: #1e1e24;
-      --bg-header: rgba(8, 8, 10, 0.96);
-      --accent: #ef4444;
-      --accent-mid: #b91c1c;
-      --accent-dark: #7f1d1d;
-      --accent-glow: rgba(239, 68, 68, 0.45);
-      --accent-soft: rgba(239, 68, 68, 0.18);
     }
 
     body[data-theme="royal-gold"] {
@@ -60,7 +62,7 @@
       --accent-mid: #d4af37;
       --accent-dark: #967213;
       --accent-glow: rgba(212, 175, 55, 0.42);
-      --accent-soft: rgba(212, 175, 55, 0.2);
+      --accent-soft: rgba(212, 175, 55, 0.18);
       --border-strong: rgba(244, 211, 108, 0.6);
     }
 
@@ -75,7 +77,7 @@
       --accent-mid: #059669;
       --accent-dark: #065f46;
       --accent-glow: rgba(16, 185, 129, 0.42);
-      --accent-soft: rgba(16, 185, 129, 0.2);
+      --accent-soft: rgba(16, 185, 129, 0.18);
       --border-strong: rgba(52, 211, 153, 0.58);
     }
 
@@ -90,7 +92,7 @@
       --accent-mid: #2563eb;
       --accent-dark: #1e40af;
       --accent-glow: rgba(59, 130, 246, 0.44);
-      --accent-soft: rgba(59, 130, 246, 0.22);
+      --accent-soft: rgba(59, 130, 246, 0.2);
       --border-strong: rgba(96, 165, 250, 0.6);
     }
 
@@ -105,7 +107,7 @@
       --accent-mid: #9333ea;
       --accent-dark: #6b21a8;
       --accent-glow: rgba(168, 85, 247, 0.45);
-      --accent-soft: rgba(168, 85, 247, 0.22);
+      --accent-soft: rgba(168, 85, 247, 0.2);
       --border-strong: rgba(192, 132, 252, 0.6);
     }
 
@@ -120,9 +122,10 @@
       --accent-mid: #b81414;
       --accent-dark: #991b1b;
       --accent-glow: rgba(220, 38, 38, 0.28);
-      --accent-soft: rgba(220, 38, 38, 0.12);
+      --accent-soft: rgba(220, 38, 38, 0.1);
       --border-subtle: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(220, 38, 38, 0.55);
+      --icon-gray: #64748b;
       --text-main: #0f172a;
       --text-muted: #1e293b;
       --text-dim: #475569;
@@ -143,8 +146,7 @@
       font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 95% 55% at 50% -10%, var(--accent-soft), transparent 70%),
-        radial-gradient(circle at 15% 88%, var(--accent-soft), transparent 55%);
+        radial-gradient(ellipse 90% 50% at 50% -10%, var(--accent-soft), transparent 70%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
@@ -159,6 +161,11 @@
       }
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     button {
       font-family: inherit;
       cursor: pointer;
@@ -171,6 +178,11 @@
     input, select {
       font-family: inherit;
       color: var(--text-main);
+    }
+
+    .mono-icon {
+      color: var(--icon-gray);
+      flex-shrink: 0;
     }
 
     /* Lightweight 120fps GPU Animations */
@@ -198,24 +210,25 @@
     }
 
     /* 120fps GPU-Accelerated Focus & Active States */
-    [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .theme-chip, .bottom-nav-btn {
+    [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .theme-chip, .ad-banner, .bottom-nav-btn {
       will-change: transform;
       transition: transform 0.15s var(--ease-120), background-color 0.15s var(--ease-120), border-color 0.15s var(--ease-120), box-shadow 0.15s var(--ease-120);
     }
 
-    [data-focusable]:active, .match-card:active, .channel-cube:active, .setting-row:active {
-      transform: scale3d(0.97, 0.97, 1);
+    [data-focusable]:active, .match-card:active, .channel-cube:active, .setting-row:active, .ad-banner:active {
+      transform: scale3d(0.98, 0.98, 1);
     }
 
     [data-focusable]:focus,
     [data-focusable]:focus-visible,
     button:focus-visible,
+    a:focus-visible,
     input:focus-visible,
     select:focus-visible {
       outline: 3px solid var(--text-main);
       outline-offset: 2px;
       box-shadow: 0 0 0 6px var(--accent-glow), 0 10px 24px rgba(0, 0, 0, 0.45);
-      transform: translate3d(0, -2px, 0) scale3d(1.02, 1.02, 1);
+      transform: translate3d(0, -2px, 0) scale3d(1.015, 1.015, 1);
       z-index: 5;
     }
 
@@ -281,7 +294,7 @@
     .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       padding: 8px 18px;
       border-radius: 9px;
       font-size: 0.9rem;
@@ -300,7 +313,12 @@
       box-shadow: 0 4px 14px var(--accent-glow);
     }
 
+    .nav-btn.active .mono-icon {
+      color: #ffffff;
+    }
+
     body[data-theme="royal-gold"] .nav-btn.active,
+    body[data-theme="royal-gold"] .nav-btn.active .mono-icon,
     body[data-theme="royal-gold"] .status-tab.active,
     body[data-theme="royal-gold"] .cat-pill.active {
       color: #080a0f;
@@ -314,7 +332,7 @@
       border: 1px solid var(--border-subtle);
       display: grid;
       place-items: center;
-      color: var(--text-main);
+      color: var(--icon-gray);
     }
 
     .settings-icon-btn:hover,
@@ -331,21 +349,27 @@
       padding: 14px clamp(12px, 3vw, 32px);
     }
 
-    /* Top Ad Banner Space (Compact & Proportional) */
+    /* Clickable Telegram Ad Banner */
     .ad-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(110deg, var(--bg-card-2) 0%, var(--accent-dark) 50%, var(--bg-card-2) 100%);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(110deg, var(--bg-card) 0%, var(--accent-dark) 50%, var(--bg-card) 100%);
+      border: 1px solid var(--border-strong);
       border-radius: 14px;
       padding: 10px 16px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       min-height: 54px;
       color: #ffffff;
+      cursor: pointer;
+    }
+
+    .ad-banner:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 8px 22px var(--accent-glow);
     }
 
     .ad-banner::after {
@@ -353,26 +377,41 @@
       position: absolute;
       inset: 0;
       width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
       animation: shimmerSweep 3.8s infinite linear;
       pointer-events: none;
     }
 
+    .ad-left-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .ad-tag {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 7px;
       background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       flex-shrink: 0;
     }
 
     .ad-text {
       font-size: clamp(0.8rem, 1.5vw, 0.92rem);
       font-weight: 800;
-      text-align: center;
-      flex: 1;
+    }
+
+    .ad-cta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
     }
 
     /* Matches Section Scenic Stage */
@@ -391,7 +430,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       border: 1px solid var(--border-subtle);
       padding: 5px;
       border-radius: 14px;
@@ -469,7 +508,7 @@
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--accent);
+      color: var(--icon-gray);
       pointer-events: none;
     }
 
@@ -519,7 +558,7 @@
       box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    /* Distinct Background Pattern 1: Match Cards (Stadium Pitch Lines + Floodlight) */
+    /* Distinct Background Pattern 1: Match Cards (Stadium Pitch Lines) */
     .matches-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -537,7 +576,7 @@
       background-color: var(--bg-card);
       background-image:
         radial-gradient(circle at 50% 110%, var(--accent-soft), transparent 65%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Ccircle cx='110' cy='60' r='28' fill='none' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Cline x1='110' y1='0' x2='110' y2='120' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Crect x='2' y='2' width='216' height='116' rx='12' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1.5'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Ccircle cx='110' cy='60' r='28' fill='none' stroke='rgba(156,163,175,0.08)' stroke-width='1.5'/%3E%3Cline x1='110' y1='0' x2='110' y2='120' stroke='rgba(156,163,175,0.08)' stroke-width='1.5'/%3E%3Crect x='2' y='2' width='216' height='116' rx='12' fill='none' stroke='rgba(156,163,175,0.05)' stroke-width='1.5'/%3E%3C/svg%3E");
       background-size: cover, 100% 100%;
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -546,7 +585,7 @@
       flex-direction: column;
       gap: 12px;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
       width: 100%;
     }
 
@@ -582,16 +621,19 @@
     }
 
     .state-upcoming {
-      background: rgba(128, 128, 128, 0.22);
+      background: rgba(128, 128, 128, 0.2);
       color: var(--text-main);
     }
 
     .state-done {
-      background: rgba(52, 211, 153, 0.2);
+      background: rgba(52, 211, 153, 0.18);
       color: var(--emerald);
     }
 
     .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background: rgba(128, 128, 128, 0.14);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
@@ -638,10 +680,13 @@
     }
 
     .league-center-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 0.74rem;
       font-weight: 800;
       color: var(--text-muted);
-      background: var(--accent-soft);
+      background: rgba(128, 128, 128, 0.14);
       border: 1px solid var(--border-subtle);
       padding: 2px 9px;
       border-radius: 999px;
@@ -673,7 +718,7 @@
       background-color: var(--bg-card-2);
       background-image:
         radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 55%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='120' cy='20' r='34' fill='none' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='58' fill='none' stroke='rgba(255,255,255,0.035)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='82' fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='1.5'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='120' cy='20' r='34' fill='none' stroke='rgba(156,163,175,0.08)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='58' fill='none' stroke='rgba(156,163,175,0.05)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='82' fill='none' stroke='rgba(156,163,175,0.035)' stroke-width='1.5'/%3E%3C/svg%3E");
       background-size: cover, 100% 100%;
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -694,19 +739,16 @@
       background-color: var(--bg-card-hover);
     }
 
-    .channel-img-badge {
-      width: 58px;
-      height: 58px;
+    /* Monochrome Gray Uniform Channel Icon */
+    .channel-mono-badge {
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
+      background: rgba(156, 163, 175, 0.14);
+      border: 1px solid rgba(156, 163, 175, 0.28);
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 0.88rem;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px;
-      line-height: 1.15;
+      color: var(--icon-gray);
     }
 
     .channel-cube-name {
@@ -722,18 +764,17 @@
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(128, 128, 128, 0.18);
+      border: 1px solid rgba(156, 163, 175, 0.25);
       display: grid;
       place-items: center;
-      font-size: 0.88rem;
-      color: var(--text-dim);
+      color: var(--icon-gray);
     }
 
     .fav-star-btn.is-fav {
-      color: #fbbf24;
-      border-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.2);
+      color: #ffffff;
+      border-color: var(--accent);
+      background: var(--accent-mid);
     }
 
     /* Settings Page */
@@ -814,10 +855,11 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: rgba(128, 128, 128, 0.14);
+      background: rgba(156, 163, 175, 0.14);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      color: var(--icon-gray);
     }
 
     .setting-title {
@@ -852,7 +894,7 @@
 
     .themes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -865,7 +907,7 @@
       border-radius: 11px;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-subtle);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
     }
 
@@ -875,8 +917,8 @@
     }
 
     .theme-swatch {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.6);
       flex-shrink: 0;
@@ -955,10 +997,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--text-dim);
+      color: var(--icon-gray);
     }
 
     .bottom-nav-btn.active {
@@ -1010,7 +1052,7 @@
     }
   </style>
 </head>
-<body data-theme="yacine-red">
+<body data-theme="amoled-black">
   <!-- Header -->
   <header class="topbar">
     <div class="brand">
@@ -1022,8 +1064,14 @@
     </div>
 
     <nav class="desktop-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-focusable="true" data-page="matches" id="navMatches">⚽ <span data-i18n="matches">المباريات</span></button>
-      <button class="nav-btn" data-focusable="true" data-page="channels" id="navChannels">📡 <span data-i18n="channels">القنوات الفضائية</span></button>
+      <button class="nav-btn active" data-focusable="true" data-page="matches" id="navMatches">
+        <svg class="mono-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6l4 4-1.5 5h-5L8 10z"/></svg>
+        <span data-i18n="matches">المباريات</span>
+      </button>
+      <button class="nav-btn" data-focusable="true" data-page="channels" id="navChannels">
+        <svg class="mono-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
+        <span data-i18n="channels">القنوات الفضائية</span>
+      </button>
     </nav>
 
     <button class="settings-icon-btn" data-focusable="true" data-page="settings" aria-label="الإعدادات" title="الإعدادات">
@@ -1032,12 +1080,14 @@
   </header>
 
   <main class="container">
-    <!-- Top Ad Banner Space -->
-    <div id="adBanner" class="ad-banner">
-      <span class="ad-tag" data-i18n="adTag">إعلان</span>
-      <span class="ad-text" data-i18n="adText">مساحة إعلانية مميزة • ياسين تيفي بلس (Yacine TV PLUS)</span>
-      <span class="ad-tag">728×90</span>
-    </div>
+    <!-- Clickable Top Telegram Ad Banner -->
+    <a id="adBanner" class="ad-banner" href="https://t.me/Yacinetv_plus" target="_blank" rel="noopener noreferrer" data-focusable="true">
+      <div class="ad-left-group">
+        <svg class="mono-icon" style="color:#fff;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span class="ad-text" data-i18n="adText">انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث التحديثات • @Yacinetv_plus</span>
+      </div>
+      <span class="ad-cta" data-i18n="adCta">انضم الآن</span>
+    </a>
 
     <!-- SECTION 1: MATCHES -->
     <section id="page-matches" class="matches-stage anim-view">
@@ -1072,32 +1122,35 @@
 
         <div class="tz-pill" id="timezonePill">المنطقة الزمنية: (Europe/Istanbul)</div>
 
-        <!-- Language Switcher -->
+        <!-- Language Switcher (6 Languages) -->
         <div class="setting-row">
           <div class="setting-left">
-            <div class="setting-icon">🌐</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
             <div>
               <span class="setting-title" data-i18n="langTitle">لغة التطبيق</span>
               <span class="setting-desc" data-i18n="langDesc">اختر اللغة المفضلة ويتم حفظها تلقائياً</span>
             </div>
           </div>
           <select id="langSelect" class="setting-select" data-focusable="true" aria-label="اختيار اللغة">
-            <option value="ar">العربية (الأساسية)</option>
+            <option value="ar">العربية</option>
             <option value="en">English</option>
             <option value="fr">Français</option>
-            <option value="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ (الأمازيغية)</option>
-            <option value="ku">کوردی (الكردية)</option>
-            <option value="ur">اردو (الأردية)</option>
-            <option value="en_simple">Simple English (الخليج)</option>
+            <option value="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ</option>
+            <option value="ku">کوردی</option>
+            <option value="es">Español</option>
           </select>
         </div>
 
         <!-- 7 Themes Switcher -->
         <div class="themes-box">
           <div class="setting-left">
-            <div class="setting-icon">🎨</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </div>
             <div>
-              <span class="setting-title" data-i18n="themeTitle">المظهر والثيمات (7 ثيمات)</span>
+              <span class="setting-title" data-i18n="themeTitle">المظهر والثيمات</span>
               <span class="setting-desc" data-i18n="themeDesc">يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح</span>
             </div>
           </div>
@@ -1106,10 +1159,12 @@
 
         <button class="setting-row" data-focusable="true" id="settingTimeBtn">
           <div class="setting-left">
-            <div class="setting-icon">🗓️</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
             <div>
               <span class="setting-title" data-i18n="matchTimeTitle">توقيت المباريات</span>
-              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 04:42</span>
+              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 04:58</span>
             </div>
           </div>
         </button>
@@ -1117,7 +1172,7 @@
         <button class="setting-row" data-focusable="true" id="settingShareBtn">
           <div class="setting-left">
             <div class="setting-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
             </div>
             <div>
               <span class="setting-title" data-i18n="shareTitle">مشاركة التطبيق</span>
@@ -1129,7 +1184,7 @@
         <button class="setting-row" data-focusable="true" id="settingPipBtn" role="switch" aria-checked="true">
           <div class="setting-left">
             <div class="setting-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="10" width="7" height="5" rx="1" fill="currentColor"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="10" width="7" height="5" rx="1" fill="currentColor"/></svg>
             </div>
             <div>
               <span class="setting-title" data-i18n="pipTitle">النافذة المنبثقة (PiP)</span>
@@ -1141,7 +1196,9 @@
 
         <button class="setting-row" data-focusable="true" id="settingClearFavBtn">
           <div class="setting-left">
-            <div class="setting-icon">🗑️</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
             <div>
               <span class="setting-title" data-i18n="clearFavTitle">مسح سجل المفضلة</span>
               <span class="setting-desc" data-i18n="clearFavDesc">إزالة جميع القنوات الفضائية المحفوظة</span>
@@ -1151,7 +1208,9 @@
 
         <button class="setting-row" data-focusable="true" id="settingResetBtn">
           <div class="setting-left">
-            <div class="setting-icon">✨</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
             <div>
               <span class="setting-title" data-i18n="resetTitle">إعادة الضبط</span>
               <span class="setting-desc" data-i18n="resetDesc">إعادة ضبط التطبيق وحذف الملفات المؤقتة</span>
@@ -1163,7 +1222,9 @@
 
         <button class="setting-row" data-focusable="true" id="settingInstaBtn">
           <div class="setting-left">
-            <div class="setting-icon">📣</div>
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </div>
             <div>
               <span class="setting-title" data-i18n="instaTitle">انستغرام للإعلانات</span>
               <span class="setting-desc" data-i18n="instaDesc">تواصل معنا للحجز والإعلانات التجارية</span>
@@ -1174,18 +1235,18 @@
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (Monochrome Gray Icons) -->
   <nav class="bottom-nav" aria-label="التنقل السفلي">
     <button class="bottom-nav-btn active" data-page="matches">
-      <span>⚽</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6l4 4-1.5 5h-5L8 10z"/></svg>
       <span data-i18n="matches">المباريات</span>
     </button>
     <button class="bottom-nav-btn" data-page="channels">
-      <span>📡</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
       <span data-i18n="channelsShort">القنوات</span>
     </button>
     <button class="bottom-nav-btn" data-page="settings">
-      <span>⚙️</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span data-i18n="settingsTitle">الإعدادات</span>
     </button>
   </nav>
@@ -1197,146 +1258,138 @@
       'use strict';
 
       const MATCHES = [
-        { id: 'm_live_1', status: 'live', minute: '64\'', score: '2 - 1', time: '20:30', home: 'النصر', away: 'القادسية', homeColor: '#eab308', awayColor: '#dc2626', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_live_2', status: 'live', minute: '38\'', score: '1 - 1', time: '18:15', home: 'الأهلي', away: 'الفيصلي', homeColor: '#059669', awayColor: '#9f1239', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_live_3', status: 'live', minute: '72\'', score: '3 - 1', time: '22:30', home: 'بايرن ميونخ', away: 'بادربورن', homeColor: '#b91c1c', awayColor: '#1d4ed8', league: 'الدوري الألماني', channel: 'beIN SPORTS 3' },
-        { id: 'm_live_4', status: 'live', minute: '21\'', score: '0 - 0', time: '23:00', home: 'ديبورتيفو ألافيس', away: 'إسبانيول', homeColor: '#1d4ed8', awayColor: '#0284c7', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
-        { id: 'm_up_1', status: 'upcoming', score: '', time: '15:30', home: 'تشيلسي', away: 'ليفربول', homeColor: '#1d4ed8', awayColor: '#dc2626', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_up_2', status: 'upcoming', score: '', time: '18:00', home: 'مانشستر يونايتد', away: 'كوفنتري سيتي', homeColor: '#dc2626', awayColor: '#0284c7', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 2' },
-        { id: 'm_up_3', status: 'upcoming', score: '', time: '23:00', home: 'برينتفورد', away: 'مانشستر سيتي', homeColor: '#b91c1c', awayColor: '#38bdf8', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_up_4', status: 'upcoming', score: '', time: '23:00', home: 'برشلونة', away: 'سيلتا فيغو', homeColor: '#1e3a8a', awayColor: '#38bdf8', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
-        { id: 'm_done_1', status: 'done', score: '3 - 0', time: 'انتهت', home: 'الهلال', away: 'الدرعية', homeColor: '#1d4ed8', awayColor: '#991b1b', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_done_2', status: 'done', score: '1 - 1', time: 'انتهت', home: 'توتنهام هوتسبير', away: 'فولهام', homeColor: '#0f172a', awayColor: '#475569', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_done_3', status: 'done', score: '1 - 0', time: 'انتهت', home: 'الشباب', away: 'الاتفاق', homeColor: '#1f2937', awayColor: '#10b981', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_done_4', status: 'done', score: '2 - 1', time: 'انتهت', home: 'التعاون', away: 'أبها', homeColor: '#eab308', awayColor: '#dc2626', league: 'الدوري السعودي للمحترفين', channel: 'SSC 2 HD' }
+        { id: 'm_live_1', status: 'live', minute: '64\'', score: '2 - 1', time: '20:30', home: 'النصر', away: 'القادسية', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_live_2', status: 'live', minute: '38\'', score: '1 - 1', time: '18:15', home: 'الأهلي', away: 'الفيصلي', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_live_3', status: 'live', minute: '72\'', score: '3 - 1', time: '22:30', home: 'بايرن ميونخ', away: 'بادربورن', league: 'الدوري الألماني', channel: 'beIN SPORTS 3' },
+        { id: 'm_live_4', status: 'live', minute: '21\'', score: '0 - 0', time: '23:00', home: 'ديبورتيفو ألافيس', away: 'إسبانيول', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
+        { id: 'm_up_1', status: 'upcoming', score: '', time: '15:30', home: 'تشيلسي', away: 'ليفربول', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_up_2', status: 'upcoming', score: '', time: '18:00', home: 'مانشستر يونايتد', away: 'كوفنتري سيتي', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 2' },
+        { id: 'm_up_3', status: 'upcoming', score: '', time: '23:00', home: 'برينتفورد', away: 'مانشستر سيتي', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_up_4', status: 'upcoming', score: '', time: '23:00', home: 'برشلونة', away: 'سيلتا فيغو', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
+        { id: 'm_done_1', status: 'done', score: '3 - 0', time: 'انتهت', home: 'الهلال', away: 'الدرعية', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_done_2', status: 'done', score: '1 - 1', time: 'انتهت', home: 'توتنهام هوتسبير', away: 'فولهام', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_done_3', status: 'done', score: '1 - 0', time: 'انتهت', home: 'الشباب', away: 'الاتفاق', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_done_4', status: 'done', score: '2 - 1', time: 'انتهت', home: 'التعاون', away: 'أبها', league: 'الدوري السعودي للمحترفين', channel: 'SSC 2 HD' }
       ];
 
       const CHANNELS = [
-        { id: 'bein1', name: 'beIN SPORTS 1', short: 'beIN 1', cat: 'sports', color: 'linear-gradient(135deg,#6d28d9,#3b0764)' },
-        { id: 'bein2', name: 'beIN SPORTS 2', short: 'beIN 2', cat: 'sports', color: 'linear-gradient(135deg,#7c3aed,#4c1d95)' },
-        { id: 'bein3', name: 'beIN SPORTS 3', short: 'beIN 3', cat: 'sports', color: 'linear-gradient(135deg,#5b21b6,#2e1065)' },
-        { id: 'bein_free', name: 'beIN المفتوحة', short: 'beIN', cat: 'sports', color: 'linear-gradient(135deg,#059669,#064e3b)' },
-        { id: 'ssc1', name: 'SSC 1 HD', short: 'SSC 1', cat: 'sports', color: 'linear-gradient(135deg,#047857,#065f46)' },
-        { id: 'ssc2', name: 'SSC 2 HD', short: 'SSC 2', cat: 'sports', color: 'linear-gradient(135deg,#0d9488,#115e59)' },
-        { id: 'alkass', name: 'الكأس 1 HD', short: 'الكأس', cat: 'sports', color: 'linear-gradient(135deg,#dc2626,#7f1d1d)' },
-        { id: 'ad_sports', name: 'أبوظبي الرياضية', short: 'AD', cat: 'sports', color: 'linear-gradient(135deg,#b91c1c,#450a0a)' },
-        { id: 'aljazeera', name: 'الجزيرة', short: 'الجزيرة', cat: 'news', color: 'linear-gradient(135deg,#d97706,#78350f)' },
-        { id: 'alarabiya', name: 'العربية', short: 'العربية', cat: 'news', color: 'linear-gradient(135deg,#991b1b,#450a0a)' },
-        { id: 'bein_news', name: 'beIN الإخبارية', short: 'NEWS', cat: 'news', color: 'linear-gradient(135deg,#1d4ed8,#1e3a8a)' },
-        { id: 'mbc1', name: 'MBC 1', short: 'MBC 1', cat: 'entertainment', color: 'linear-gradient(135deg,#be123c,#881337)' },
-        { id: 'bein_drama', name: 'beIN دراما', short: 'DRAMA', cat: 'entertainment', color: 'linear-gradient(135deg,#9f1239,#4c0519)' },
-        { id: 'jeem', name: 'تلفزيون جيم', short: 'جيم', cat: 'kids', color: 'linear-gradient(135deg,#0284c7,#0369a1)' },
-        { id: 'spacetoon', name: 'سبيستون', short: 'سبيستون', cat: 'kids', color: 'linear-gradient(135deg,#2563eb,#1e40af)' }
+        { id: 'bein1', name: 'beIN SPORTS 1', cat: 'sports' },
+        { id: 'bein2', name: 'beIN SPORTS 2', cat: 'sports' },
+        { id: 'bein3', name: 'beIN SPORTS 3', cat: 'sports' },
+        { id: 'bein_free', name: 'beIN المفتوحة', cat: 'sports' },
+        { id: 'ssc1', name: 'SSC 1 HD', cat: 'sports' },
+        { id: 'ssc2', name: 'SSC 2 HD', cat: 'sports' },
+        { id: 'alkass', name: 'الكأس 1 HD', cat: 'sports' },
+        { id: 'ad_sports', name: 'أبوظبي الرياضية', cat: 'sports' },
+        { id: 'aljazeera', name: 'الجزيرة', cat: 'news' },
+        { id: 'alarabiya', name: 'العربية', cat: 'news' },
+        { id: 'bein_news', name: 'beIN الإخبارية', cat: 'news' },
+        { id: 'mbc1', name: 'MBC 1', cat: 'entertainment' },
+        { id: 'bein_drama', name: 'beIN دراما', cat: 'entertainment' },
+        { id: 'jeem', name: 'تلفزيون جيم', cat: 'kids' },
+        { id: 'spacetoon', name: 'سبيستون', cat: 'kids' }
       ];
 
-      const THEMES = [
-        { id: 'yacine-red', name: 'أحمر ياسين', swatch: '#b81414' },
-        { id: 'amoled-black', name: 'أسود AMOLED', swatch: '#09090b' },
-        { id: 'royal-gold', name: 'ذهبي ملكي', swatch: '#d4af37' },
-        { id: 'emerald-pitch', name: 'أخضر الملاعب', swatch: '#10b981' },
-        { id: 'midnight-blue', name: 'أزرق ليلي', swatch: '#3b82f6' },
-        { id: 'purple-vip', name: 'بنفسجي VIP', swatch: '#a855f7' },
-        { id: 'pearl-light', name: 'نهاري مشرق', swatch: '#e2e8f0' }
+      const THEME_META = [
+        { id: 'amoled-black', swatch: '#09090b' },
+        { id: 'yacine-red', swatch: '#b81414' },
+        { id: 'royal-gold', swatch: '#d4af37' },
+        { id: 'emerald-pitch', swatch: '#10b981' },
+        { id: 'midnight-blue', swatch: '#3b82f6' },
+        { id: 'purple-vip', swatch: '#a855f7' },
+        { id: 'pearl-light', swatch: '#e2e8f0' }
       ];
 
       const I18N = {
         ar: {
           dir: 'rtl', brand: 'ياسين تيفي بلس', matches: 'المباريات', channels: 'القنوات الفضائية', channelsShort: 'القنوات',
-          adTag: 'إعلان', adText: 'مساحة إعلانية مميزة • ياسين تيفي بلس (Yacine TV PLUS)',
+          adText: 'انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث التحديثات • @Yacinetv_plus', adCta: 'انضم الآن',
           upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية...',
-          catAll: 'الكل', catFav: 'المفضلة ★', catSports: 'الرياضية', catNews: 'الإخبارية', catEnt: 'الترفيه', catKids: 'الأطفال',
+          catAll: 'الكل', catFav: 'المفضلة', catSports: 'الرياضية', catNews: 'الإخبارية', catEnt: 'الترفيه', catKids: 'الأطفال',
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
-          themeTitle: 'المظهر والثيمات (7 ثيمات)', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
+          themeTitle: 'المظهر والثيمات', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
           matchTimeTitle: 'توقيت المباريات', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
           pipTitle: 'النافذة المنبثقة (PiP)', pipDesc: 'تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى',
           clearFavTitle: 'مسح سجل المفضلة', clearFavDesc: 'إزالة جميع القنوات الفضائية المحفوظة',
           resetTitle: 'إعادة الضبط', resetDesc: 'إعادة ضبط التطبيق وحذف الملفات المؤقتة',
           supportLabel: 'قنوات التواصل والدعم', instaTitle: 'انستغرام للإعلانات', instaDesc: 'تواصل معنا للحجز والإعلانات التجارية',
-          emptyMatches: 'لا توجد مباريات في هذا القسم حالياً.', emptyChannels: 'لا توجد قنوات مطابقة في هذا القسم.'
+          emptyMatches: 'لا توجد مباريات في هذا القسم حالياً.', emptyChannels: 'لا توجد قنوات مطابقة في هذا القسم.',
+          themes: { 'amoled-black': 'أسود', 'yacine-red': 'أحمر', 'royal-gold': 'ذهبي', 'emerald-pitch': 'أخضر', 'midnight-blue': 'أزرق', 'purple-vip': 'بنفسجي', 'pearl-light': 'فاتح' }
         },
         en: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'TV Channels', channelsShort: 'Channels',
-          adTag: 'AD', adText: 'Featured Ad Space • Yacine TV PLUS',
+          adText: 'Join our official Telegram channel for the latest updates • @Yacinetv_plus', adCta: 'Join Now',
           upcoming: 'Upcoming', live: 'Live Now', done: 'Finished', searchPh: 'Search satellite channels...',
-          catAll: 'All', catFav: 'Favorites ★', catSports: 'Sports', catNews: 'News', catEnt: 'Entertainment', catKids: 'Kids',
+          catAll: 'All', catFav: 'Favorites', catSports: 'Sports', catNews: 'News', catEnt: 'Entertainment', catKids: 'Kids',
           settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
-          themeTitle: 'Themes (7 Styles)', themeDesc: 'Selected theme is saved automatically',
+          themeTitle: 'Themes', themeDesc: 'Selected theme is saved automatically',
           matchTimeTitle: 'Match Time Format', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
           pipTitle: 'Picture-in-Picture (PiP)', pipDesc: 'Watch matches in a floating mini window',
           clearFavTitle: 'Clear Favorites', clearFavDesc: 'Remove all saved satellite channels',
           resetTitle: 'Reset App', resetDesc: 'Restore default settings and clear cache',
           supportLabel: 'Support & Contact', instaTitle: 'Instagram for Ads', instaDesc: 'Contact us for sponsorships & ads',
-          emptyMatches: 'No matches available in this tab.', emptyChannels: 'No matching channels found.'
+          emptyMatches: 'No matches available in this tab.', emptyChannels: 'No matching channels found.',
+          themes: { 'amoled-black': 'Black', 'yacine-red': 'Red', 'royal-gold': 'Gold', 'emerald-pitch': 'Green', 'midnight-blue': 'Blue', 'purple-vip': 'Purple', 'pearl-light': 'Light' }
         },
         fr: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matchs', channels: 'Chaînes TV', channelsShort: 'Chaînes',
-          adTag: 'PUB', adText: 'Espace Publicitaire • Yacine TV PLUS',
+          adText: 'Rejoignez notre chaîne Telegram officielle • @Yacinetv_plus', adCta: 'Rejoindre',
           upcoming: 'À venir', live: 'En direct', done: 'Terminés', searchPh: 'Rechercher une chaîne...',
-          catAll: 'Tout', catFav: 'Favoris ★', catSports: 'Sport', catNews: 'Infos', catEnt: 'Divertissement', catKids: 'Enfants',
+          catAll: 'Tout', catFav: 'Favoris', catSports: 'Sport', catNews: 'Infos', catEnt: 'Divertissement', catKids: 'Enfants',
           settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
-          themeTitle: 'Thèmes (7 Styles)', themeDesc: 'Thème sauvegardé automatiquement',
+          themeTitle: 'Thèmes', themeDesc: 'Thème sauvegardé automatiquement',
           matchTimeTitle: 'Heure des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
           pipTitle: 'Image dans l’image (PiP)', pipDesc: 'Regardez en mini-fenêtre flottante',
           clearFavTitle: 'Vider les favoris', clearFavDesc: 'Supprimer toutes les chaînes enregistrées',
           resetTitle: 'Réinitialiser', resetDesc: 'Restaurer les paramètres par défaut',
           supportLabel: 'Contact & Support', instaTitle: 'Instagram Publicité', instaDesc: 'Contactez-nous pour la publicité',
-          emptyMatches: 'Aucun match disponible.', emptyChannels: 'Aucune chaîne trouvée.'
+          emptyMatches: 'Aucun match disponible.', emptyChannels: 'Aucune chaîne trouvée.',
+          themes: { 'amoled-black': 'Noir', 'yacine-red': 'Rouge', 'royal-gold': 'Or', 'emerald-pitch': 'Vert', 'midnight-blue': 'Bleu', 'purple-vip': 'Violet', 'pearl-light': 'Clair' }
         },
         zgh: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'ⵜⵉⵎⵍⵉⵍⵉⵢⵉⵏ', channels: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ', channelsShort: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ',
-          adTag: 'ⴰⵙⵓⵙⵔ', adText: 'Yacine TV PLUS • ⴰⴷⵖⴰⵔ ⵏ ⵓⵙⵓⵙⵔ',
+          adText: 'ⴽⵛⵎ ⵖⵔ Telegram ⵏⵏⵖ • @Yacinetv_plus', adCta: 'ⴽⵛⵎ ⴷⵖⵉ',
           upcoming: 'ⵓⵔⵜⴰ ⴱⴷⵉⵏⵜ', live: 'ⵉⵣⵉⵣⵡⵉⵔ ⴷⵖⵉ', done: 'ⴽⵎⵎⵍⵏⵜ', searchPh: 'ⵔⵣⵓ ⵜⴰⴱⴰⴷⵓⵜ...',
-          catAll: 'ⴰⴽⴽⵯ', catFav: 'ⵉⵙⵎⵓⵏⵏ ★', catSports: 'ⵜⵓⵏⵏⵓⵏⵜ', catNews: 'ⵉⵏⵖⵎⵉⵙⵏ', catEnt: 'ⴰⵙⴼⵔⵃ', catKids: 'ⵉⵎⵥⵢⴰⵏⵏ',
+          catAll: 'ⴰⴽⴽⵯ', catFav: 'ⵉⵙⵎⵓⵏⵏ', catSports: 'ⵜⵓⵏⵏⵓⵏⵜ', catNews: 'ⵉⵏⵖⵎⵉⵙⵏ', catEnt: 'ⴰⵙⴼⵔⵃ', catKids: 'ⵉⵎⵥⵢⴰⵏⵏ',
           settingsTitle: 'ⵉⵙⵖⴰⵍⵏ', tzLabel: 'ⵜⴰⵙⴰⵔⴰⴳⵜ', langTitle: 'ⵜⵓⵜⵍⴰⵢⵜ', langDesc: 'ⵜⵜⵓⵃⴹⴰ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
-          themeTitle: 'ⵉⵎⵓⵏⵏ (7)', themeDesc: 'ⵉⵜⵜⵓⵃⴹⴰ ⵓⵎⵓⵏ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
+          themeTitle: 'ⵉⵎⵓⵏⵏ', themeDesc: 'ⵉⵜⵜⵓⵃⴹⴰ ⵓⵎⵓⵏ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
           matchTimeTitle: 'ⴰⴽⵓⴷ ⵏ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ', shareTitle: 'ⴱⴹⵓ ⴰⵙⵏⴰⵙ', shareDesc: 'ⵙⵏⵓⴱⴳ ⵉⵎⴷⴷⵓⴽⴽⵯⴰⵍ ⵏⵏⴽ',
           pipTitle: 'ⴰⵙⴼⵉⵍ ⴰⵎⵥⵢⴰⵏ (PiP)', pipDesc: 'ⵥⵕ ⵜⵉⵎⵍⵉⵍⵉⵜ ⴳ ⵓⵙⴼⵉⵍ ⴰⵎⵥⵢⴰⵏ',
           clearFavTitle: 'ⵙⴼⴹ ⵉⵙⵎⵓⵏⵏ', clearFavDesc: 'ⴽⴽⵙ ⵜⵉⴱⴰⴷⵓⵜⵉⵏ ⵉⵜⵜⵓⵃⴹⴰⵏ',
           resetTitle: 'ⴰⵍⵙ ⴰⵙⵖⴰⵍ', resetDesc: 'ⴰⵍⵙ ⵉⵙⵖⴰⵍⵏ ⵉⵎⵣⵡⵓⵔⴰ',
           supportLabel: 'ⴰⵏⵢⴰⵍⴽⴰⵎ', instaTitle: 'Instagram', instaDesc: 'ⴰⵏⵢⴰⵍⴽⴰⵎ ⵉ ⵓⵙⵓⵙⵔ',
-          emptyMatches: 'ⵓⵔ ⵍⵍⵉⵏⵜ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ.', emptyChannels: 'ⵓⵔ ⵜⴻⵜⵜⵓⴼⴰ ⵜⴱⴰⴷⵓⵜ.'
+          emptyMatches: 'ⵓⵔ ⵍⵍⵉⵏⵜ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ.', emptyChannels: 'ⵓⵔ ⵜⴻⵜⵜⵓⴼⴰ ⵜⴱⴰⴷⵓⵜ.',
+          themes: { 'amoled-black': 'ⴰⴱⵔⴽⴰⵏ', 'yacine-red': 'ⴰⵣⴳⴳⵯⴰⵖ', 'royal-gold': 'ⵓⵔⵖ', 'emerald-pitch': 'ⴰⵣⴳⵣⴰⵡ', 'midnight-blue': 'ⴰⵏⵉⵍⵉ', 'purple-vip': 'ⴰⵎⴽⵥⴰⵢ', 'pearl-light': 'ⴰⴼⴰⵡ' }
         },
         ku: {
           dir: 'rtl', brand: 'یاسین تیڤی پڵەس', matches: 'یارییەکان', channels: 'کەناڵەکان', channelsShort: 'کەناڵەکان',
-          adTag: 'ڕیکلام', adText: 'شوێنی ڕیکلام • Yacine TV PLUS',
+          adText: 'بەشداری کەناڵی فەرمی تێلێگراممان بکە • @Yacinetv_plus', adCta: 'بەشداربە',
           upcoming: 'دەستی پێنەکردووە', live: 'ڕاستەوخۆ', done: 'تەواوبوو', searchPh: 'گەڕان بۆ کەناڵ...',
-          catAll: 'هەموو', catFav: 'دڵخوازەکان ★', catSports: 'وەرزش', catNews: 'هەواڵ', catEnt: 'کات بەسەربردن', catKids: 'منداڵان',
+          catAll: 'هەموو', catFav: 'دڵخوازەکان', catSports: 'وەرزش', catNews: 'هەواڵ', catEnt: 'کات بەسەربردن', catKids: 'منداڵان',
           settingsTitle: 'ڕێکخستنەکان', tzLabel: 'کاتی ناوچە', langTitle: 'زمانی بەرنامە', langDesc: 'بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
-          themeTitle: 'ڕووکارەکان (7 ڕووکار)', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
+          themeTitle: 'ڕووکارەکان', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           matchTimeTitle: 'کاتی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
           pipTitle: 'پەنجەرەی بچووک (PiP)', pipDesc: 'سەیرکردنی یاری لە پەنجەرەیەکی بچووکدا',
           clearFavTitle: 'سڕینەوەی دڵخوازەکان', clearFavDesc: 'لابردنی هەموو کەناڵە پاشەکەوتکراوەکان',
           resetTitle: 'ڕێکخستنەوە', resetDesc: 'گەڕاندنەوەی ڕێکخستنە سەرەتاییەکان',
           supportLabel: 'پەیوەندی و پشتگیری', instaTitle: 'ئینستاگرام بۆ ڕیکلام', instaDesc: 'پەیوەندیمان پێوە بکە بۆ ڕیکلام',
-          emptyMatches: 'هیچ یارییەک نییە.', emptyChannels: 'هیچ کەناڵێک نەدۆزرایەوە.'
+          emptyMatches: 'هیچ یارییەک نییە.', emptyChannels: 'هیچ کەناڵێک نەدۆزرایەوە.',
+          themes: { 'amoled-black': 'ڕەش', 'yacine-red': 'سوور', 'royal-gold': 'زێڕین', 'emerald-pitch': 'سەوز', 'midnight-blue': 'شین', 'purple-vip': 'مۆر', 'pearl-light': 'ڕووناک' }
         },
-        ur: {
-          dir: 'rtl', brand: 'یاسین ٹی وی پلس', matches: 'میچز', channels: 'ٹی وی چینلز', channelsShort: 'چینلز',
-          adTag: 'اشتہار', adText: 'اشتہار کی جگہ • Yacine TV PLUS',
-          upcoming: 'آنے والے', live: 'براہ راست', done: 'مکمل', searchPh: 'چینل تلاش کریں...',
-          catAll: 'سب', catFav: 'پسندیدہ ★', catSports: 'اسپورٹس', catNews: 'خبریں', catEnt: 'تفریح', catKids: 'بچے',
-          settingsTitle: 'ترتیبات', tzLabel: 'ٹائم زون', langTitle: 'زبان', langDesc: 'خودکار طور پر محفوظ ہو جاتی ہے',
-          themeTitle: 'تھیمز (7 ڈیزائن)', themeDesc: 'منتخب کردہ تھیم محفوظ رہتا ہے',
-          matchTimeTitle: 'میچ کا وقت', shareTitle: 'ایپ شیئر کریں', shareDesc: 'دوستوں کو مدعو کریں',
-          pipTitle: 'پکچر ان پکچر (PiP)', pipDesc: 'چھوٹی ونڈو میں میچ دیکھیں',
-          clearFavTitle: 'پسندیدہ صاف کریں', clearFavDesc: 'محفوظ چینلز ہٹائیں',
-          resetTitle: 'ری سیٹ کریں', resetDesc: 'ڈیفالٹ ترتیبات بحال کریں',
-          supportLabel: 'رابطہ اور سپورٹ', instaTitle: 'انسٹاگرام برائے اشتہارات', instaDesc: 'اشتہارات کے لیے رابطہ کریں',
-          emptyMatches: 'کوئی میچ دستیاب نہیں۔', emptyChannels: 'کوئی چینل نہیں ملا۔'
-        },
-        en_simple: {
-          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'Channels', channelsShort: 'Channels',
-          adTag: 'AD', adText: 'Ad Banner • Yacine TV PLUS',
-          upcoming: 'Soon', live: 'Live', done: 'Ended', searchPh: 'Find channel...',
-          catAll: 'All', catFav: 'Fav ★', catSports: 'Sports', catNews: 'News', catEnt: 'Movies & TV', catKids: 'Kids',
-          settingsTitle: 'Settings', tzLabel: 'Time', langTitle: 'Language', langDesc: 'Saved automatically',
-          themeTitle: 'Themes (7)', themeDesc: 'Theme stays saved',
-          matchTimeTitle: 'Match Clock', shareTitle: 'Share App', shareDesc: 'Send to friends',
-          pipTitle: 'Mini Window (PiP)', pipDesc: 'Watch in small screen',
-          clearFavTitle: 'Clear Favs', clearFavDesc: 'Delete saved channels',
-          resetTitle: 'Reset App', resetDesc: 'Back to default',
-          supportLabel: 'Contact', instaTitle: 'Instagram Ads', instaDesc: 'Message for ads',
-          emptyMatches: 'No matches now.', emptyChannels: 'No channels found.'
+        es: {
+          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Partidos', channels: 'Canales TV', channelsShort: 'Canales',
+          adText: 'Únete a nuestro canal oficial de Telegram • @Yacinetv_plus', adCta: 'Unirse',
+          upcoming: 'Próximos', live: 'En vivo', done: 'Finalizados', searchPh: 'Buscar canal...',
+          catAll: 'Todos', catFav: 'Favoritos', catSports: 'Deportes', catNews: 'Noticias', catEnt: 'Entretenimiento', catKids: 'Infantil',
+          settingsTitle: 'Ajustes', tzLabel: 'Zona horaria', langTitle: 'Idioma', langDesc: 'Se guarda automáticamente',
+          themeTitle: 'Temas', themeDesc: 'El tema elegido se guarda automáticamente',
+          matchTimeTitle: 'Formato de hora', shareTitle: 'Compartir', shareDesc: 'Invita a tus amigos',
+          pipTitle: 'Imagen en imagen (PiP)', pipDesc: 'Mira partidos en una ventana flotante',
+          clearFavTitle: 'Borrar favoritos', clearFavDesc: 'Eliminar todos los canales guardados',
+          resetTitle: 'Restablecer', resetDesc: 'Restaurar ajustes predeterminados',
+          supportLabel: 'Contacto y soporte', instaTitle: 'Instagram para anuncios', instaDesc: 'Contáctanos para publicidad',
+          emptyMatches: 'No hay partidos disponibles.', emptyChannels: 'No se encontraron canales.',
+          themes: { 'amoled-black': 'Negro', 'yacine-red': 'Rojo', 'royal-gold': 'Dorado', 'emerald-pitch': 'Verde', 'midnight-blue': 'Azul', 'purple-vip': 'Morado', 'pearl-light': 'Claro' }
         }
       };
 
@@ -1364,8 +1417,8 @@
         favorites: loadStore('yacine_fav_channels', ['bein1', 'ssc1']),
         pipEnabled: loadStore('yacine_pip', true),
         hour12: loadStore('yacine_h12', false),
-        lang: loadStore('yacine_lang', 'ar'),
-        theme: loadStore('yacine_theme', 'yacine-red')
+        lang: loadStore('yacine_lang_v2', 'ar'),
+        theme: loadStore('yacine_theme_v2', 'amoled-black')
       };
 
       function t(key) {
@@ -1384,15 +1437,15 @@
       function applyTheme(themeId) {
         state.theme = themeId;
         document.body.setAttribute('data-theme', themeId);
-        saveStore('yacine_theme', themeId);
+        saveStore('yacine_theme_v2', themeId);
         renderThemesGrid();
       }
 
       function applyLanguage(langCode) {
         state.lang = langCode;
-        saveStore('yacine_lang', langCode);
+        saveStore('yacine_lang_v2', langCode);
         const dict = I18N[langCode] || I18N.ar;
-        document.documentElement.lang = langCode === 'en_simple' ? 'en' : langCode;
+        document.documentElement.lang = langCode;
         document.documentElement.dir = dict.dir;
         document.getElementById('brandTitleText').textContent = dict.brand;
         document.getElementById('channelSearchInput').placeholder = dict.searchPh;
@@ -1404,26 +1457,29 @@
         });
 
         updateSettingsClock();
+        renderThemesGrid();
         renderMatches();
         renderChannelCats();
         renderChannels();
       }
 
       function renderThemesGrid() {
-        document.getElementById('themesGrid').innerHTML = THEMES.map(th => `
+        const dict = I18N[state.lang] || I18N.ar;
+        const themeNames = dict.themes || I18N.ar.themes;
+        document.getElementById('themesGrid').innerHTML = THEME_META.map(th => `
           <button class="theme-chip ${state.theme === th.id ? 'active' : ''}" data-focusable="true" data-pick-theme="${th.id}">
             <span class="theme-swatch" style="background:${th.swatch};"></span>
-            <span>${th.name}</span>
+            <span>${themeNames[th.id] || th.id}</span>
           </button>
         `).join('');
       }
 
-      function teamCrest(name, color) {
-        const ch = (name || 'ف').trim().charAt(0);
+      // Uniform Monochrome Gray Team Shield (No unique colors or letters)
+      function teamCrestMono() {
         return `
-          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 3L42 10v13c0 11.5-7.6 19.8-18 22.5C13.6 42.8 6 34.5 6 23V10L24 3z" fill="${color}" stroke="rgba(255,255,255,0.5)" stroke-width="1.8"/>
-            <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="900" font-size="16">${ch}</text>
+          <svg class="mono-icon" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 4L40 10.5V22c0 10.5-6.8 18.2-16 21C14.8 40.2 8 32.5 8 22V10.5L24 4z" fill="rgba(156,163,175,0.16)" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
           </svg>
         `;
       }
@@ -1453,19 +1509,25 @@
             <button class="match-card anim-card" style="animation-delay:${idx * 30}ms" data-focusable="true" data-open-match="${m.id}">
               <div class="match-head">
                 ${statusBadge}
-                <span class="channel-badge">📺 ${m.channel}</span>
+                <span class="channel-badge">
+                  <svg class="mono-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
+                  ${m.channel}
+                </span>
               </div>
               <div class="match-body">
                 <div class="team-col">
-                  ${teamCrest(m.home, m.homeColor)}
+                  ${teamCrestMono()}
                   <span class="team-name">${m.home}</span>
                 </div>
                 <div class="match-center">
                   <span class="match-time-big">${centerTop}</span>
-                  <span class="league-center-tag">🏆 ${m.league}</span>
+                  <span class="league-center-tag">
+                    <svg class="mono-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    ${m.league}
+                  </span>
                 </div>
                 <div class="team-col">
-                  ${teamCrest(m.away, m.awayColor)}
+                  ${teamCrestMono()}
                   <span class="team-name">${m.away}</span>
                 </div>
               </div>
@@ -1507,8 +1569,12 @@
           const isFav = state.favorites.includes(c.id);
           return `
             <div class="channel-cube anim-card" style="animation-delay:${idx * 20}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id}">
-              <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id}" aria-label="تفضيل ${c.name}" title="مفضلة">★</button>
-              <div class="channel-img-badge" style="background:${c.color};">${c.short}</div>
+              <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id}" aria-label="تفضيل ${c.name}" title="مفضلة">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <div class="channel-mono-badge">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
+              </div>
               <span class="channel-cube-name">${c.name}</span>
             </div>
           `;
@@ -1549,7 +1615,6 @@
         const themeBtn = e.target.closest('[data-pick-theme]');
         if (themeBtn) {
           applyTheme(themeBtn.dataset.pickTheme);
-          showToast('تم تطبيق وحفظ الثيم');
           return;
         }
 
@@ -1560,10 +1625,8 @@
           const idx = state.favorites.indexOf(id);
           if (idx > -1) {
             state.favorites.splice(idx, 1);
-            showToast('تمت الإزالة من المفضلة');
           } else {
             state.favorites.push(id);
-            showToast('تمت الإضافة إلى المفضلة ★');
           }
           saveStore('yacine_fav_channels', state.favorites);
           renderChannels();
@@ -1610,7 +1673,6 @@
 
       document.getElementById('langSelect').addEventListener('change', (e) => {
         applyLanguage(e.target.value);
-        showToast('تم حفظ اللغة المختارة');
       });
 
       // Settings Actions
@@ -1653,14 +1715,14 @@
         saveStore('yacine_fav_channels', state.favorites);
         saveStore('yacine_pip', true);
         saveStore('yacine_h12', false);
-        applyTheme('yacine-red');
+        applyTheme('amoled-black');
         applyLanguage('ar');
         syncPipUI();
         showToast('تمت إعادة الضبط');
       });
 
       document.getElementById('settingInstaBtn').addEventListener('click', () => {
-        showToast('@YacineTVPlus');
+        showToast('@Yacinetv_plus');
       });
 
       // Spatial D-Pad / Smart TV Remote Control Navigation (with Top Ad-Banner Scroll Fix)
@@ -1711,7 +1773,7 @@
 
         if (best) {
           best.focus();
-          if (dir === 'ArrowUp' && best.closest('.topbar, .status-tabs-wrap, .search-box, .settings-header')) {
+          if (dir === 'ArrowUp' && best.closest('.topbar, .ad-banner, .status-tabs-wrap, .search-box, .settings-header')) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
             best.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
