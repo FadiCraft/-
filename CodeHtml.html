@@ -11,25 +11,121 @@
     :root {
       --bg-base: #180606;
       --bg-surface: #250a0a;
-      --bg-card: #2f0d0d;
-      --bg-card-hover: #3c1111;
-      --red-logo: #b81414;
-      --red-primary: #c91818;
-      --red-bright: #e62424;
-      --red-dark: #7d0b0b;
-      --red-glow: rgba(230, 36, 36, 0.45);
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-strong: rgba(255, 110, 110, 0.55);
+      --bg-card: #330e0e;
+      --bg-card-2: #220808;
+      --bg-card-hover: #421212;
+      --bg-header: rgba(34, 8, 8, 0.96);
+      --accent: #e62424;
+      --accent-mid: #b81414;
+      --accent-dark: #7d0b0b;
+      --accent-glow: rgba(230, 36, 36, 0.45);
+      --accent-soft: rgba(230, 36, 36, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 115, 115, 0.6);
       --emerald: #34d399;
       --text-main: #ffffff;
       --text-muted: #f1f5f9;
       --text-dim: #cbd5e1;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --nav-height: 68px;
-      --bottom-nav-height: 64px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --nav-height: 64px;
+      --bottom-nav-height: 60px;
       --ease-120: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 7 Popular Themes */
+    body[data-theme="amoled-black"] {
+      --bg-base: #000000;
+      --bg-surface: #0b0b0e;
+      --bg-card: #141418;
+      --bg-card-2: #0a0a0d;
+      --bg-card-hover: #1e1e24;
+      --bg-header: rgba(8, 8, 10, 0.96);
+      --accent: #ef4444;
+      --accent-mid: #b91c1c;
+      --accent-dark: #7f1d1d;
+      --accent-glow: rgba(239, 68, 68, 0.45);
+      --accent-soft: rgba(239, 68, 68, 0.18);
+    }
+
+    body[data-theme="royal-gold"] {
+      --bg-base: #080a0f;
+      --bg-surface: #111520;
+      --bg-card: #181e2c;
+      --bg-card-2: #0f131d;
+      --bg-card-hover: #21293c;
+      --bg-header: rgba(14, 18, 28, 0.96);
+      --accent: #f4d36c;
+      --accent-mid: #d4af37;
+      --accent-dark: #967213;
+      --accent-glow: rgba(212, 175, 55, 0.42);
+      --accent-soft: rgba(212, 175, 55, 0.2);
+      --border-strong: rgba(244, 211, 108, 0.6);
+    }
+
+    body[data-theme="emerald-pitch"] {
+      --bg-base: #04140e;
+      --bg-surface: #082117;
+      --bg-card: #0c2e20;
+      --bg-card-2: #061b12;
+      --bg-card-hover: #113d2b;
+      --bg-header: rgba(6, 25, 17, 0.96);
+      --accent: #10b981;
+      --accent-mid: #059669;
+      --accent-dark: #065f46;
+      --accent-glow: rgba(16, 185, 129, 0.42);
+      --accent-soft: rgba(16, 185, 129, 0.2);
+      --border-strong: rgba(52, 211, 153, 0.58);
+    }
+
+    body[data-theme="midnight-blue"] {
+      --bg-base: #060b17;
+      --bg-surface: #0d162b;
+      --bg-card: #13203d;
+      --bg-card-2: #0a1224;
+      --bg-card-hover: #1a2b52;
+      --bg-header: rgba(10, 17, 34, 0.96);
+      --accent: #3b82f6;
+      --accent-mid: #2563eb;
+      --accent-dark: #1e40af;
+      --accent-glow: rgba(59, 130, 246, 0.44);
+      --accent-soft: rgba(59, 130, 246, 0.22);
+      --border-strong: rgba(96, 165, 250, 0.6);
+    }
+
+    body[data-theme="purple-vip"] {
+      --bg-base: #10061a;
+      --bg-surface: #1b0c2b;
+      --bg-card: #26123b;
+      --bg-card-2: #170a24;
+      --bg-card-hover: #32184d;
+      --bg-header: rgba(23, 10, 36, 0.96);
+      --accent: #a855f7;
+      --accent-mid: #9333ea;
+      --accent-dark: #6b21a8;
+      --accent-glow: rgba(168, 85, 247, 0.45);
+      --accent-soft: rgba(168, 85, 247, 0.22);
+      --border-strong: rgba(192, 132, 252, 0.6);
+    }
+
+    body[data-theme="pearl-light"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --bg-card-hover: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.96);
+      --accent: #dc2626;
+      --accent-mid: #b81414;
+      --accent-dark: #991b1b;
+      --accent-glow: rgba(220, 38, 38, 0.28);
+      --accent-soft: rgba(220, 38, 38, 0.12);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(220, 38, 38, 0.55);
+      --text-main: #0f172a;
+      --text-muted: #1e293b;
+      --text-dim: #475569;
     }
 
     *, *::before, *::after {
@@ -47,19 +143,19 @@
       font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 95% 55% at 50% -10%, rgba(184, 20, 20, 0.52), transparent 70%),
-        radial-gradient(circle at 15% 88%, rgba(125, 11, 11, 0.32), transparent 55%);
+        radial-gradient(ellipse 95% 55% at 50% -10%, var(--accent-soft), transparent 70%),
+        radial-gradient(circle at 15% 88%, var(--accent-soft), transparent 55%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: calc(var(--bottom-nav-height) + 20px);
+      padding-bottom: calc(var(--bottom-nav-height) + 18px);
       -webkit-font-smoothing: antialiased;
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 36px;
+        padding-bottom: 32px;
       }
     }
 
@@ -72,19 +168,19 @@
       touch-action: manipulation;
     }
 
-    input {
+    input, select {
       font-family: inherit;
       color: var(--text-main);
     }
 
     /* Lightweight 120fps GPU Animations */
     @keyframes viewFadeIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes cardPop {
-      from { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.98, 0.98, 1); }
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.98, 0.98, 1); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
 
@@ -94,17 +190,17 @@
     }
 
     .anim-view {
-      animation: viewFadeIn 0.22s var(--ease-120) both;
+      animation: viewFadeIn 0.2s var(--ease-120) both;
     }
 
     .anim-card {
-      animation: cardPop 0.26s var(--ease-120) both;
+      animation: cardPop 0.24s var(--ease-120) both;
     }
 
     /* 120fps GPU-Accelerated Focus & Active States */
-    [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .bottom-nav-btn {
+    [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .theme-chip, .bottom-nav-btn {
       will-change: transform;
-      transition: transform 0.16s var(--ease-120), background-color 0.16s var(--ease-120), border-color 0.16s var(--ease-120), box-shadow 0.16s var(--ease-120);
+      transition: transform 0.15s var(--ease-120), background-color 0.15s var(--ease-120), border-color 0.15s var(--ease-120), box-shadow 0.15s var(--ease-120);
     }
 
     [data-focusable]:active, .match-card:active, .channel-cube:active, .setting-row:active {
@@ -114,10 +210,11 @@
     [data-focusable]:focus,
     [data-focusable]:focus-visible,
     button:focus-visible,
-    input:focus-visible {
-      outline: 3px solid #ffffff;
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--text-main);
       outline-offset: 2px;
-      box-shadow: 0 0 0 6px var(--red-glow), 0 12px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 0 6px var(--accent-glow), 0 10px 24px rgba(0, 0, 0, 0.45);
       transform: translate3d(0, -2px, 0) scale3d(1.02, 1.02, 1);
       z-index: 5;
     }
@@ -128,39 +225,39 @@
       top: 0;
       z-index: 40;
       height: var(--nav-height);
-      background: linear-gradient(90deg, rgba(42, 10, 10, 0.97), rgba(26, 6, 6, 0.97));
+      background: var(--bg-header);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 clamp(14px, 3vw, 40px);
+      padding: 0 clamp(14px, 3vw, 36px);
       gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .brand-logo-img {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 4px 18px var(--red-glow);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     .brand-title {
-      font-size: clamp(1rem, 2vw, 1.22rem);
+      font-size: clamp(0.96rem, 1.8vw, 1.15rem);
       font-weight: 900;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
-      color: #fecaca;
+      font-size: 0.7rem;
+      color: var(--accent);
       font-weight: 800;
       display: block;
     }
@@ -169,9 +266,9 @@
       display: none;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 5px;
-      border-radius: 14px;
+      background: rgba(128, 128, 128, 0.08);
+      padding: 4px;
+      border-radius: 13px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -185,96 +282,95 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 20px;
-      border-radius: 10px;
-      font-size: 0.94rem;
+      padding: 8px 18px;
+      border-radius: 9px;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text-dim);
     }
 
     .nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      background: rgba(128, 128, 128, 0.12);
     }
 
     .nav-btn.active {
-      background: linear-gradient(135deg, var(--red-bright), var(--red-logo));
+      background: linear-gradient(135deg, var(--accent), var(--accent-mid));
       color: #ffffff;
-      box-shadow: 0 4px 16px var(--red-glow);
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    body[data-theme="royal-gold"] .nav-btn.active,
+    body[data-theme="royal-gold"] .status-tab.active,
+    body[data-theme="royal-gold"] .cat-pill.active {
+      color: #080a0f;
     }
 
     .settings-icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(128, 128, 128, 0.1);
       border: 1px solid var(--border-subtle);
       display: grid;
       place-items: center;
-      color: #fff;
+      color: var(--text-main);
     }
 
     .settings-icon-btn:hover,
     .settings-icon-btn.active {
-      background: var(--red-primary);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: var(--accent-mid);
+      color: #ffffff;
+      border-color: var(--border-strong);
     }
 
     /* Main Container */
     .container {
-      max-width: 1380px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px clamp(14px, 3vw, 40px);
+      padding: 14px clamp(12px, 3vw, 32px);
     }
 
-    /* Top Ad Banner Space */
+    /* Top Ad Banner Space (Compact & Proportional) */
     .ad-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(110deg, #3c0e0e 0%, #681313 50%, #3c0e0e 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
+      background: linear-gradient(110deg, var(--bg-card-2) 0%, var(--accent-dark) 50%, var(--bg-card-2) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 66px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      gap: 10px;
+      min-height: 54px;
+      color: #ffffff;
     }
 
     .ad-banner::after {
       content: '';
       position: absolute;
       inset: 0;
-      width: 45%;
+      width: 42%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
       animation: shimmerSweep 3.8s infinite linear;
       pointer-events: none;
     }
 
     .ad-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 6px;
       background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fecaca;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
     }
 
     .ad-text {
-      font-size: clamp(0.84rem, 1.6vw, 0.96rem);
+      font-size: clamp(0.8rem, 1.5vw, 0.92rem);
       font-weight: 800;
-      color: #fff;
       text-align: center;
       flex: 1;
     }
@@ -282,84 +378,86 @@
     /* Matches Section Scenic Stage */
     .matches-stage {
       position: relative;
-      border-radius: 24px;
-      padding: clamp(14px, 2.5vw, 24px);
+      border-radius: 22px;
+      padding: clamp(12px, 2vw, 20px);
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 24, 24, 0.35), transparent 72%),
-        linear-gradient(180deg, rgba(64, 15, 15, 0.78) 0%, rgba(31, 8, 8, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        radial-gradient(ellipse 80% 45% at 50% 0%, var(--accent-soft), transparent 70%),
+        linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+      border: 1px solid var(--border-subtle);
     }
 
     /* 3 Status Tabs (Live Centered) */
     .status-tabs-wrap {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(18, 5, 5, 0.65);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-subtle);
-      padding: 6px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      max-width: 680px;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      max-width: 620px;
       margin-inline: auto;
     }
 
+    body[data-theme="pearl-light"] .status-tabs-wrap {
+      background: #e2e8f0;
+    }
+
     .status-tab {
-      padding: 11px 8px;
-      border-radius: 11px;
-      font-size: clamp(0.86rem, 1.8vw, 0.98rem);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: clamp(0.82rem, 1.6vw, 0.94rem);
       font-weight: 800;
       color: var(--text-dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .status-tab:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
     }
 
     .status-tab.active {
-      background: linear-gradient(135deg, var(--red-bright), var(--red-logo));
+      background: linear-gradient(135deg, var(--accent), var(--accent-mid));
       color: #fff;
-      box-shadow: 0 6px 18px var(--red-glow);
+      box-shadow: 0 5px 15px var(--accent-glow);
     }
 
     .live-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #fff;
       animation: pulse 1.4s infinite;
     }
 
     .status-tab:not(.active) .live-dot {
-      background: var(--red-bright);
+      background: var(--accent);
     }
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85); }
-      70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+      70% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
     }
 
     /* Search Box (Channels Section) */
     .search-box {
       position: relative;
-      max-width: 680px;
-      margin: 0 auto 18px;
+      max-width: 620px;
+      margin: 0 auto 14px;
     }
 
     .search-input {
       width: 100%;
       background: var(--bg-surface);
       border: 1.5px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px 44px 12px 16px;
-      font-size: 0.95rem;
+      border-radius: 13px;
+      padding: 10px 42px 10px 14px;
+      font-size: 0.92rem;
     }
 
     .search-input::placeholder {
@@ -368,10 +466,10 @@
 
     .search-icon {
       position: absolute;
-      right: 15px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: #fecaca;
+      color: var(--accent);
       pointer-events: none;
     }
 
@@ -383,7 +481,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       scrollbar-width: none;
     }
 
@@ -400,49 +498,53 @@
 
     .cat-pill {
       flex-shrink: 0;
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-dim);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
     }
 
     .cat-pill:hover {
-      border-color: var(--red-bright);
-      color: #fff;
+      border-color: var(--accent);
+      color: var(--text-main);
     }
 
     .cat-pill.active {
-      background: var(--red-logo);
-      border-color: rgba(255, 255, 255, 0.4);
+      background: var(--accent-mid);
+      border-color: var(--border-strong);
       color: #fff;
-      box-shadow: 0 4px 14px var(--red-glow);
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    /* Large Simple Match Cards Grid */
+    /* Distinct Background Pattern 1: Match Cards (Stadium Pitch Lines + Floodlight) */
     .matches-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 720px) {
       .matches-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 16px;
       }
     }
 
     .match-card {
-      background: linear-gradient(145deg, #3c1010, #250909);
+      background-color: var(--bg-card);
+      background-image:
+        radial-gradient(circle at 50% 110%, var(--accent-soft), transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Ccircle cx='110' cy='60' r='28' fill='none' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Cline x1='110' y1='0' x2='110' y2='120' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Crect x='2' y='2' width='216' height='116' rx='12' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: cover, 100% 100%;
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: clamp(16px, 2.5vw, 24px);
+      padding: clamp(14px, 2vw, 18px);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       cursor: pointer;
       text-align: right;
       width: 100%;
@@ -451,37 +553,37 @@
     .match-card:hover {
       transform: translate3d(0, -3px, 0);
       border-color: var(--border-strong);
-      background: linear-gradient(145deg, #4b1414, #2f0b0b);
+      background-color: var(--bg-card-hover);
     }
 
     .match-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
+      gap: 8px;
+      font-size: 0.8rem;
       font-weight: 800;
     }
 
     .state-pill {
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .state-live {
-      background: var(--red-bright);
+      background: var(--accent);
       color: #fff;
-      box-shadow: 0 0 14px var(--red-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     .state-upcoming {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      background: rgba(128, 128, 128, 0.22);
+      color: var(--text-main);
     }
 
     .state-done {
@@ -490,12 +592,12 @@
     }
 
     .channel-badge {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fecaca;
-      padding: 4px 12px;
+      background: rgba(128, 128, 128, 0.14);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
     }
 
@@ -503,19 +605,19 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .team-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       text-align: center;
     }
 
     .team-name {
-      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      font-size: clamp(0.92rem, 1.5vw, 1.05rem);
       font-weight: 900;
       line-height: 1.25;
     }
@@ -524,34 +626,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      min-width: 114px;
+      gap: 5px;
+      min-width: 104px;
       text-align: center;
     }
 
     .match-time-big {
-      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
       font-weight: 900;
-      color: #fff;
       letter-spacing: 0.03em;
     }
 
     .league-center-tag {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #fecaca;
-      background: rgba(184, 20, 20, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
+      color: var(--text-muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 9px;
       border-radius: 999px;
       line-height: 1.3;
     }
 
-    /* Channel Cubes Grid */
+    /* Distinct Background Pattern 2: Channel Cubes (Satellite Wave Rings) */
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 640px) {
@@ -563,66 +664,69 @@
     @media (min-width: 1024px) {
       .channels-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 18px;
+        gap: 15px;
       }
     }
 
     .channel-cube {
       position: relative;
-      background: linear-gradient(155deg, #3c1010, #250909);
+      background-color: var(--bg-card-2);
+      background-image:
+        radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='120' cy='20' r='34' fill='none' stroke='rgba(255,255,255,0.045)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='58' fill='none' stroke='rgba(255,255,255,0.035)' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='20' r='82' fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: cover, 100% 100%;
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 20px 12px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       text-align: center;
       cursor: pointer;
-      aspect-ratio: 1 / 0.92;
+      aspect-ratio: 1 / 0.88;
     }
 
     .channel-cube:hover {
       transform: translate3d(0, -4px, 0);
-      border-color: var(--red-bright);
-      background: linear-gradient(155deg, #4b1414, #2f0b0b);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
     }
 
     .channel-img-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: #fff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px;
+      padding: 5px;
       line-height: 1.15;
     }
 
     .channel-cube-name {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: #fff;
       line-height: 1.25;
     }
 
     .fav-star-btn {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 32px;
-      height: 32px;
+      top: 8px;
+      left: 8px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: var(--text-dim);
     }
 
@@ -632,121 +736,170 @@
       background: rgba(251, 191, 36, 0.2);
     }
 
-    /* Settings Page (Matches Reference Image) */
+    /* Settings Page */
     .settings-wrap {
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .settings-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .settings-header h2 {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 900;
     }
 
     .close-x-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(128, 128, 128, 0.12);
       border: 1px solid var(--border-subtle);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 800;
       display: grid;
       place-items: center;
     }
 
     .close-x-btn:hover {
-      background: var(--red-primary);
+      background: var(--accent-mid);
+      color: #fff;
     }
 
     .tz-pill {
       align-self: center;
-      padding: 6px 18px;
+      padding: 5px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.84rem;
+      background: rgba(128, 128, 128, 0.1);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-dim);
-      margin-bottom: 4px;
     }
 
     .setting-row {
       width: 100%;
-      background: linear-gradient(90deg, rgba(48, 13, 13, 0.88), rgba(35, 9, 9, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 15px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      text-align: right;
+      gap: 12px;
+      text-align: start;
     }
 
     .setting-row:hover {
       border-color: var(--border-strong);
-      background: linear-gradient(90deg, rgba(64, 17, 17, 0.95), rgba(45, 11, 11, 0.95));
+      background: var(--bg-card-hover);
       transform: translate3d(0, -2px, 0);
     }
 
     .setting-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .setting-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(128, 128, 128, 0.14);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      color: #fff;
     }
 
     .setting-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       display: block;
     }
 
     .setting-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-dim);
       display: block;
     }
 
+    .setting-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Themes Grid inside Settings */
+    .themes-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 14px 16px;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .theme-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .theme-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
+    }
+
     .switch-track {
-      width: 50px;
-      height: 28px;
+      width: 48px;
+      height: 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(128, 128, 128, 0.35);
       position: relative;
       flex-shrink: 0;
       transition: background-color 0.2s var(--ease-120);
     }
 
     .switch-track.on {
-      background: var(--red-bright);
-      box-shadow: 0 0 12px var(--red-glow);
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     .switch-thumb {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #fff;
       position: absolute;
@@ -755,16 +908,25 @@
       transition: transform 0.24s var(--ease-spring);
     }
 
+    html[dir="ltr"] .switch-thumb {
+      right: auto;
+      left: 3px;
+    }
+
     .switch-track.on .switch-thumb {
       transform: translate3d(-22px, 0, 0);
     }
 
+    html[dir="ltr"] .switch-track.on .switch-thumb {
+      transform: translate3d(22px, 0, 0);
+    }
+
     .settings-group-label {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--text-dim);
-      margin-top: 8px;
-      padding-right: 4px;
+      margin-top: 6px;
+      padding-inline-start: 4px;
     }
 
     /* Mobile Bottom Navigation */
@@ -775,7 +937,7 @@
       right: 0;
       z-index: 45;
       height: var(--bottom-nav-height);
-      background: rgba(31, 8, 8, 0.97);
+      background: var(--bg-header);
       border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -793,20 +955,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 0.8rem;
+      gap: 2px;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text-dim);
     }
 
     .bottom-nav-btn.active {
-      color: #ffffff;
+      color: var(--accent);
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 46px 20px;
+      padding: 40px 20px;
       background: var(--bg-surface);
       border: 1px dashed var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -816,15 +978,15 @@
 
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 76px;
       left: 50%;
       transform: translate3d(-50%, 16px, 0);
-      background: #2f0d0d;
-      color: #fff;
-      border: 1.5px solid var(--red-bright);
-      padding: 10px 22px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent);
+      padding: 9px 20px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       z-index: 100;
       opacity: 0;
@@ -834,7 +996,7 @@
 
     @media (min-width: 768px) {
       .toast {
-        bottom: 26px;
+        bottom: 24px;
       }
     }
 
@@ -848,46 +1010,44 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="yacine-red">
   <!-- Header -->
   <header class="topbar">
     <div class="brand">
-      <img class="brand-logo-img" src="data:image/png;base64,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" alt="شعار ياسين تيفي بلس" />
+      <img class="brand-logo-img" src="data:image/png;base64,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" alt="Yacine TV PLUS" />
       <div>
-        <span class="brand-title">ياسين تيفي بلس</span>
+        <span class="brand-title" id="brandTitleText">ياسين تيفي بلس</span>
         <span class="brand-sub">Yacine TV PLUS</span>
       </div>
     </div>
 
     <nav class="desktop-nav" aria-label="الأقسام الرئيسية">
-      <button class="nav-btn active" data-focusable="true" data-page="matches">⚽ المباريات</button>
-      <button class="nav-btn" data-focusable="true" data-page="channels">📡 القنوات الفضائية</button>
+      <button class="nav-btn active" data-focusable="true" data-page="matches" id="navMatches">⚽ <span data-i18n="matches">المباريات</span></button>
+      <button class="nav-btn" data-focusable="true" data-page="channels" id="navChannels">📡 <span data-i18n="channels">القنوات الفضائية</span></button>
     </nav>
 
-    <div class="topbar-right">
-      <button class="settings-icon-btn" data-focusable="true" data-page="settings" aria-label="الإعدادات" title="الإعدادات">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
-    </div>
+    <button class="settings-icon-btn" data-focusable="true" data-page="settings" aria-label="الإعدادات" title="الإعدادات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
   </header>
 
   <main class="container">
     <!-- Top Ad Banner Space -->
     <div id="adBanner" class="ad-banner">
-      <span class="ad-tag">إعلان</span>
-      <span class="ad-text">مساحة إعلانية مميزة • ياسين تيفي بلس (Yacine TV PLUS)</span>
+      <span class="ad-tag" data-i18n="adTag">إعلان</span>
+      <span class="ad-text" data-i18n="adText">مساحة إعلانية مميزة • ياسين تيفي بلس (Yacine TV PLUS)</span>
       <span class="ad-tag">728×90</span>
     </div>
 
     <!-- SECTION 1: MATCHES -->
     <section id="page-matches" class="matches-stage anim-view">
       <div class="status-tabs-wrap" role="tablist" aria-label="حالة المباريات">
-        <button class="status-tab" data-focusable="true" data-mstatus="upcoming">لم تبدأ</button>
+        <button class="status-tab" data-focusable="true" data-mstatus="upcoming"><span data-i18n="upcoming">لم تبدأ</span></button>
         <button class="status-tab active" data-focusable="true" data-mstatus="live">
           <span class="live-dot"></span>
-          <span>جارية الآن</span>
+          <span data-i18n="live">جارية الآن</span>
         </button>
-        <button class="status-tab" data-focusable="true" data-mstatus="done">انتهت</button>
+        <button class="status-tab" data-focusable="true" data-mstatus="done"><span data-i18n="done">انتهت</span></button>
       </div>
       <div class="matches-grid" id="matchesGrid"></div>
     </section>
@@ -906,18 +1066,50 @@
     <section id="page-settings" class="hidden anim-view">
       <div class="settings-wrap">
         <div class="settings-header">
-          <h2>الإعدادات</h2>
+          <h2 data-i18n="settingsTitle">الإعدادات</h2>
           <button id="closeSettingsBtn" class="close-x-btn" data-focusable="true" aria-label="إغلاق الإعدادات">✕</button>
         </div>
 
         <div class="tz-pill" id="timezonePill">المنطقة الزمنية: (Europe/Istanbul)</div>
 
+        <!-- Language Switcher -->
+        <div class="setting-row">
+          <div class="setting-left">
+            <div class="setting-icon">🌐</div>
+            <div>
+              <span class="setting-title" data-i18n="langTitle">لغة التطبيق</span>
+              <span class="setting-desc" data-i18n="langDesc">اختر اللغة المفضلة ويتم حفظها تلقائياً</span>
+            </div>
+          </div>
+          <select id="langSelect" class="setting-select" data-focusable="true" aria-label="اختيار اللغة">
+            <option value="ar">العربية (الأساسية)</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ (الأمازيغية)</option>
+            <option value="ku">کوردی (الكردية)</option>
+            <option value="ur">اردو (الأردية)</option>
+            <option value="en_simple">Simple English (الخليج)</option>
+          </select>
+        </div>
+
+        <!-- 7 Themes Switcher -->
+        <div class="themes-box">
+          <div class="setting-left">
+            <div class="setting-icon">🎨</div>
+            <div>
+              <span class="setting-title" data-i18n="themeTitle">المظهر والثيمات (7 ثيمات)</span>
+              <span class="setting-desc" data-i18n="themeDesc">يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح</span>
+            </div>
+          </div>
+          <div class="themes-grid" id="themesGrid"></div>
+        </div>
+
         <button class="setting-row" data-focusable="true" id="settingTimeBtn">
           <div class="setting-left">
             <div class="setting-icon">🗓️</div>
             <div>
-              <span class="setting-title">توقيت المباريات</span>
-              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 04:14</span>
+              <span class="setting-title" data-i18n="matchTimeTitle">توقيت المباريات</span>
+              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 04:42</span>
             </div>
           </div>
         </button>
@@ -928,8 +1120,8 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
             </div>
             <div>
-              <span class="setting-title">مشاركة التطبيق</span>
-              <span class="setting-desc">ادعُ أصدقاءك لمتابعة المباريات معاً</span>
+              <span class="setting-title" data-i18n="shareTitle">مشاركة التطبيق</span>
+              <span class="setting-desc" data-i18n="shareDesc">ادعُ أصدقاءك لمتابعة المباريات معاً</span>
             </div>
           </div>
         </button>
@@ -940,8 +1132,8 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="10" width="7" height="5" rx="1" fill="currentColor"/></svg>
             </div>
             <div>
-              <span class="setting-title">النافذة المنبثقة (PiP)</span>
-              <span class="setting-desc">تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى</span>
+              <span class="setting-title" data-i18n="pipTitle">النافذة المنبثقة (PiP)</span>
+              <span class="setting-desc" data-i18n="pipDesc">تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى</span>
             </div>
           </div>
           <div class="switch-track on" id="pipSwitch"><div class="switch-thumb"></div></div>
@@ -951,8 +1143,8 @@
           <div class="setting-left">
             <div class="setting-icon">🗑️</div>
             <div>
-              <span class="setting-title">مسح سجل المفضلة</span>
-              <span class="setting-desc">إزالة جميع القنوات الفضائية المحفوظة</span>
+              <span class="setting-title" data-i18n="clearFavTitle">مسح سجل المفضلة</span>
+              <span class="setting-desc" data-i18n="clearFavDesc">إزالة جميع القنوات الفضائية المحفوظة</span>
             </div>
           </div>
         </button>
@@ -961,20 +1153,20 @@
           <div class="setting-left">
             <div class="setting-icon">✨</div>
             <div>
-              <span class="setting-title">إعادة الضبط</span>
-              <span class="setting-desc">إعادة ضبط التطبيق وحذف الملفات المؤقتة</span>
+              <span class="setting-title" data-i18n="resetTitle">إعادة الضبط</span>
+              <span class="setting-desc" data-i18n="resetDesc">إعادة ضبط التطبيق وحذف الملفات المؤقتة</span>
             </div>
           </div>
         </button>
 
-        <div class="settings-group-label">قنوات التواصل والدعم</div>
+        <div class="settings-group-label" data-i18n="supportLabel">قنوات التواصل والدعم</div>
 
         <button class="setting-row" data-focusable="true" id="settingInstaBtn">
           <div class="setting-left">
             <div class="setting-icon">📣</div>
             <div>
-              <span class="setting-title">انستغرام للإعلانات</span>
-              <span class="setting-desc">تواصل معنا للحجز والإعلانات التجارية</span>
+              <span class="setting-title" data-i18n="instaTitle">انستغرام للإعلانات</span>
+              <span class="setting-desc" data-i18n="instaDesc">تواصل معنا للحجز والإعلانات التجارية</span>
             </div>
           </div>
         </button>
@@ -986,15 +1178,15 @@
   <nav class="bottom-nav" aria-label="التنقل السفلي">
     <button class="bottom-nav-btn active" data-page="matches">
       <span>⚽</span>
-      <span>المباريات</span>
+      <span data-i18n="matches">المباريات</span>
     </button>
     <button class="bottom-nav-btn" data-page="channels">
       <span>📡</span>
-      <span>القنوات</span>
+      <span data-i18n="channelsShort">القنوات</span>
     </button>
     <button class="bottom-nav-btn" data-page="settings">
       <span>⚙️</span>
-      <span>الإعدادات</span>
+      <span data-i18n="settingsTitle">الإعدادات</span>
     </button>
   </nav>
 
@@ -1005,87 +1197,148 @@
       'use strict';
 
       const MATCHES = [
-        {
-          id: 'm_live_1', status: 'live', minute: '64\'', score: '2 - 1', time: '20:30',
-          home: 'النصر', away: 'القادسية', homeColor: '#eab308', awayColor: '#dc2626',
-          league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD'
-        },
-        {
-          id: 'm_live_2', status: 'live', minute: '38\'', score: '1 - 1', time: '18:15',
-          home: 'الأهلي', away: 'الفيصلي', homeColor: '#059669', awayColor: '#9f1239',
-          league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD'
-        },
-        {
-          id: 'm_live_3', status: 'live', minute: '72\'', score: '3 - 1', time: '22:30',
-          home: 'بايرن ميونخ', away: 'بادربورن', homeColor: '#b91c1c', awayColor: '#1d4ed8',
-          league: 'الدوري الألماني', channel: 'beIN SPORTS 3'
-        },
-        {
-          id: 'm_live_4', status: 'live', minute: '21\'', score: '0 - 0', time: '23:00',
-          home: 'ديبورتيفو ألافيس', away: 'إسبانيول', homeColor: '#1d4ed8', awayColor: '#0284c7',
-          league: 'الدوري الإسباني', channel: 'beIN SPORTS 3'
-        },
-        {
-          id: 'm_up_1', status: 'upcoming', score: '', time: '15:30',
-          home: 'تشيلسي', away: 'ليفربول', homeColor: '#1d4ed8', awayColor: '#dc2626',
-          league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1'
-        },
-        {
-          id: 'm_up_2', status: 'upcoming', score: '', time: '18:00',
-          home: 'مانشستر يونايتد', away: 'كوفنتري سيتي', homeColor: '#dc2626', awayColor: '#0284c7',
-          league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 2'
-        },
-        {
-          id: 'm_up_3', status: 'upcoming', score: '', time: '23:00',
-          home: 'برينتفورد', away: 'مانشستر سيتي', homeColor: '#b91c1c', awayColor: '#38bdf8',
-          league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1'
-        },
-        {
-          id: 'm_up_4', status: 'upcoming', score: '', time: '23:00',
-          home: 'برشلونة', away: 'سيلتا فيغو', homeColor: '#1e3a8a', awayColor: '#38bdf8',
-          league: 'الدوري الإسباني', channel: 'beIN SPORTS 3'
-        },
-        {
-          id: 'm_done_1', status: 'done', score: '3 - 0', time: 'انتهت',
-          home: 'الهلال', away: 'الدرعية', homeColor: '#1d4ed8', awayColor: '#991b1b',
-          league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD'
-        },
-        {
-          id: 'm_done_2', status: 'done', score: '1 - 1', time: 'انتهت',
-          home: 'توتنهام هوتسبير', away: 'فولهام', homeColor: '#0f172a', awayColor: '#475569',
-          league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1'
-        },
-        {
-          id: 'm_done_3', status: 'done', score: '1 - 0', time: 'انتهت',
-          home: 'الشباب', away: 'الاتفاق', homeColor: '#1f2937', awayColor: '#10b981',
-          league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD'
-        },
-        {
-          id: 'm_done_4', status: 'done', score: '2 - 1', time: 'انتهت',
-          home: 'التعاون', away: 'أبها', homeColor: '#eab308', awayColor: '#dc2626',
-          league: 'الدوري السعودي للمحترفين', channel: 'SSC 2 HD'
-        }
+        { id: 'm_live_1', status: 'live', minute: '64\'', score: '2 - 1', time: '20:30', home: 'النصر', away: 'القادسية', homeColor: '#eab308', awayColor: '#dc2626', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_live_2', status: 'live', minute: '38\'', score: '1 - 1', time: '18:15', home: 'الأهلي', away: 'الفيصلي', homeColor: '#059669', awayColor: '#9f1239', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_live_3', status: 'live', minute: '72\'', score: '3 - 1', time: '22:30', home: 'بايرن ميونخ', away: 'بادربورن', homeColor: '#b91c1c', awayColor: '#1d4ed8', league: 'الدوري الألماني', channel: 'beIN SPORTS 3' },
+        { id: 'm_live_4', status: 'live', minute: '21\'', score: '0 - 0', time: '23:00', home: 'ديبورتيفو ألافيس', away: 'إسبانيول', homeColor: '#1d4ed8', awayColor: '#0284c7', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
+        { id: 'm_up_1', status: 'upcoming', score: '', time: '15:30', home: 'تشيلسي', away: 'ليفربول', homeColor: '#1d4ed8', awayColor: '#dc2626', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_up_2', status: 'upcoming', score: '', time: '18:00', home: 'مانشستر يونايتد', away: 'كوفنتري سيتي', homeColor: '#dc2626', awayColor: '#0284c7', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 2' },
+        { id: 'm_up_3', status: 'upcoming', score: '', time: '23:00', home: 'برينتفورد', away: 'مانشستر سيتي', homeColor: '#b91c1c', awayColor: '#38bdf8', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_up_4', status: 'upcoming', score: '', time: '23:00', home: 'برشلونة', away: 'سيلتا فيغو', homeColor: '#1e3a8a', awayColor: '#38bdf8', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
+        { id: 'm_done_1', status: 'done', score: '3 - 0', time: 'انتهت', home: 'الهلال', away: 'الدرعية', homeColor: '#1d4ed8', awayColor: '#991b1b', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_done_2', status: 'done', score: '1 - 1', time: 'انتهت', home: 'توتنهام هوتسبير', away: 'فولهام', homeColor: '#0f172a', awayColor: '#475569', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
+        { id: 'm_done_3', status: 'done', score: '1 - 0', time: 'انتهت', home: 'الشباب', away: 'الاتفاق', homeColor: '#1f2937', awayColor: '#10b981', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
+        { id: 'm_done_4', status: 'done', score: '2 - 1', time: 'انتهت', home: 'التعاون', away: 'أبها', homeColor: '#eab308', awayColor: '#dc2626', league: 'الدوري السعودي للمحترفين', channel: 'SSC 2 HD' }
       ];
 
       const CHANNELS = [
-        { id: 'bein1', name: 'beIN SPORTS 1', short: 'beIN 1', cat: 'الرياضية', color: 'linear-gradient(135deg,#6d28d9,#3b0764)' },
-        { id: 'bein2', name: 'beIN SPORTS 2', short: 'beIN 2', cat: 'الرياضية', color: 'linear-gradient(135deg,#7c3aed,#4c1d95)' },
-        { id: 'bein3', name: 'beIN SPORTS 3', short: 'beIN 3', cat: 'الرياضية', color: 'linear-gradient(135deg,#5b21b6,#2e1065)' },
-        { id: 'bein_free', name: 'beIN المفتوحة', short: 'beIN', cat: 'الرياضية', color: 'linear-gradient(135deg,#059669,#064e3b)' },
-        { id: 'ssc1', name: 'SSC 1 HD', short: 'SSC 1', cat: 'الرياضية', color: 'linear-gradient(135deg,#047857,#065f46)' },
-        { id: 'ssc2', name: 'SSC 2 HD', short: 'SSC 2', cat: 'الرياضية', color: 'linear-gradient(135deg,#0d9488,#115e59)' },
-        { id: 'alkass', name: 'الكأس 1 HD', short: 'الكأس', cat: 'الرياضية', color: 'linear-gradient(135deg,#dc2626,#7f1d1d)' },
-        { id: 'ad_sports', name: 'أبوظبي الرياضية', short: 'AD', cat: 'الرياضية', color: 'linear-gradient(135deg,#b91c1c,#450a0a)' },
-        { id: 'aljazeera', name: 'الجزيرة', short: 'الجزيرة', cat: 'الإخبارية', color: 'linear-gradient(135deg,#d97706,#78350f)' },
-        { id: 'alarabiya', name: 'العربية', short: 'العربية', cat: 'الإخبارية', color: 'linear-gradient(135deg,#991b1b,#450a0a)' },
-        { id: 'bein_news', name: 'beIN الإخبارية', short: 'NEWS', cat: 'الإخبارية', color: 'linear-gradient(135deg,#1d4ed8,#1e3a8a)' },
-        { id: 'mbc1', name: 'MBC 1', short: 'MBC 1', cat: 'الترفيه', color: 'linear-gradient(135deg,#be123c,#881337)' },
-        { id: 'bein_drama', name: 'beIN دراما', short: 'DRAMA', cat: 'الترفيه', color: 'linear-gradient(135deg,#9f1239,#4c0519)' },
-        { id: 'jeem', name: 'تلفزيون جيم', short: 'جيم', cat: 'الأطفال', color: 'linear-gradient(135deg,#0284c7,#0369a1)' },
-        { id: 'spacetoon', name: 'سبيستون', short: 'سبيستون', cat: 'الأطفال', color: 'linear-gradient(135deg,#2563eb,#1e40af)' }
+        { id: 'bein1', name: 'beIN SPORTS 1', short: 'beIN 1', cat: 'sports', color: 'linear-gradient(135deg,#6d28d9,#3b0764)' },
+        { id: 'bein2', name: 'beIN SPORTS 2', short: 'beIN 2', cat: 'sports', color: 'linear-gradient(135deg,#7c3aed,#4c1d95)' },
+        { id: 'bein3', name: 'beIN SPORTS 3', short: 'beIN 3', cat: 'sports', color: 'linear-gradient(135deg,#5b21b6,#2e1065)' },
+        { id: 'bein_free', name: 'beIN المفتوحة', short: 'beIN', cat: 'sports', color: 'linear-gradient(135deg,#059669,#064e3b)' },
+        { id: 'ssc1', name: 'SSC 1 HD', short: 'SSC 1', cat: 'sports', color: 'linear-gradient(135deg,#047857,#065f46)' },
+        { id: 'ssc2', name: 'SSC 2 HD', short: 'SSC 2', cat: 'sports', color: 'linear-gradient(135deg,#0d9488,#115e59)' },
+        { id: 'alkass', name: 'الكأس 1 HD', short: 'الكأس', cat: 'sports', color: 'linear-gradient(135deg,#dc2626,#7f1d1d)' },
+        { id: 'ad_sports', name: 'أبوظبي الرياضية', short: 'AD', cat: 'sports', color: 'linear-gradient(135deg,#b91c1c,#450a0a)' },
+        { id: 'aljazeera', name: 'الجزيرة', short: 'الجزيرة', cat: 'news', color: 'linear-gradient(135deg,#d97706,#78350f)' },
+        { id: 'alarabiya', name: 'العربية', short: 'العربية', cat: 'news', color: 'linear-gradient(135deg,#991b1b,#450a0a)' },
+        { id: 'bein_news', name: 'beIN الإخبارية', short: 'NEWS', cat: 'news', color: 'linear-gradient(135deg,#1d4ed8,#1e3a8a)' },
+        { id: 'mbc1', name: 'MBC 1', short: 'MBC 1', cat: 'entertainment', color: 'linear-gradient(135deg,#be123c,#881337)' },
+        { id: 'bein_drama', name: 'beIN دراما', short: 'DRAMA', cat: 'entertainment', color: 'linear-gradient(135deg,#9f1239,#4c0519)' },
+        { id: 'jeem', name: 'تلفزيون جيم', short: 'جيم', cat: 'kids', color: 'linear-gradient(135deg,#0284c7,#0369a1)' },
+        { id: 'spacetoon', name: 'سبيستون', short: 'سبيستون', cat: 'kids', color: 'linear-gradient(135deg,#2563eb,#1e40af)' }
       ];
 
-      const CHANNEL_CATS = ['الكل', 'المفضلة ★', 'الرياضية', 'الإخبارية', 'الترفيه', 'الأطفال'];
+      const THEMES = [
+        { id: 'yacine-red', name: 'أحمر ياسين', swatch: '#b81414' },
+        { id: 'amoled-black', name: 'أسود AMOLED', swatch: '#09090b' },
+        { id: 'royal-gold', name: 'ذهبي ملكي', swatch: '#d4af37' },
+        { id: 'emerald-pitch', name: 'أخضر الملاعب', swatch: '#10b981' },
+        { id: 'midnight-blue', name: 'أزرق ليلي', swatch: '#3b82f6' },
+        { id: 'purple-vip', name: 'بنفسجي VIP', swatch: '#a855f7' },
+        { id: 'pearl-light', name: 'نهاري مشرق', swatch: '#e2e8f0' }
+      ];
+
+      const I18N = {
+        ar: {
+          dir: 'rtl', brand: 'ياسين تيفي بلس', matches: 'المباريات', channels: 'القنوات الفضائية', channelsShort: 'القنوات',
+          adTag: 'إعلان', adText: 'مساحة إعلانية مميزة • ياسين تيفي بلس (Yacine TV PLUS)',
+          upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية...',
+          catAll: 'الكل', catFav: 'المفضلة ★', catSports: 'الرياضية', catNews: 'الإخبارية', catEnt: 'الترفيه', catKids: 'الأطفال',
+          settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
+          themeTitle: 'المظهر والثيمات (7 ثيمات)', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
+          matchTimeTitle: 'توقيت المباريات', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
+          pipTitle: 'النافذة المنبثقة (PiP)', pipDesc: 'تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى',
+          clearFavTitle: 'مسح سجل المفضلة', clearFavDesc: 'إزالة جميع القنوات الفضائية المحفوظة',
+          resetTitle: 'إعادة الضبط', resetDesc: 'إعادة ضبط التطبيق وحذف الملفات المؤقتة',
+          supportLabel: 'قنوات التواصل والدعم', instaTitle: 'انستغرام للإعلانات', instaDesc: 'تواصل معنا للحجز والإعلانات التجارية',
+          emptyMatches: 'لا توجد مباريات في هذا القسم حالياً.', emptyChannels: 'لا توجد قنوات مطابقة في هذا القسم.'
+        },
+        en: {
+          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'TV Channels', channelsShort: 'Channels',
+          adTag: 'AD', adText: 'Featured Ad Space • Yacine TV PLUS',
+          upcoming: 'Upcoming', live: 'Live Now', done: 'Finished', searchPh: 'Search satellite channels...',
+          catAll: 'All', catFav: 'Favorites ★', catSports: 'Sports', catNews: 'News', catEnt: 'Entertainment', catKids: 'Kids',
+          settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
+          themeTitle: 'Themes (7 Styles)', themeDesc: 'Selected theme is saved automatically',
+          matchTimeTitle: 'Match Time Format', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
+          pipTitle: 'Picture-in-Picture (PiP)', pipDesc: 'Watch matches in a floating mini window',
+          clearFavTitle: 'Clear Favorites', clearFavDesc: 'Remove all saved satellite channels',
+          resetTitle: 'Reset App', resetDesc: 'Restore default settings and clear cache',
+          supportLabel: 'Support & Contact', instaTitle: 'Instagram for Ads', instaDesc: 'Contact us for sponsorships & ads',
+          emptyMatches: 'No matches available in this tab.', emptyChannels: 'No matching channels found.'
+        },
+        fr: {
+          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matchs', channels: 'Chaînes TV', channelsShort: 'Chaînes',
+          adTag: 'PUB', adText: 'Espace Publicitaire • Yacine TV PLUS',
+          upcoming: 'À venir', live: 'En direct', done: 'Terminés', searchPh: 'Rechercher une chaîne...',
+          catAll: 'Tout', catFav: 'Favoris ★', catSports: 'Sport', catNews: 'Infos', catEnt: 'Divertissement', catKids: 'Enfants',
+          settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
+          themeTitle: 'Thèmes (7 Styles)', themeDesc: 'Thème sauvegardé automatiquement',
+          matchTimeTitle: 'Heure des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
+          pipTitle: 'Image dans l’image (PiP)', pipDesc: 'Regardez en mini-fenêtre flottante',
+          clearFavTitle: 'Vider les favoris', clearFavDesc: 'Supprimer toutes les chaînes enregistrées',
+          resetTitle: 'Réinitialiser', resetDesc: 'Restaurer les paramètres par défaut',
+          supportLabel: 'Contact & Support', instaTitle: 'Instagram Publicité', instaDesc: 'Contactez-nous pour la publicité',
+          emptyMatches: 'Aucun match disponible.', emptyChannels: 'Aucune chaîne trouvée.'
+        },
+        zgh: {
+          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'ⵜⵉⵎⵍⵉⵍⵉⵢⵉⵏ', channels: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ', channelsShort: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ',
+          adTag: 'ⴰⵙⵓⵙⵔ', adText: 'Yacine TV PLUS • ⴰⴷⵖⴰⵔ ⵏ ⵓⵙⵓⵙⵔ',
+          upcoming: 'ⵓⵔⵜⴰ ⴱⴷⵉⵏⵜ', live: 'ⵉⵣⵉⵣⵡⵉⵔ ⴷⵖⵉ', done: 'ⴽⵎⵎⵍⵏⵜ', searchPh: 'ⵔⵣⵓ ⵜⴰⴱⴰⴷⵓⵜ...',
+          catAll: 'ⴰⴽⴽⵯ', catFav: 'ⵉⵙⵎⵓⵏⵏ ★', catSports: 'ⵜⵓⵏⵏⵓⵏⵜ', catNews: 'ⵉⵏⵖⵎⵉⵙⵏ', catEnt: 'ⴰⵙⴼⵔⵃ', catKids: 'ⵉⵎⵥⵢⴰⵏⵏ',
+          settingsTitle: 'ⵉⵙⵖⴰⵍⵏ', tzLabel: 'ⵜⴰⵙⴰⵔⴰⴳⵜ', langTitle: 'ⵜⵓⵜⵍⴰⵢⵜ', langDesc: 'ⵜⵜⵓⵃⴹⴰ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
+          themeTitle: 'ⵉⵎⵓⵏⵏ (7)', themeDesc: 'ⵉⵜⵜⵓⵃⴹⴰ ⵓⵎⵓⵏ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
+          matchTimeTitle: 'ⴰⴽⵓⴷ ⵏ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ', shareTitle: 'ⴱⴹⵓ ⴰⵙⵏⴰⵙ', shareDesc: 'ⵙⵏⵓⴱⴳ ⵉⵎⴷⴷⵓⴽⴽⵯⴰⵍ ⵏⵏⴽ',
+          pipTitle: 'ⴰⵙⴼⵉⵍ ⴰⵎⵥⵢⴰⵏ (PiP)', pipDesc: 'ⵥⵕ ⵜⵉⵎⵍⵉⵍⵉⵜ ⴳ ⵓⵙⴼⵉⵍ ⴰⵎⵥⵢⴰⵏ',
+          clearFavTitle: 'ⵙⴼⴹ ⵉⵙⵎⵓⵏⵏ', clearFavDesc: 'ⴽⴽⵙ ⵜⵉⴱⴰⴷⵓⵜⵉⵏ ⵉⵜⵜⵓⵃⴹⴰⵏ',
+          resetTitle: 'ⴰⵍⵙ ⴰⵙⵖⴰⵍ', resetDesc: 'ⴰⵍⵙ ⵉⵙⵖⴰⵍⵏ ⵉⵎⵣⵡⵓⵔⴰ',
+          supportLabel: 'ⴰⵏⵢⴰⵍⴽⴰⵎ', instaTitle: 'Instagram', instaDesc: 'ⴰⵏⵢⴰⵍⴽⴰⵎ ⵉ ⵓⵙⵓⵙⵔ',
+          emptyMatches: 'ⵓⵔ ⵍⵍⵉⵏⵜ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ.', emptyChannels: 'ⵓⵔ ⵜⴻⵜⵜⵓⴼⴰ ⵜⴱⴰⴷⵓⵜ.'
+        },
+        ku: {
+          dir: 'rtl', brand: 'یاسین تیڤی پڵەس', matches: 'یارییەکان', channels: 'کەناڵەکان', channelsShort: 'کەناڵەکان',
+          adTag: 'ڕیکلام', adText: 'شوێنی ڕیکلام • Yacine TV PLUS',
+          upcoming: 'دەستی پێنەکردووە', live: 'ڕاستەوخۆ', done: 'تەواوبوو', searchPh: 'گەڕان بۆ کەناڵ...',
+          catAll: 'هەموو', catFav: 'دڵخوازەکان ★', catSports: 'وەرزش', catNews: 'هەواڵ', catEnt: 'کات بەسەربردن', catKids: 'منداڵان',
+          settingsTitle: 'ڕێکخستنەکان', tzLabel: 'کاتی ناوچە', langTitle: 'زمانی بەرنامە', langDesc: 'بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
+          themeTitle: 'ڕووکارەکان (7 ڕووکار)', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
+          matchTimeTitle: 'کاتی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
+          pipTitle: 'پەنجەرەی بچووک (PiP)', pipDesc: 'سەیرکردنی یاری لە پەنجەرەیەکی بچووکدا',
+          clearFavTitle: 'سڕینەوەی دڵخوازەکان', clearFavDesc: 'لابردنی هەموو کەناڵە پاشەکەوتکراوەکان',
+          resetTitle: 'ڕێکخستنەوە', resetDesc: 'گەڕاندنەوەی ڕێکخستنە سەرەتاییەکان',
+          supportLabel: 'پەیوەندی و پشتگیری', instaTitle: 'ئینستاگرام بۆ ڕیکلام', instaDesc: 'پەیوەندیمان پێوە بکە بۆ ڕیکلام',
+          emptyMatches: 'هیچ یارییەک نییە.', emptyChannels: 'هیچ کەناڵێک نەدۆزرایەوە.'
+        },
+        ur: {
+          dir: 'rtl', brand: 'یاسین ٹی وی پلس', matches: 'میچز', channels: 'ٹی وی چینلز', channelsShort: 'چینلز',
+          adTag: 'اشتہار', adText: 'اشتہار کی جگہ • Yacine TV PLUS',
+          upcoming: 'آنے والے', live: 'براہ راست', done: 'مکمل', searchPh: 'چینل تلاش کریں...',
+          catAll: 'سب', catFav: 'پسندیدہ ★', catSports: 'اسپورٹس', catNews: 'خبریں', catEnt: 'تفریح', catKids: 'بچے',
+          settingsTitle: 'ترتیبات', tzLabel: 'ٹائم زون', langTitle: 'زبان', langDesc: 'خودکار طور پر محفوظ ہو جاتی ہے',
+          themeTitle: 'تھیمز (7 ڈیزائن)', themeDesc: 'منتخب کردہ تھیم محفوظ رہتا ہے',
+          matchTimeTitle: 'میچ کا وقت', shareTitle: 'ایپ شیئر کریں', shareDesc: 'دوستوں کو مدعو کریں',
+          pipTitle: 'پکچر ان پکچر (PiP)', pipDesc: 'چھوٹی ونڈو میں میچ دیکھیں',
+          clearFavTitle: 'پسندیدہ صاف کریں', clearFavDesc: 'محفوظ چینلز ہٹائیں',
+          resetTitle: 'ری سیٹ کریں', resetDesc: 'ڈیفالٹ ترتیبات بحال کریں',
+          supportLabel: 'رابطہ اور سپورٹ', instaTitle: 'انسٹاگرام برائے اشتہارات', instaDesc: 'اشتہارات کے لیے رابطہ کریں',
+          emptyMatches: 'کوئی میچ دستیاب نہیں۔', emptyChannels: 'کوئی چینل نہیں ملا۔'
+        },
+        en_simple: {
+          dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'Channels', channelsShort: 'Channels',
+          adTag: 'AD', adText: 'Ad Banner • Yacine TV PLUS',
+          upcoming: 'Soon', live: 'Live', done: 'Ended', searchPh: 'Find channel...',
+          catAll: 'All', catFav: 'Fav ★', catSports: 'Sports', catNews: 'News', catEnt: 'Movies & TV', catKids: 'Kids',
+          settingsTitle: 'Settings', tzLabel: 'Time', langTitle: 'Language', langDesc: 'Saved automatically',
+          themeTitle: 'Themes (7)', themeDesc: 'Theme stays saved',
+          matchTimeTitle: 'Match Clock', shareTitle: 'Share App', shareDesc: 'Send to friends',
+          pipTitle: 'Mini Window (PiP)', pipDesc: 'Watch in small screen',
+          clearFavTitle: 'Clear Favs', clearFavDesc: 'Delete saved channels',
+          resetTitle: 'Reset App', resetDesc: 'Back to default',
+          supportLabel: 'Contact', instaTitle: 'Instagram Ads', instaDesc: 'Message for ads',
+          emptyMatches: 'No matches now.', emptyChannels: 'No channels found.'
+        }
+      };
 
       function loadStore(key, fallback) {
         try {
@@ -1106,25 +1359,69 @@
         page: 'matches',
         prevPage: 'matches',
         matchStatus: 'live',
-        channelCat: 'الكل',
+        channelCat: 'all',
         channelQuery: '',
         favorites: loadStore('yacine_fav_channels', ['bein1', 'ssc1']),
         pipEnabled: loadStore('yacine_pip', true),
-        hour12: loadStore('yacine_h12', false)
+        hour12: loadStore('yacine_h12', false),
+        lang: loadStore('yacine_lang', 'ar'),
+        theme: loadStore('yacine_theme', 'yacine-red')
       };
+
+      function t(key) {
+        const dict = I18N[state.lang] || I18N.ar;
+        return dict[key] || I18N.ar[key] || key;
+      }
 
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+      }
+
+      function applyTheme(themeId) {
+        state.theme = themeId;
+        document.body.setAttribute('data-theme', themeId);
+        saveStore('yacine_theme', themeId);
+        renderThemesGrid();
+      }
+
+      function applyLanguage(langCode) {
+        state.lang = langCode;
+        saveStore('yacine_lang', langCode);
+        const dict = I18N[langCode] || I18N.ar;
+        document.documentElement.lang = langCode === 'en_simple' ? 'en' : langCode;
+        document.documentElement.dir = dict.dir;
+        document.getElementById('brandTitleText').textContent = dict.brand;
+        document.getElementById('channelSearchInput').placeholder = dict.searchPh;
+        document.getElementById('langSelect').value = langCode;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.textContent = dict[k];
+        });
+
+        updateSettingsClock();
+        renderMatches();
+        renderChannelCats();
+        renderChannels();
+      }
+
+      function renderThemesGrid() {
+        document.getElementById('themesGrid').innerHTML = THEMES.map(th => `
+          <button class="theme-chip ${state.theme === th.id ? 'active' : ''}" data-focusable="true" data-pick-theme="${th.id}">
+            <span class="theme-swatch" style="background:${th.swatch};"></span>
+            <span>${th.name}</span>
+          </button>
+        `).join('');
       }
 
       function teamCrest(name, color) {
         const ch = (name || 'ف').trim().charAt(0);
         return `
-          <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
             <path d="M24 3L42 10v13c0 11.5-7.6 19.8-18 22.5C13.6 42.8 6 34.5 6 23V10L24 3z" fill="${color}" stroke="rgba(255,255,255,0.5)" stroke-width="1.8"/>
             <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="900" font-size="16">${ch}</text>
           </svg>
@@ -1135,7 +1432,7 @@
         const filtered = MATCHES.filter(m => m.status === state.matchStatus);
         const grid = document.getElementById('matchesGrid');
         if (!filtered.length) {
-          grid.innerHTML = `<div class="empty-state">لا توجد مباريات في هذا القسم حالياً.</div>`;
+          grid.innerHTML = `<div class="empty-state">${t('emptyMatches')}</div>`;
           return;
         }
 
@@ -1144,16 +1441,16 @@
           let centerTop = m.time;
           if (m.status === 'live') {
             centerTop = m.score;
-            statusBadge = `<span class="state-pill state-live"><span class="live-dot"></span> جارية الآن • ${m.minute}</span>`;
+            statusBadge = `<span class="state-pill state-live"><span class="live-dot"></span> ${t('live')} • ${m.minute}</span>`;
           } else if (m.status === 'upcoming') {
-            statusBadge = `<span class="state-pill state-upcoming">لم تبدأ</span>`;
+            statusBadge = `<span class="state-pill state-upcoming">${t('upcoming')}</span>`;
           } else {
             centerTop = m.score;
-            statusBadge = `<span class="state-pill state-done">انتهت</span>`;
+            statusBadge = `<span class="state-pill state-done">${t('done')}</span>`;
           }
 
           return `
-            <button class="match-card anim-card" style="animation-delay:${idx * 35}ms" data-focusable="true" data-open-match="${m.id}">
+            <button class="match-card anim-card" style="animation-delay:${idx * 30}ms" data-focusable="true" data-open-match="${m.id}">
               <div class="match-head">
                 ${statusBadge}
                 <span class="channel-badge">📺 ${m.channel}</span>
@@ -1178,30 +1475,38 @@
       }
 
       function renderChannelCats() {
-        document.getElementById('channelCats').innerHTML = CHANNEL_CATS.map(cat =>
-          `<button class="cat-pill ${state.channelCat === cat ? 'active' : ''}" data-focusable="true" data-ccat="${cat}">${cat}</button>`
+        const cats = [
+          { id: 'all', label: t('catAll') },
+          { id: 'fav', label: t('catFav') },
+          { id: 'sports', label: t('catSports') },
+          { id: 'news', label: t('catNews') },
+          { id: 'entertainment', label: t('catEnt') },
+          { id: 'kids', label: t('catKids') }
+        ];
+        document.getElementById('channelCats').innerHTML = cats.map(c =>
+          `<button class="cat-pill ${state.channelCat === c.id ? 'active' : ''}" data-focusable="true" data-ccat="${c.id}">${c.label}</button>`
         ).join('');
       }
 
       function renderChannels() {
         const q = state.channelQuery.trim().toLowerCase();
         const filtered = CHANNELS.filter(c => {
-          if (state.channelCat === 'المفضلة ★' && !state.favorites.includes(c.id)) return false;
-          if (state.channelCat !== 'الكل' && state.channelCat !== 'المفضلة ★' && c.cat !== state.channelCat) return false;
+          if (state.channelCat === 'fav' && !state.favorites.includes(c.id)) return false;
+          if (state.channelCat !== 'all' && state.channelCat !== 'fav' && c.cat !== state.channelCat) return false;
           if (q && !c.name.toLowerCase().includes(q)) return false;
           return true;
         });
 
         const grid = document.getElementById('channelsGrid');
         if (!filtered.length) {
-          grid.innerHTML = `<div class="empty-state">لا توجد قنوات مطابقة في هذا القسم.</div>`;
+          grid.innerHTML = `<div class="empty-state">${t('emptyChannels')}</div>`;
           return;
         }
 
         grid.innerHTML = filtered.map((c, idx) => {
           const isFav = state.favorites.includes(c.id);
           return `
-            <div class="channel-cube anim-card" style="animation-delay:${idx * 22}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id}">
+            <div class="channel-cube anim-card" style="animation-delay:${idx * 20}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id}">
               <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id}" aria-label="تفضيل ${c.name}" title="مفضلة">★</button>
               <div class="channel-img-badge" style="background:${c.color};">${c.short}</div>
               <span class="channel-cube-name">${c.name}</span>
@@ -1213,7 +1518,7 @@
       function updateSettingsClock() {
         const now = new Date();
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Istanbul';
-        document.getElementById('timezonePill').textContent = `المنطقة الزمنية: (${tz})`;
+        document.getElementById('timezonePill').textContent = `${t('tzLabel')}: (${tz})`;
         const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: state.hour12 });
         document.getElementById('liveClockDesc').textContent = `GMT+03:00 | ${timeStr}`;
       }
@@ -1241,6 +1546,13 @@
 
       // Click Handling
       document.addEventListener('click', (e) => {
+        const themeBtn = e.target.closest('[data-pick-theme]');
+        if (themeBtn) {
+          applyTheme(themeBtn.dataset.pickTheme);
+          showToast('تم تطبيق وحفظ الثيم');
+          return;
+        }
+
         const favBtn = e.target.closest('[data-toggle-fav]');
         if (favBtn) {
           e.stopPropagation();
@@ -1287,13 +1599,18 @@
         const chCube = e.target.closest('[data-open-channel]');
         if (chCube) {
           const ch = CHANNELS.find(x => x.id === chCube.dataset.openChannel);
-          if (ch) showToast(`تم اختيار قناة ${ch.name}`);
+          if (ch) showToast(`${ch.name}`);
         }
       });
 
       document.getElementById('channelSearchInput').addEventListener('input', (e) => {
         state.channelQuery = e.target.value;
         renderChannels();
+      });
+
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        applyLanguage(e.target.value);
+        showToast('تم حفظ اللغة المختارة');
       });
 
       // Settings Actions
@@ -1305,14 +1622,14 @@
         state.hour12 = !state.hour12;
         saveStore('yacine_h12', state.hour12);
         updateSettingsClock();
-        showToast(state.hour12 ? 'تم التبديل إلى نظام 12 ساعة' : 'تم التبديل إلى نظام 24 ساعة');
+        showToast(state.hour12 ? '12H' : '24H');
       });
 
       document.getElementById('settingShareBtn').addEventListener('click', () => {
         if (navigator.share) {
-          navigator.share({ title: 'ياسين تيفي بلس', text: 'تابع المباريات والقنوات الفضائية عبر ياسين تيفي بلس' }).catch(() => {});
+          navigator.share({ title: 'Yacine TV PLUS', text: 'ياسين تيفي بلس' }).catch(() => {});
         } else {
-          showToast('تم تجهيز رابط مشاركة ياسين تيفي بلس');
+          showToast('Yacine TV PLUS');
         }
       });
 
@@ -1320,14 +1637,13 @@
         state.pipEnabled = !state.pipEnabled;
         saveStore('yacine_pip', state.pipEnabled);
         syncPipUI();
-        showToast(state.pipEnabled ? 'تم تفعيل النافذة المنبثقة (PiP)' : 'تم إيقاف النافذة المنبثقة (PiP)');
       });
 
       document.getElementById('settingClearFavBtn').addEventListener('click', () => {
         state.favorites = [];
         saveStore('yacine_fav_channels', []);
         renderChannels();
-        showToast('تم مسح سجل القنوات المفضلة');
+        showToast('تم مسح المفضلة');
       });
 
       document.getElementById('settingResetBtn').addEventListener('click', () => {
@@ -1337,17 +1653,17 @@
         saveStore('yacine_fav_channels', state.favorites);
         saveStore('yacine_pip', true);
         saveStore('yacine_h12', false);
+        applyTheme('yacine-red');
+        applyLanguage('ar');
         syncPipUI();
-        updateSettingsClock();
-        renderChannels();
-        showToast('تمت إعادة ضبط التطبيق بنجاح');
+        showToast('تمت إعادة الضبط');
       });
 
       document.getElementById('settingInstaBtn').addEventListener('click', () => {
-        showToast('انستغرام للإعلانات: @YacineTVPlus');
+        showToast('@YacineTVPlus');
       });
 
-      // Spatial D-Pad / Smart TV Remote Control Navigation
+      // Spatial D-Pad / Smart TV Remote Control Navigation (with Top Ad-Banner Scroll Fix)
       function getVisibleFocusables() {
         return Array.from(document.querySelectorAll('[data-focusable="true"]')).filter(el => {
           return el.offsetParent !== null && !el.closest('.hidden');
@@ -1395,14 +1711,21 @@
 
         if (best) {
           best.focus();
-          best.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          if (dir === 'ArrowUp' && best.closest('.topbar, .status-tabs-wrap, .search-box, .settings-header')) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            best.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          }
+        } else if (dir === 'ArrowUp') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
 
       document.addEventListener('keydown', (e) => {
-        const isTyping = document.activeElement && document.activeElement.tagName === 'INPUT';
+        const isTyping = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT');
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
           if (isTyping && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+          if (document.activeElement && document.activeElement.tagName === 'SELECT' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
           e.preventDefault();
           moveFocusSpatial(e.key);
         } else if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('channel-cube')) {
@@ -1414,12 +1737,10 @@
         }
       });
 
-      // Init
+      // Init with saved theme & language
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
       syncPipUI();
-      updateSettingsClock();
-      renderMatches();
-      renderChannelCats();
-      renderChannels();
     })();
   </script>
 </body>
