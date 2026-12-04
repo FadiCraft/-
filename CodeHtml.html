@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Default Primary Theme: AMOLED Black + Yacine Red */
       --bg-base: #070709;
       --bg-surface: #111115;
       --bg-card: #16161b;
@@ -185,7 +184,6 @@
       flex-shrink: 0;
     }
 
-    /* Lightweight 120fps GPU Animations */
     @keyframes viewFadeIn {
       from { opacity: 0; transform: translate3d(0, 8px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -209,7 +207,6 @@
       animation: cardPop 0.24s var(--ease-120) both;
     }
 
-    /* 120fps GPU-Accelerated Focus & Active States */
     [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .theme-chip, .ad-banner, .bottom-nav-btn {
       will-change: transform;
       transition: transform 0.15s var(--ease-120), background-color 0.15s var(--ease-120), border-color 0.15s var(--ease-120), box-shadow 0.15s var(--ease-120);
@@ -389,16 +386,6 @@
       min-width: 0;
     }
 
-    .ad-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-    }
-
     .ad-text {
       font-size: clamp(0.8rem, 1.5vw, 0.92rem);
       font-weight: 800;
@@ -425,7 +412,6 @@
       border: 1px solid var(--border-subtle);
     }
 
-    /* 3 Status Tabs (Live Centered) */
     .status-tabs-wrap {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -483,7 +469,6 @@
       100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
     }
 
-    /* Search Box (Channels Section) */
     .search-box {
       position: relative;
       max-width: 620px;
@@ -512,7 +497,6 @@
       pointer-events: none;
     }
 
-    /* Channel Category Pills */
     .cat-row {
       display: flex;
       align-items: center;
@@ -558,7 +542,7 @@
       box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    /* Distinct Background Pattern 1: Match Cards (Stadium Pitch Lines) */
+    /* Match Cards */
     .matches-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -658,6 +642,15 @@
       text-align: center;
     }
 
+    .team-logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px;
+    }
+
     .team-name {
       font-size: clamp(0.92rem, 1.5vw, 1.05rem);
       font-weight: 900;
@@ -693,7 +686,7 @@
       line-height: 1.3;
     }
 
-    /* Distinct Background Pattern 2: Channel Cubes (Satellite Wave Rings) */
+    /* Channel Cubes */
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -739,16 +732,22 @@
       background-color: var(--bg-card-hover);
     }
 
-    /* Monochrome Gray Uniform Channel Icon */
-    .channel-mono-badge {
-      width: 56px;
-      height: 56px;
+    .channel-logo-wrap {
+      width: 66px;
+      height: 66px;
       border-radius: 16px;
-      background: rgba(156, 163, 175, 0.14);
-      border: 1px solid rgba(156, 163, 175, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       place-items: center;
-      color: var(--icon-gray);
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .channel-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .channel-cube-name {
@@ -884,7 +883,6 @@
       cursor: pointer;
     }
 
-    /* Themes Grid inside Settings */
     .themes-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -971,7 +969,6 @@
       padding-inline-start: 4px;
     }
 
-    /* Mobile Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1010,12 +1007,22 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px 20px;
+      padding: 38px 20px;
       background: var(--bg-surface);
       border: 1px dashed var(--border-subtle);
       border-radius: var(--radius-lg);
       color: var(--text-muted);
       font-weight: 700;
+    }
+
+    .retry-btn {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: var(--accent-mid);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
     }
 
     .toast {
@@ -1164,7 +1171,7 @@
             </div>
             <div>
               <span class="setting-title" data-i18n="matchTimeTitle">توقيت المباريات</span>
-              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 04:58</span>
+              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 05:12</span>
             </div>
           </div>
         </button>
@@ -1235,7 +1242,7 @@
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation (Monochrome Gray Icons) -->
+  <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="التنقل السفلي">
     <button class="bottom-nav-btn active" data-page="matches">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6l4 4-1.5 5h-5L8 10z"/></svg>
@@ -1257,37 +1264,31 @@
     (function () {
       'use strict';
 
-      const MATCHES = [
-        { id: 'm_live_1', status: 'live', minute: '64\'', score: '2 - 1', time: '20:30', home: 'النصر', away: 'القادسية', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_live_2', status: 'live', minute: '38\'', score: '1 - 1', time: '18:15', home: 'الأهلي', away: 'الفيصلي', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_live_3', status: 'live', minute: '72\'', score: '3 - 1', time: '22:30', home: 'بايرن ميونخ', away: 'بادربورن', league: 'الدوري الألماني', channel: 'beIN SPORTS 3' },
-        { id: 'm_live_4', status: 'live', minute: '21\'', score: '0 - 0', time: '23:00', home: 'ديبورتيفو ألافيس', away: 'إسبانيول', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
-        { id: 'm_up_1', status: 'upcoming', score: '', time: '15:30', home: 'تشيلسي', away: 'ليفربول', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_up_2', status: 'upcoming', score: '', time: '18:00', home: 'مانشستر يونايتد', away: 'كوفنتري سيتي', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 2' },
-        { id: 'm_up_3', status: 'upcoming', score: '', time: '23:00', home: 'برينتفورد', away: 'مانشستر سيتي', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_up_4', status: 'upcoming', score: '', time: '23:00', home: 'برشلونة', away: 'سيلتا فيغو', league: 'الدوري الإسباني', channel: 'beIN SPORTS 3' },
-        { id: 'm_done_1', status: 'done', score: '3 - 0', time: 'انتهت', home: 'الهلال', away: 'الدرعية', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_done_2', status: 'done', score: '1 - 1', time: 'انتهت', home: 'توتنهام هوتسبير', away: 'فولهام', league: 'الدوري الإنجليزي الممتاز', channel: 'beIN SPORTS 1' },
-        { id: 'm_done_3', status: 'done', score: '1 - 0', time: 'انتهت', home: 'الشباب', away: 'الاتفاق', league: 'الدوري السعودي للمحترفين', channel: 'SSC 1 HD' },
-        { id: 'm_done_4', status: 'done', score: '2 - 1', time: 'انتهت', home: 'التعاون', away: 'أبها', league: 'الدوري السعودي للمحترفين', channel: 'SSC 2 HD' }
+      // Primary & Backup API Base URLs
+      const API_BASES = [
+        'https://mob.ytvplus.buzz/ytvplus',
+        'https://ytv-42qp.onrender.com/ytvplus'
       ];
 
-      const CHANNELS = [
-        { id: 'bein1', name: 'beIN SPORTS 1', cat: 'sports' },
-        { id: 'bein2', name: 'beIN SPORTS 2', cat: 'sports' },
-        { id: 'bein3', name: 'beIN SPORTS 3', cat: 'sports' },
-        { id: 'bein_free', name: 'beIN المفتوحة', cat: 'sports' },
-        { id: 'ssc1', name: 'SSC 1 HD', cat: 'sports' },
-        { id: 'ssc2', name: 'SSC 2 HD', cat: 'sports' },
-        { id: 'alkass', name: 'الكأس 1 HD', cat: 'sports' },
-        { id: 'ad_sports', name: 'أبوظبي الرياضية', cat: 'sports' },
-        { id: 'aljazeera', name: 'الجزيرة', cat: 'news' },
-        { id: 'alarabiya', name: 'العربية', cat: 'news' },
-        { id: 'bein_news', name: 'beIN الإخبارية', cat: 'news' },
-        { id: 'mbc1', name: 'MBC 1', cat: 'entertainment' },
-        { id: 'bein_drama', name: 'beIN دراما', cat: 'entertainment' },
-        { id: 'jeem', name: 'تلفزيون جيم', cat: 'kids' },
-        { id: 'spacetoon', name: 'سبيستون', cat: 'kids' }
+      // Fallback Sample Data (shown only if both APIs are unreachable)
+      const FALLBACK_MATCHES = [
+        { title: 'Neom SC x Al Kholood', league: 'السعودية, الدوري السعودي', team1: 'نيوم', team2: 'الخلود', team1_logo: '', team2_logo: '', time: '15:40', status: 'لم تبدأ', score: '-', channel: 'Thmanyah 2 | ثمانية 2', id_live: 'live_tv_panel_3be9ec6c73ec25174edae53bca13d544' },
+        { title: 'الشرطة x دهوك', league: 'الدوري العراقي', team1: 'الشرطة', team2: 'دهوك', team1_logo: '', team2_logo: '', time: '14:00', status: 'لم تبدأ', score: '', channel: 'الرابعة الرياضية', id_live: '' }
+      ];
+
+      const FALLBACK_TOPICS = [
+        { id_topic: 'hot_now', name_topic: 'الأكثر مشاهدة', img_url_topic: '' },
+        { id_topic: 'bein_sport', name_topic: 'بي ان سبورت', img_url_topic: '' },
+        { id_topic: 'bein_entir', name_topic: 'بي ان ترفيه', img_url_topic: '' },
+        { id_topic: 'shahid', name_topic: 'شاهد', img_url_topic: '' },
+        { id_topic: 'alwan', name_topic: 'الوان', img_url_topic: '' },
+        { id_topic: 'rotana', name_topic: 'روتانا', img_url_topic: '' }
+      ];
+
+      const FALLBACK_CHANNELS = [
+        { type: 'tv', id_live: 'live_tv_beinsport1', name: 'Bein S. 1', img_url: '', id_topic: 'hot_now' },
+        { type: 'tv', id_live: 'live_tv_marrocow1', name: 'Al Aoula | قناة الاولى', img_url: '', id_topic: 'hot_now' },
+        { type: 'tv', id_live: 'live_tv_beinsport2', name: 'Bein S. 2', img_url: '', id_topic: 'hot_now' }
       ];
 
       const THEME_META = [
@@ -1305,7 +1306,7 @@
           dir: 'rtl', brand: 'ياسين تيفي بلس', matches: 'المباريات', channels: 'القنوات الفضائية', channelsShort: 'القنوات',
           adText: 'انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث التحديثات • @Yacinetv_plus', adCta: 'انضم الآن',
           upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية...',
-          catAll: 'الكل', catFav: 'المفضلة', catSports: 'الرياضية', catNews: 'الإخبارية', catEnt: 'الترفيه', catKids: 'الأطفال',
+          catFav: 'المفضلة', loading: 'جاري تحميل البيانات...', retry: 'إعادة المحاولة',
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
           themeTitle: 'المظهر والثيمات', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
           matchTimeTitle: 'توقيت المباريات', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
@@ -1320,7 +1321,7 @@
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'TV Channels', channelsShort: 'Channels',
           adText: 'Join our official Telegram channel for the latest updates • @Yacinetv_plus', adCta: 'Join Now',
           upcoming: 'Upcoming', live: 'Live Now', done: 'Finished', searchPh: 'Search satellite channels...',
-          catAll: 'All', catFav: 'Favorites', catSports: 'Sports', catNews: 'News', catEnt: 'Entertainment', catKids: 'Kids',
+          catFav: 'Favorites', loading: 'Loading...', retry: 'Retry',
           settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
           themeTitle: 'Themes', themeDesc: 'Selected theme is saved automatically',
           matchTimeTitle: 'Match Time Format', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
@@ -1335,7 +1336,7 @@
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matchs', channels: 'Chaînes TV', channelsShort: 'Chaînes',
           adText: 'Rejoignez notre chaîne Telegram officielle • @Yacinetv_plus', adCta: 'Rejoindre',
           upcoming: 'À venir', live: 'En direct', done: 'Terminés', searchPh: 'Rechercher une chaîne...',
-          catAll: 'Tout', catFav: 'Favoris', catSports: 'Sport', catNews: 'Infos', catEnt: 'Divertissement', catKids: 'Enfants',
+          catFav: 'Favoris', loading: 'Chargement...', retry: 'Réessayer',
           settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
           themeTitle: 'Thèmes', themeDesc: 'Thème sauvegardé automatiquement',
           matchTimeTitle: 'Heure des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
@@ -1350,7 +1351,7 @@
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'ⵜⵉⵎⵍⵉⵍⵉⵢⵉⵏ', channels: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ', channelsShort: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ',
           adText: 'ⴽⵛⵎ ⵖⵔ Telegram ⵏⵏⵖ • @Yacinetv_plus', adCta: 'ⴽⵛⵎ ⴷⵖⵉ',
           upcoming: 'ⵓⵔⵜⴰ ⴱⴷⵉⵏⵜ', live: 'ⵉⵣⵉⵣⵡⵉⵔ ⴷⵖⵉ', done: 'ⴽⵎⵎⵍⵏⵜ', searchPh: 'ⵔⵣⵓ ⵜⴰⴱⴰⴷⵓⵜ...',
-          catAll: 'ⴰⴽⴽⵯ', catFav: 'ⵉⵙⵎⵓⵏⵏ', catSports: 'ⵜⵓⵏⵏⵓⵏⵜ', catNews: 'ⵉⵏⵖⵎⵉⵙⵏ', catEnt: 'ⴰⵙⴼⵔⵃ', catKids: 'ⵉⵎⵥⵢⴰⵏⵏ',
+          catFav: 'ⵉⵙⵎⵓⵏⵏ', loading: 'ⴰⵣⴷⴰⵎ...', retry: 'ⴰⵍⵙ',
           settingsTitle: 'ⵉⵙⵖⴰⵍⵏ', tzLabel: 'ⵜⴰⵙⴰⵔⴰⴳⵜ', langTitle: 'ⵜⵓⵜⵍⴰⵢⵜ', langDesc: 'ⵜⵜⵓⵃⴹⴰ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
           themeTitle: 'ⵉⵎⵓⵏⵏ', themeDesc: 'ⵉⵜⵜⵓⵃⴹⴰ ⵓⵎⵓⵏ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
           matchTimeTitle: 'ⴰⴽⵓⴷ ⵏ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ', shareTitle: 'ⴱⴹⵓ ⴰⵙⵏⴰⵙ', shareDesc: 'ⵙⵏⵓⴱⴳ ⵉⵎⴷⴷⵓⴽⴽⵯⴰⵍ ⵏⵏⴽ',
@@ -1365,7 +1366,7 @@
           dir: 'rtl', brand: 'یاسین تیڤی پڵەس', matches: 'یارییەکان', channels: 'کەناڵەکان', channelsShort: 'کەناڵەکان',
           adText: 'بەشداری کەناڵی فەرمی تێلێگراممان بکە • @Yacinetv_plus', adCta: 'بەشداربە',
           upcoming: 'دەستی پێنەکردووە', live: 'ڕاستەوخۆ', done: 'تەواوبوو', searchPh: 'گەڕان بۆ کەناڵ...',
-          catAll: 'هەموو', catFav: 'دڵخوازەکان', catSports: 'وەرزش', catNews: 'هەواڵ', catEnt: 'کات بەسەربردن', catKids: 'منداڵان',
+          catFav: 'دڵخوازەکان', loading: 'بارکردن...', retry: 'دووبارە هەوڵبدەرەوە',
           settingsTitle: 'ڕێکخستنەکان', tzLabel: 'کاتی ناوچە', langTitle: 'زمانی بەرنامە', langDesc: 'بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           themeTitle: 'ڕووکارەکان', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           matchTimeTitle: 'کاتی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
@@ -1380,7 +1381,7 @@
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Partidos', channels: 'Canales TV', channelsShort: 'Canales',
           adText: 'Únete a nuestro canal oficial de Telegram • @Yacinetv_plus', adCta: 'Unirse',
           upcoming: 'Próximos', live: 'En vivo', done: 'Finalizados', searchPh: 'Buscar canal...',
-          catAll: 'Todos', catFav: 'Favoritos', catSports: 'Deportes', catNews: 'Noticias', catEnt: 'Entretenimiento', catKids: 'Infantil',
+          catFav: 'Favoritos', loading: 'Cargando...', retry: 'Reintentar',
           settingsTitle: 'Ajustes', tzLabel: 'Zona horaria', langTitle: 'Idioma', langDesc: 'Se guarda automáticamente',
           themeTitle: 'Temas', themeDesc: 'El tema elegido se guarda automáticamente',
           matchTimeTitle: 'Formato de hora', shareTitle: 'Compartir', shareDesc: 'Invita a tus amigos',
@@ -1412,9 +1413,14 @@
         page: 'matches',
         prevPage: 'matches',
         matchStatus: 'live',
-        channelCat: 'all',
+        matches: [],
+        matchesLoading: true,
+        topics: [],
+        activeTopic: 'hot_now',
+        channelsByTopic: {},
+        channelsLoading: false,
         channelQuery: '',
-        favorites: loadStore('yacine_fav_channels', ['bein1', 'ssc1']),
+        favorites: loadStore('yacine_fav_channels_v2', []),
         pipEnabled: loadStore('yacine_pip', true),
         hour12: loadStore('yacine_h12', false),
         lang: loadStore('yacine_lang_v2', 'ar'),
@@ -1432,6 +1438,68 @@
         el.classList.add('show');
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+      }
+
+      // Fetch with Primary -> Backup fallback
+      async function fetchWithFallback(endpoint) {
+        for (const base of API_BASES) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6500);
+          try {
+            const res = await fetch(`${base}${endpoint}`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) return data;
+          } catch (err) {
+            clearTimeout(timer);
+          }
+        }
+        return null;
+      }
+
+      function normalizeMatchStatus(rawStatus) {
+        const s = String(rawStatus || '').trim();
+        if (s.includes('جارية') || s.includes('مباشر') || s.includes('الآن') || s.includes('الان') || s.toLowerCase().includes('live')) return 'live';
+        if (s.includes('انتهت') || s.includes('انتهى') || s.toLowerCase().includes('end') || s.toLowerCase().includes('ft')) return 'done';
+        return 'upcoming';
+      }
+
+      async function loadMatches() {
+        state.matchesLoading = true;
+        renderMatches();
+        const data = await fetchWithFallback('/mach');
+        state.matchesLoading = false;
+        state.matches = data || FALLBACK_MATCHES;
+        // If no live matches exist currently, switch smoothly to upcoming if user hasn't clicked yet
+        const hasLive = state.matches.some(m => normalizeMatchStatus(m.status) === 'live');
+        if (!hasLive && state.matchStatus === 'live') {
+          state.matchStatus = 'upcoming';
+          document.querySelectorAll('[data-mstatus]').forEach(b => b.classList.toggle('active', b.dataset.mstatus === 'upcoming'));
+        }
+        renderMatches();
+      }
+
+      async function loadTopicsAndChannels() {
+        const topics = await fetchWithFallback('/get-all-topics');
+        state.topics = topics || FALLBACK_TOPICS;
+        if (state.topics.length && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
+          state.activeTopic = state.topics[0].id_topic;
+        }
+        renderChannelCats();
+        await loadChannelsForTopic(state.activeTopic);
+      }
+
+      async function loadChannelsForTopic(topicId) {
+        if (topicId === 'fav') return renderChannels();
+        if (state.channelsByTopic[topicId]) return renderChannels();
+
+        state.channelsLoading = true;
+        renderChannels();
+        const list = await fetchWithFallback(`/channels?topic=${encodeURIComponent(topicId)}`);
+        state.channelsLoading = false;
+        state.channelsByTopic[topicId] = list || (topicId === 'hot_now' ? FALLBACK_CHANNELS : []);
+        renderChannels();
       }
 
       function applyTheme(themeId) {
@@ -1474,61 +1542,62 @@
         `).join('');
       }
 
-      // Uniform Monochrome Gray Team Shield (No unique colors or letters)
-      function teamCrestMono() {
-        return `
-          <svg class="mono-icon" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 4L40 10.5V22c0 10.5-6.8 18.2-16 21C14.8 40.2 8 32.5 8 22V10.5L24 4z" fill="rgba(156,163,175,0.16)" stroke="currentColor" stroke-width="2"/>
-            <circle cx="24" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.7"/>
-          </svg>
-        `;
+      function teamLogoHtml(url, alt) {
+        if (url) {
+          return `<img class="team-logo-img" src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><span class="channel-logo-wrap" style="display:none;width:48px;height:48px;"><svg class="mono-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg></span>`;
+        }
+        return `<span class="channel-logo-wrap" style="width:48px;height:48px;"><svg class="mono-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg></span>`;
       }
 
       function renderMatches() {
-        const filtered = MATCHES.filter(m => m.status === state.matchStatus);
         const grid = document.getElementById('matchesGrid');
+        if (state.matchesLoading) {
+          grid.innerHTML = `<div class="empty-state">${t('loading')}</div>`;
+          return;
+        }
+
+        const filtered = state.matches.filter(m => normalizeMatchStatus(m.status) === state.matchStatus);
         if (!filtered.length) {
-          grid.innerHTML = `<div class="empty-state">${t('emptyMatches')}</div>`;
+          grid.innerHTML = `<div class="empty-state">${t('emptyMatches')}<br><button class="retry-btn" id="retryMatchesBtn">${t('retry')}</button></div>`;
           return;
         }
 
         grid.innerHTML = filtered.map((m, idx) => {
+          const norm = normalizeMatchStatus(m.status);
           let statusBadge = '';
-          let centerTop = m.time;
-          if (m.status === 'live') {
-            centerTop = m.score;
-            statusBadge = `<span class="state-pill state-live"><span class="live-dot"></span> ${t('live')} • ${m.minute}</span>`;
-          } else if (m.status === 'upcoming') {
-            statusBadge = `<span class="state-pill state-upcoming">${t('upcoming')}</span>`;
+          const cleanScore = (m.score && m.score.trim() !== '-' && m.score.trim() !== '') ? m.score : '';
+          let centerTop = cleanScore || m.time || '--:--';
+
+          if (norm === 'live') {
+            statusBadge = `<span class="state-pill state-live"><span class="live-dot"></span> ${m.status || t('live')}</span>`;
+          } else if (norm === 'upcoming') {
+            centerTop = m.time || '--:--';
+            statusBadge = `<span class="state-pill state-upcoming">${m.status || t('upcoming')}</span>`;
           } else {
-            centerTop = m.score;
-            statusBadge = `<span class="state-pill state-done">${t('done')}</span>`;
+            statusBadge = `<span class="state-pill state-done">${m.status || t('done')}</span>`;
           }
 
           return `
-            <button class="match-card anim-card" style="animation-delay:${idx * 30}ms" data-focusable="true" data-open-match="${m.id}">
+            <button class="match-card anim-card" style="animation-delay:${idx * 25}ms" data-focusable="true" data-open-match="${idx}">
               <div class="match-head">
                 ${statusBadge}
                 <span class="channel-badge">
                   <svg class="mono-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
-                  ${m.channel}
+                  ${m.channel || '—'}
                 </span>
               </div>
               <div class="match-body">
                 <div class="team-col">
-                  ${teamCrestMono()}
-                  <span class="team-name">${m.home}</span>
+                  ${teamLogoHtml(m.team1_logo, m.team1)}
+                  <span class="team-name">${m.team1}</span>
                 </div>
                 <div class="match-center">
                   <span class="match-time-big">${centerTop}</span>
-                  <span class="league-center-tag">
-                    <svg class="mono-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                    ${m.league}
-                  </span>
+                  <span class="league-center-tag">${m.league || ''}</span>
                 </div>
                 <div class="team-col">
-                  ${teamCrestMono()}
-                  <span class="team-name">${m.away}</span>
+                  ${teamLogoHtml(m.team2_logo, m.team2)}
+                  <span class="team-name">${m.team2}</span>
                 </div>
               </div>
             </button>
@@ -1537,44 +1606,49 @@
       }
 
       function renderChannelCats() {
-        const cats = [
-          { id: 'all', label: t('catAll') },
-          { id: 'fav', label: t('catFav') },
-          { id: 'sports', label: t('catSports') },
-          { id: 'news', label: t('catNews') },
-          { id: 'entertainment', label: t('catEnt') },
-          { id: 'kids', label: t('catKids') }
+        const pills = [
+          ...state.topics.map(tp => ({ id: tp.id_topic, label: tp.name_topic })),
+          { id: 'fav', label: t('catFav') }
         ];
-        document.getElementById('channelCats').innerHTML = cats.map(c =>
-          `<button class="cat-pill ${state.channelCat === c.id ? 'active' : ''}" data-focusable="true" data-ccat="${c.id}">${c.label}</button>`
+        document.getElementById('channelCats').innerHTML = pills.map(c =>
+          `<button class="cat-pill ${state.activeTopic === c.id ? 'active' : ''}" data-focusable="true" data-ccat="${c.id}">${c.label}</button>`
         ).join('');
       }
 
       function renderChannels() {
-        const q = state.channelQuery.trim().toLowerCase();
-        const filtered = CHANNELS.filter(c => {
-          if (state.channelCat === 'fav' && !state.favorites.includes(c.id)) return false;
-          if (state.channelCat !== 'all' && state.channelCat !== 'fav' && c.cat !== state.channelCat) return false;
-          if (q && !c.name.toLowerCase().includes(q)) return false;
-          return true;
-        });
-
         const grid = document.getElementById('channelsGrid');
+        if (state.channelsLoading) {
+          grid.innerHTML = `<div class="empty-state">${t('loading')}</div>`;
+          return;
+        }
+
+        let list = [];
+        if (state.activeTopic === 'fav') {
+          list = state.favorites;
+        } else {
+          list = state.channelsByTopic[state.activeTopic] || [];
+        }
+
+        const q = state.channelQuery.trim().toLowerCase();
+        const filtered = q ? list.filter(c => (c.name || '').toLowerCase().includes(q)) : list;
+
         if (!filtered.length) {
           grid.innerHTML = `<div class="empty-state">${t('emptyChannels')}</div>`;
           return;
         }
 
         grid.innerHTML = filtered.map((c, idx) => {
-          const isFav = state.favorites.includes(c.id);
+          const isFav = state.favorites.some(f => f.id_live === c.id_live);
+          const logoHtml = c.img_url
+            ? `<img class="channel-logo-img" src="${c.img_url}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><svg class="mono-icon" style="display:none;" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`
+            : `<svg class="mono-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
+
           return `
-            <div class="channel-cube anim-card" style="animation-delay:${idx * 20}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id}">
-              <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id}" aria-label="تفضيل ${c.name}" title="مفضلة">
+            <div class="channel-cube anim-card" style="animation-delay:${idx * 18}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
+              <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id_live}" aria-label="تفضيل ${c.name}" title="مفضلة">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
-              <div class="channel-mono-badge">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>
-              </div>
+              <div class="channel-logo-wrap">${logoHtml}</div>
               <span class="channel-cube-name">${c.name}</span>
             </div>
           `;
@@ -1612,23 +1686,24 @@
 
       // Click Handling
       document.addEventListener('click', (e) => {
+        if (e.target.id === 'retryMatchesBtn') return loadMatches();
+
         const themeBtn = e.target.closest('[data-pick-theme]');
-        if (themeBtn) {
-          applyTheme(themeBtn.dataset.pickTheme);
-          return;
-        }
+        if (themeBtn) return applyTheme(themeBtn.dataset.pickTheme);
 
         const favBtn = e.target.closest('[data-toggle-fav]');
         if (favBtn) {
           e.stopPropagation();
           const id = favBtn.dataset.toggleFav;
-          const idx = state.favorites.indexOf(id);
+          const idx = state.favorites.findIndex(f => f.id_live === id);
           if (idx > -1) {
             state.favorites.splice(idx, 1);
           } else {
-            state.favorites.push(id);
+            const currentList = state.channelsByTopic[state.activeTopic] || [];
+            const chObj = currentList.find(c => c.id_live === id);
+            if (chObj) state.favorites.push(chObj);
           }
-          saveStore('yacine_fav_channels', state.favorites);
+          saveStore('yacine_fav_channels_v2', state.favorites);
           renderChannels();
           return;
         }
@@ -1646,23 +1721,26 @@
 
         const ccatBtn = e.target.closest('[data-ccat]');
         if (ccatBtn) {
-          state.channelCat = ccatBtn.dataset.ccat;
+          state.activeTopic = ccatBtn.dataset.ccat;
           renderChannelCats();
-          renderChannels();
+          loadChannelsForTopic(state.activeTopic);
           return;
         }
 
         const matchCard = e.target.closest('[data-open-match]');
         if (matchCard) {
-          const m = MATCHES.find(x => x.id === matchCard.dataset.openMatch);
-          if (m) showToast(`${m.home} × ${m.away} • ${m.channel}`);
+          const filtered = state.matches.filter(m => normalizeMatchStatus(m.status) === state.matchStatus);
+          const m = filtered[Number(matchCard.dataset.openMatch)];
+          if (m) showToast(`${m.team1} × ${m.team2}${m.channel ? ' • ' + m.channel : ''}`);
           return;
         }
 
         const chCube = e.target.closest('[data-open-channel]');
         if (chCube) {
-          const ch = CHANNELS.find(x => x.id === chCube.dataset.openChannel);
-          if (ch) showToast(`${ch.name}`);
+          const id = chCube.dataset.openChannel;
+          const list = state.activeTopic === 'fav' ? state.favorites : (state.channelsByTopic[state.activeTopic] || []);
+          const ch = list.find(c => c.id_live === id);
+          if (ch) showToast(ch.name);
         }
       });
 
@@ -1703,16 +1781,16 @@
 
       document.getElementById('settingClearFavBtn').addEventListener('click', () => {
         state.favorites = [];
-        saveStore('yacine_fav_channels', []);
+        saveStore('yacine_fav_channels_v2', []);
         renderChannels();
         showToast('تم مسح المفضلة');
       });
 
       document.getElementById('settingResetBtn').addEventListener('click', () => {
-        state.favorites = ['bein1', 'ssc1'];
+        state.favorites = [];
         state.pipEnabled = true;
         state.hour12 = false;
-        saveStore('yacine_fav_channels', state.favorites);
+        saveStore('yacine_fav_channels_v2', []);
         saveStore('yacine_pip', true);
         saveStore('yacine_h12', false);
         applyTheme('amoled-black');
@@ -1725,7 +1803,7 @@
         showToast('@Yacinetv_plus');
       });
 
-      // Spatial D-Pad / Smart TV Remote Control Navigation (with Top Ad-Banner Scroll Fix)
+      // Spatial D-Pad / Smart TV Remote Control Navigation
       function getVisibleFocusables() {
         return Array.from(document.querySelectorAll('[data-focusable="true"]')).filter(el => {
           return el.offsetParent !== null && !el.closest('.hidden');
@@ -1799,10 +1877,12 @@
         }
       });
 
-      // Init with saved theme & language
+      // Init
       applyTheme(state.theme);
       applyLanguage(state.lang);
       syncPipUI();
+      loadMatches();
+      loadTopicsAndChannels();
     })();
   </script>
 </body>
