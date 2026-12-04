@@ -190,26 +190,26 @@
     }
 
     @keyframes cardPop {
-      from { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.98, 0.98, 1); }
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale3d(0.985, 0.985, 1); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
 
     @keyframes shimmerSweep {
-      0% { transform: translate3d(120%, 0, 0); }
-      100% { transform: translate3d(-120%, 0, 0); }
+      0% { transform: translate3d(130%, 0, 0); }
+      100% { transform: translate3d(-130%, 0, 0); }
     }
 
     .anim-view {
-      animation: viewFadeIn 0.2s var(--ease-120) both;
+      animation: viewFadeIn 0.18s var(--ease-120) both;
     }
 
     .anim-card {
-      animation: cardPop 0.24s var(--ease-120) both;
+      animation: cardPop 0.22s var(--ease-120) both;
     }
 
     [data-focusable], .nav-btn, .status-tab, .cat-pill, .match-card, .channel-cube, .setting-row, .theme-chip, .ad-banner, .bottom-nav-btn {
       will-change: transform;
-      transition: transform 0.15s var(--ease-120), background-color 0.15s var(--ease-120), border-color 0.15s var(--ease-120), box-shadow 0.15s var(--ease-120);
+      transition: transform 0.14s var(--ease-120), background-color 0.14s var(--ease-120), border-color 0.14s var(--ease-120), box-shadow 0.14s var(--ease-120);
     }
 
     [data-focusable]:active, .match-card:active, .channel-cube:active, .setting-row:active, .ad-banner:active {
@@ -346,59 +346,90 @@
       padding: 14px clamp(12px, 3vw, 32px);
     }
 
-    /* Clickable Telegram Ad Banner */
+    /* Attractive Telegram Ad Banner */
     .ad-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(110deg, var(--bg-card) 0%, var(--accent-dark) 50%, var(--bg-card) 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
+      background: linear-gradient(120deg, #0b1e33 0%, #113a5d 45%, var(--accent-dark) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 54px;
+      gap: 14px;
+      min-height: 62px;
       color: #ffffff;
       cursor: pointer;
+      box-shadow: 0 10px 28px rgba(14, 116, 144, 0.22);
     }
 
     .ad-banner:hover {
       transform: translate3d(0, -2px, 0);
-      box-shadow: 0 8px 22px var(--accent-glow);
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.28);
     }
 
     .ad-banner::after {
       content: '';
       position: absolute;
       inset: 0;
-      width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-      animation: shimmerSweep 3.8s infinite linear;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      animation: shimmerSweep 3.4s infinite linear;
       pointer-events: none;
     }
 
     .ad-left-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ad-tg-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+
+    .ad-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
       min-width: 0;
     }
 
     .ad-text {
-      font-size: clamp(0.8rem, 1.5vw, 0.92rem);
-      font-weight: 800;
+      font-size: clamp(0.84rem, 1.5vw, 0.96rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .ad-handle {
+      font-size: 0.76rem;
+      color: #bae6fd;
+      font-weight: 700;
+      direction: ltr;
+      text-align: start;
     }
 
     .ad-cta {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #ffffff, #e0f2fe);
+      color: #0c4a6e;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     /* Matches Section Scenic Stage */
@@ -469,9 +500,10 @@
       100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
     }
 
+    /* Search Box (TV-Keyboard-Safe: activates input only on click/Enter) */
     .search-box {
       position: relative;
-      max-width: 620px;
+      max-width: 680px;
       margin: 0 auto 14px;
     }
 
@@ -497,22 +529,22 @@
       pointer-events: none;
     }
 
+    /* Unified Horizontal Pill Bar for Channels (Mobile, Tablet, Laptop, TV) */
+    .cat-bar-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+
     .cat-row {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
       scrollbar-width: none;
-    }
-
-    @media (min-width: 768px) {
-      .cat-row {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
+      flex-wrap: nowrap;
     }
 
     .cat-row::-webkit-scrollbar {
@@ -520,23 +552,24 @@
     }
 
     .cat-pill {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       padding: 8px 18px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text-dim);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .cat-pill:hover {
-      border-color: var(--accent);
+      background: rgba(128, 128, 128, 0.12);
       color: var(--text-main);
     }
 
     .cat-pill.active {
-      background: var(--accent-mid);
+      background: linear-gradient(135deg, var(--accent), var(--accent-mid));
       border-color: var(--border-strong);
       color: #fff;
       box-shadow: 0 4px 12px var(--accent-glow);
@@ -642,13 +675,22 @@
       text-align: center;
     }
 
-    .team-logo-img {
+    .team-logo-wrap {
       width: 48px;
       height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .team-logo-img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 3px;
     }
 
     .team-name {
@@ -736,7 +778,7 @@
       width: 66px;
       height: 66px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       place-items: center;
@@ -1015,16 +1057,6 @@
       font-weight: 700;
     }
 
-    .retry-btn {
-      margin-top: 12px;
-      padding: 8px 18px;
-      border-radius: 10px;
-      background: var(--accent-mid);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
     .toast {
       position: fixed;
       bottom: 76px;
@@ -1087,13 +1119,18 @@
   </header>
 
   <main class="container">
-    <!-- Clickable Top Telegram Ad Banner -->
+    <!-- Attractive Clickable Telegram Ad Banner -->
     <a id="adBanner" class="ad-banner" href="https://t.me/Yacinetv_plus" target="_blank" rel="noopener noreferrer" data-focusable="true">
       <div class="ad-left-group">
-        <svg class="mono-icon" style="color:#fff;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-        <span class="ad-text" data-i18n="adText">انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث التحديثات • @Yacinetv_plus</span>
+        <div class="ad-tg-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </div>
+        <div class="ad-copy">
+          <span class="ad-text" data-i18n="adText">انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث الروابط والمباريات</span>
+          <span class="ad-handle">@Yacinetv_plus</span>
+        </div>
       </div>
-      <span class="ad-cta" data-i18n="adCta">انضم الآن</span>
+      <span class="ad-cta" data-i18n="adCta">انضم الآن ↗</span>
     </a>
 
     <!-- SECTION 1: MATCHES -->
@@ -1113,9 +1150,11 @@
     <section id="page-channels" class="hidden anim-view">
       <div class="search-box">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="channelSearchInput" class="search-input" data-focusable="true" type="search" placeholder="ابحث عن قناة فضائية..." aria-label="البحث في القنوات" />
+        <input id="channelSearchInput" class="search-input" data-focusable="true" readonly type="search" placeholder="ابحث عن قناة فضائية..." aria-label="البحث في القنوات" />
       </div>
-      <div class="cat-row" id="channelCats" aria-label="أقسام القنوات"></div>
+      <div class="cat-bar-wrap">
+        <div class="cat-row" id="channelCats" aria-label="أقسام القنوات"></div>
+      </div>
       <div class="channels-grid" id="channelsGrid"></div>
     </section>
 
@@ -1171,7 +1210,7 @@
             </div>
             <div>
               <span class="setting-title" data-i18n="matchTimeTitle">توقيت المباريات</span>
-              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 05:12</span>
+              <span class="setting-desc" id="liveClockDesc">GMT+03:00 | 05:27</span>
             </div>
           </div>
         </button>
@@ -1264,25 +1303,23 @@
     (function () {
       'use strict';
 
-      // Primary & Backup API Base URLs
       const API_BASES = [
         'https://mob.ytvplus.buzz/ytvplus',
         'https://ytv-42qp.onrender.com/ytvplus'
       ];
 
-      // Fallback Sample Data (shown only if both APIs are unreachable)
       const FALLBACK_MATCHES = [
         { title: 'Neom SC x Al Kholood', league: 'السعودية, الدوري السعودي', team1: 'نيوم', team2: 'الخلود', team1_logo: '', team2_logo: '', time: '15:40', status: 'لم تبدأ', score: '-', channel: 'Thmanyah 2 | ثمانية 2', id_live: 'live_tv_panel_3be9ec6c73ec25174edae53bca13d544' },
         { title: 'الشرطة x دهوك', league: 'الدوري العراقي', team1: 'الشرطة', team2: 'دهوك', team1_logo: '', team2_logo: '', time: '14:00', status: 'لم تبدأ', score: '', channel: 'الرابعة الرياضية', id_live: '' }
       ];
 
       const FALLBACK_TOPICS = [
-        { id_topic: 'hot_now', name_topic: 'الأكثر مشاهدة', img_url_topic: '' },
-        { id_topic: 'bein_sport', name_topic: 'بي ان سبورت', img_url_topic: '' },
-        { id_topic: 'bein_entir', name_topic: 'بي ان ترفيه', img_url_topic: '' },
-        { id_topic: 'shahid', name_topic: 'شاهد', img_url_topic: '' },
-        { id_topic: 'alwan', name_topic: 'الوان', img_url_topic: '' },
-        { id_topic: 'rotana', name_topic: 'روتانا', img_url_topic: '' }
+        { id_topic: 'hot_now', name_topic: 'الأكثر مشاهدة' },
+        { id_topic: 'bein_sport', name_topic: 'بي ان سبورت' },
+        { id_topic: 'bein_entir', name_topic: 'بي ان ترفيه' },
+        { id_topic: 'shahid', name_topic: 'شاهد' },
+        { id_topic: 'alwan', name_topic: 'الوان' },
+        { id_topic: 'rotana', name_topic: 'روتانا' }
       ];
 
       const FALLBACK_CHANNELS = [
@@ -1304,9 +1341,9 @@
       const I18N = {
         ar: {
           dir: 'rtl', brand: 'ياسين تيفي بلس', matches: 'المباريات', channels: 'القنوات الفضائية', channelsShort: 'القنوات',
-          adText: 'انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث التحديثات • @Yacinetv_plus', adCta: 'انضم الآن',
-          upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية...',
-          catFav: 'المفضلة', loading: 'جاري تحميل البيانات...', retry: 'إعادة المحاولة',
+          adText: 'انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث الروابط والمباريات', adCta: 'انضم الآن ↗',
+          upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية (اضغط للكتابة)...',
+          catFav: 'المفضلة', loading: 'جاري تحميل البيانات...',
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
           themeTitle: 'المظهر والثيمات', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
           matchTimeTitle: 'توقيت المباريات', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
@@ -1319,9 +1356,9 @@
         },
         en: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matches', channels: 'TV Channels', channelsShort: 'Channels',
-          adText: 'Join our official Telegram channel for the latest updates • @Yacinetv_plus', adCta: 'Join Now',
-          upcoming: 'Upcoming', live: 'Live Now', done: 'Finished', searchPh: 'Search satellite channels...',
-          catFav: 'Favorites', loading: 'Loading...', retry: 'Retry',
+          adText: 'Join our official Telegram channel for the latest links & matches', adCta: 'Join Now ↗',
+          upcoming: 'Upcoming', live: 'Live Now', done: 'Finished', searchPh: 'Search channels (click to type)...',
+          catFav: 'Favorites', loading: 'Loading...',
           settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
           themeTitle: 'Themes', themeDesc: 'Selected theme is saved automatically',
           matchTimeTitle: 'Match Time Format', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
@@ -1334,9 +1371,9 @@
         },
         fr: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Matchs', channels: 'Chaînes TV', channelsShort: 'Chaînes',
-          adText: 'Rejoignez notre chaîne Telegram officielle • @Yacinetv_plus', adCta: 'Rejoindre',
+          adText: 'Rejoignez notre chaîne Telegram officielle pour les derniers liens', adCta: 'Rejoindre ↗',
           upcoming: 'À venir', live: 'En direct', done: 'Terminés', searchPh: 'Rechercher une chaîne...',
-          catFav: 'Favoris', loading: 'Chargement...', retry: 'Réessayer',
+          catFav: 'Favoris', loading: 'Chargement...',
           settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
           themeTitle: 'Thèmes', themeDesc: 'Thème sauvegardé automatiquement',
           matchTimeTitle: 'Heure des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
@@ -1349,9 +1386,9 @@
         },
         zgh: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'ⵜⵉⵎⵍⵉⵍⵉⵢⵉⵏ', channels: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ', channelsShort: 'ⵜⵉⴱⴰⴷⵓⵜⵉⵏ',
-          adText: 'ⴽⵛⵎ ⵖⵔ Telegram ⵏⵏⵖ • @Yacinetv_plus', adCta: 'ⴽⵛⵎ ⴷⵖⵉ',
+          adText: 'ⴽⵛⵎ ⵖⵔ Telegram ⵏⵏⵖ', adCta: 'ⴽⵛⵎ ⴷⵖⵉ ↗',
           upcoming: 'ⵓⵔⵜⴰ ⴱⴷⵉⵏⵜ', live: 'ⵉⵣⵉⵣⵡⵉⵔ ⴷⵖⵉ', done: 'ⴽⵎⵎⵍⵏⵜ', searchPh: 'ⵔⵣⵓ ⵜⴰⴱⴰⴷⵓⵜ...',
-          catFav: 'ⵉⵙⵎⵓⵏⵏ', loading: 'ⴰⵣⴷⴰⵎ...', retry: 'ⴰⵍⵙ',
+          catFav: 'ⵉⵙⵎⵓⵏⵏ', loading: 'ⴰⵣⴷⴰⵎ...',
           settingsTitle: 'ⵉⵙⵖⴰⵍⵏ', tzLabel: 'ⵜⴰⵙⴰⵔⴰⴳⵜ', langTitle: 'ⵜⵓⵜⵍⴰⵢⵜ', langDesc: 'ⵜⵜⵓⵃⴹⴰ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
           themeTitle: 'ⵉⵎⵓⵏⵏ', themeDesc: 'ⵉⵜⵜⵓⵃⴹⴰ ⵓⵎⵓⵏ ⵙ ⵜⵓⵜⵓⵎⴰⵜⵉⵜ',
           matchTimeTitle: 'ⴰⴽⵓⴷ ⵏ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ', shareTitle: 'ⴱⴹⵓ ⴰⵙⵏⴰⵙ', shareDesc: 'ⵙⵏⵓⴱⴳ ⵉⵎⴷⴷⵓⴽⴽⵯⴰⵍ ⵏⵏⴽ',
@@ -1364,9 +1401,9 @@
         },
         ku: {
           dir: 'rtl', brand: 'یاسین تیڤی پڵەس', matches: 'یارییەکان', channels: 'کەناڵەکان', channelsShort: 'کەناڵەکان',
-          adText: 'بەشداری کەناڵی فەرمی تێلێگراممان بکە • @Yacinetv_plus', adCta: 'بەشداربە',
+          adText: 'بەشداری کەناڵی فەرمی تێلێگراممان بکە بۆ نوێترین بەستەرەکان', adCta: 'بەشداربە ↗',
           upcoming: 'دەستی پێنەکردووە', live: 'ڕاستەوخۆ', done: 'تەواوبوو', searchPh: 'گەڕان بۆ کەناڵ...',
-          catFav: 'دڵخوازەکان', loading: 'بارکردن...', retry: 'دووبارە هەوڵبدەرەوە',
+          catFav: 'دڵخوازەکان', loading: 'بارکردن...',
           settingsTitle: 'ڕێکخستنەکان', tzLabel: 'کاتی ناوچە', langTitle: 'زمانی بەرنامە', langDesc: 'بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           themeTitle: 'ڕووکارەکان', themeDesc: 'ڕووکار بە شێوەی ئۆتۆماتیکی پاشەکەوت دەبێت',
           matchTimeTitle: 'کاتی یارییەکان', shareTitle: 'هاوبەشکردنی بەرنامە', shareDesc: 'هاوڕێکانت بانگهێشت بکە',
@@ -1379,9 +1416,9 @@
         },
         es: {
           dir: 'ltr', brand: 'Yacine TV PLUS', matches: 'Partidos', channels: 'Canales TV', channelsShort: 'Canales',
-          adText: 'Únete a nuestro canal oficial de Telegram • @Yacinetv_plus', adCta: 'Unirse',
+          adText: 'Únete a nuestro canal oficial de Telegram para enlaces y partidos', adCta: 'Unirse ↗',
           upcoming: 'Próximos', live: 'En vivo', done: 'Finalizados', searchPh: 'Buscar canal...',
-          catFav: 'Favoritos', loading: 'Cargando...', retry: 'Reintentar',
+          catFav: 'Favoritos', loading: 'Cargando...',
           settingsTitle: 'Ajustes', tzLabel: 'Zona horaria', langTitle: 'Idioma', langDesc: 'Se guarda automáticamente',
           themeTitle: 'Temas', themeDesc: 'El tema elegido se guarda automáticamente',
           matchTimeTitle: 'Formato de hora', shareTitle: 'Compartir', shareDesc: 'Invita a tus amigos',
@@ -1440,7 +1477,18 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
-      // Fetch with Primary -> Backup fallback
+      // Smart TV-safe image error handler: tries HTTPS upgrade once if HTTP fails, then shows crisp fallback SVG
+      window.__ytvImgErr = function (img) {
+        const src = img.getAttribute('src') || '';
+        if (src.startsWith('http://') && !img.dataset.retriedHttps) {
+          img.dataset.retriedHttps = '1';
+          img.src = src.replace('http://', 'https://');
+          return;
+        }
+        img.style.display = 'none';
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
+      };
+
       async function fetchWithFallback(endpoint) {
         for (const base of API_BASES) {
           const controller = new AbortController();
@@ -1471,7 +1519,6 @@
         const data = await fetchWithFallback('/mach');
         state.matchesLoading = false;
         state.matches = data || FALLBACK_MATCHES;
-        // If no live matches exist currently, switch smoothly to upcoming if user hasn't clicked yet
         const hasLive = state.matches.some(m => normalizeMatchStatus(m.status) === 'live');
         if (!hasLive && state.matchStatus === 'live') {
           state.matchStatus = 'upcoming';
@@ -1483,7 +1530,7 @@
       async function loadTopicsAndChannels() {
         const topics = await fetchWithFallback('/get-all-topics');
         state.topics = topics || FALLBACK_TOPICS;
-        if (state.topics.length && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
+        if (state.topics.length && state.activeTopic !== 'fav' && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
           state.activeTopic = state.topics[0].id_topic;
         }
         renderChannelCats();
@@ -1543,10 +1590,9 @@
       }
 
       function teamLogoHtml(url, alt) {
-        if (url) {
-          return `<img class="team-logo-img" src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><span class="channel-logo-wrap" style="display:none;width:48px;height:48px;"><svg class="mono-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg></span>`;
-        }
-        return `<span class="channel-logo-wrap" style="width:48px;height:48px;"><svg class="mono-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg></span>`;
+        const fallbackSvg = `<svg class="mono-icon" style="${url ? 'display:none;' : ''}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>`;
+        const imgTag = url ? `<img class="team-logo-img" src="${url}" alt="${alt}" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+        return `<span class="team-logo-wrap">${imgTag}${fallbackSvg}</span>`;
       }
 
       function renderMatches() {
@@ -1558,7 +1604,7 @@
 
         const filtered = state.matches.filter(m => normalizeMatchStatus(m.status) === state.matchStatus);
         if (!filtered.length) {
-          grid.innerHTML = `<div class="empty-state">${t('emptyMatches')}<br><button class="retry-btn" id="retryMatchesBtn">${t('retry')}</button></div>`;
+          grid.innerHTML = `<div class="empty-state">${t('emptyMatches')}</div>`;
           return;
         }
 
@@ -1605,10 +1651,11 @@
         }).join('');
       }
 
+      // Favorites FIRST in the horizontal categories bar
       function renderChannelCats() {
         const pills = [
-          ...state.topics.map(tp => ({ id: tp.id_topic, label: tp.name_topic })),
-          { id: 'fav', label: t('catFav') }
+          { id: 'fav', label: `★ ${t('catFav')}` },
+          ...state.topics.map(tp => ({ id: tp.id_topic, label: tp.name_topic }))
         ];
         document.getElementById('channelCats').innerHTML = pills.map(c =>
           `<button class="cat-pill ${state.activeTopic === c.id ? 'active' : ''}" data-focusable="true" data-ccat="${c.id}">${c.label}</button>`
@@ -1639,16 +1686,15 @@
 
         grid.innerHTML = filtered.map((c, idx) => {
           const isFav = state.favorites.some(f => f.id_live === c.id_live);
-          const logoHtml = c.img_url
-            ? `<img class="channel-logo-img" src="${c.img_url}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><svg class="mono-icon" style="display:none;" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`
-            : `<svg class="mono-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
+          const fallbackSvg = `<svg class="mono-icon" style="${c.img_url ? 'display:none;' : ''}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
+          const imgTag = c.img_url ? `<img class="channel-logo-img" src="${c.img_url}" alt="${c.name}" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
 
           return `
             <div class="channel-cube anim-card" style="animation-delay:${idx * 18}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
               <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id_live}" aria-label="تفضيل ${c.name}" title="مفضلة">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
-              <div class="channel-logo-wrap">${logoHtml}</div>
+              <div class="channel-logo-wrap">${imgTag}${fallbackSvg}</div>
               <span class="channel-cube-name">${c.name}</span>
             </div>
           `;
@@ -1684,10 +1730,8 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Click Handling
+      // Click Handling (Preserving Focus on Category Selection — No Refresh/Reset!)
       document.addEventListener('click', (e) => {
-        if (e.target.id === 'retryMatchesBtn') return loadMatches();
-
         const themeBtn = e.target.closest('[data-pick-theme]');
         if (themeBtn) return applyTheme(themeBtn.dataset.pickTheme);
 
@@ -1722,7 +1766,11 @@
         const ccatBtn = e.target.closest('[data-ccat]');
         if (ccatBtn) {
           state.activeTopic = ccatBtn.dataset.ccat;
-          renderChannelCats();
+          document.querySelectorAll('#channelCats .cat-pill').forEach(p => {
+            p.classList.toggle('active', p.dataset.ccat === state.activeTopic);
+          });
+          ccatBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          ccatBtn.focus({ preventScroll: true });
           loadChannelsForTopic(state.activeTopic);
           return;
         }
@@ -1744,7 +1792,16 @@
         }
       });
 
-      document.getElementById('channelSearchInput').addEventListener('input', (e) => {
+      // TV-Keyboard-Safe Search Input: unlock readonly only on intentional click or Enter
+      const searchInput = document.getElementById('channelSearchInput');
+      searchInput.addEventListener('click', () => {
+        searchInput.removeAttribute('readonly');
+        searchInput.focus();
+      });
+      searchInput.addEventListener('blur', () => {
+        searchInput.setAttribute('readonly', 'readonly');
+      });
+      searchInput.addEventListener('input', (e) => {
         state.channelQuery = e.target.value;
         renderChannels();
       });
@@ -1851,7 +1908,7 @@
 
         if (best) {
           best.focus();
-          if (dir === 'ArrowUp' && best.closest('.topbar, .ad-banner, .status-tabs-wrap, .search-box, .settings-header')) {
+          if (dir === 'ArrowUp' && best.closest('.topbar, .ad-banner, .status-tabs-wrap, .search-box, .cat-bar-wrap, .settings-header')) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
             best.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
@@ -1862,15 +1919,27 @@
       }
 
       document.addEventListener('keydown', (e) => {
-        const isTyping = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT');
+        const active = document.activeElement;
+        const isTyping = active && ((active.tagName === 'INPUT' && !active.hasAttribute('readonly')) || active.tagName === 'SELECT');
+
+        if (active && active.id === 'channelSearchInput' && e.key === 'Enter') {
+          e.preventDefault();
+          searchInput.removeAttribute('readonly');
+          searchInput.focus();
+          return;
+        }
+
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
           if (isTyping && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
-          if (document.activeElement && document.activeElement.tagName === 'SELECT' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+          if (active && active.tagName === 'SELECT' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+          if (active && active.id === 'channelSearchInput' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            searchInput.setAttribute('readonly', 'readonly');
+          }
           e.preventDefault();
           moveFocusSpatial(e.key);
-        } else if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('channel-cube')) {
+        } else if (e.key === 'Enter' && active && active.classList.contains('channel-cube')) {
           e.preventDefault();
-          document.activeElement.click();
+          active.click();
         } else if ((e.key === 'Escape' || (e.key === 'Backspace' && !isTyping)) && state.page === 'settings') {
           e.preventDefault();
           switchPage(state.prevPage || 'matches');
