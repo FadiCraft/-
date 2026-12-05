@@ -1088,6 +1088,43 @@
     .hidden {
       display: none !important;
     }
+
+    /* Blocking Stream Loading Overlay */
+    .loading-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 5, 8, 0.86);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      pointer-events: all;
+    }
+
+    .loading-blocker.open {
+      display: flex;
+    }
+
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent);
+      animation: spinRing 0.75s linear infinite;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body data-theme="amoled-black">
@@ -1296,6 +1333,11 @@
     </button>
   </nav>
 
+  <div id="streamLoadingOverlay" class="loading-blocker" role="alertdialog" aria-modal="true" aria-busy="true">
+    <div class="spinner-ring"></div>
+    <span class="loading-text" id="loadingText">جاري تجهيز البث...</span>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1483,6 +1525,35 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
+      // Lightweight Viewport Image Loader (prevents device overload)
+      const imgObserver = ('IntersectionObserver' in window)
+        ? new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              const img = entry.target;
+              const ds = img.getAttribute('data-src');
+              if (ds) {
+                img.src = ds;
+                img.removeAttribute('data-src');
+              }
+              obs.unobserve(img);
+            });
+          }, { rootMargin: '140px 0px' })
+        : null;
+
+      function observeLazyImages(container) {
+        if (!container) return;
+        const imgs = container.querySelectorAll('img[data-src]');
+        imgs.forEach(img => {
+          if (imgObserver) {
+            imgObserver.observe(img);
+          } else {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          }
+        });
+      }
+
       // Multi-stage Smart TV image error recovery (HTTP <-> HTTPS, then referrerPolicy toggle, then SVG)
       window.__ytvImgErr = function (img) {
         const stage = Number(img.dataset.errStage || '0');
@@ -1547,6 +1618,43 @@
           }
         }
         return null;
+      }
+
+      let streamBusy = false;
+      async function openLiveStream(idLive, title) {
+        if (streamBusy || !idLive) return;
+        streamBusy = true;
+        const overlay = document.getElementById('streamLoadingOverlay');
+        overlay.classList.add('open');
+        let streamUrl = '';
+        for (const base of API_BASES) {
+          const ctrl = new AbortController();
+          const tmr = setTimeout(() => ctrl.abort(), 7500);
+          try {
+            const res = await fetch(`${base}/stream?id_live=${encodeURIComponent(idLive)}`, { signal: ctrl.signal });
+            clearTimeout(tmr);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (typeof data === 'string' && data.startsWith('http')) {
+              streamUrl = data;
+              break;
+            }
+            const obj = Array.isArray(data) ? data[0] : data;
+            if (obj && (obj.url || obj.stream || obj.stream_url || obj.link)) {
+              streamUrl = obj.url || obj.stream || obj.stream_url || obj.link;
+              break;
+            }
+          } catch (err) {
+            clearTimeout(tmr);
+          }
+        }
+        overlay.classList.remove('open');
+        streamBusy = false;
+        if (streamUrl) {
+          window.location.href = `player.html?url=${encodeURIComponent(streamUrl)}&title=${encodeURIComponent(title || '')}`;
+        } else {
+          showToast('تعذر جلب رابط البث حالياً');
+        }
       }
 
       function normalizeMatchStatus(rawStatus) {
@@ -1679,7 +1787,7 @@
       function teamLogoHtml(url, alt) {
         const cleanUrl = (url || '').trim();
         const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>`;
-        const imgTag = cleanUrl ? `<img class="team-logo-img" src="${cleanUrl}" alt="${alt}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+        const imgTag = cleanUrl ? `<img class="team-logo-img" data-src="${cleanUrl}" alt="${alt}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
         return `<span class="team-logo-wrap">${imgTag}${fallbackSvg}</span>`;
       }
 
@@ -1714,7 +1822,7 @@
           }
 
           return `
-            <button class="match-card anim-card" style="animation-delay:${idx * 20}ms" data-focusable="true" data-open-match="${idx}">
+            <button class="match-card anim-card" style="animation-delay:${Math.min(idx, 10) * 20}ms" data-focusable="true" data-open-match="${idx}">
               <div class="match-head">
                 ${statusBadge}
                 <span class="channel-badge">
@@ -1739,6 +1847,7 @@
             </button>
           `;
         }).join('');
+        observeLazyImages(grid);
       }
 
       function renderChannelCats() {
@@ -1777,10 +1886,10 @@
           const isFav = state.favorites.some(f => f.id_live === c.id_live);
           const cleanUrl = (c.img_url || '').trim();
           const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
-          const imgTag = cleanUrl ? `<img class="channel-logo-img" src="${cleanUrl}" alt="${c.name}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+          const imgTag = cleanUrl ? `<img class="channel-logo-img" data-src="${cleanUrl}" alt="${c.name}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
 
           return `
-            <div class="channel-cube anim-card" style="animation-delay:${idx * 15}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
+            <div class="channel-cube anim-card" style="animation-delay:${Math.min(idx, 12) * 15}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
               <button class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-toggle-fav="${c.id_live}" aria-label="تفضيل ${c.name}" title="مفضلة">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
@@ -1789,6 +1898,7 @@
             </div>
           `;
         }).join('');
+        observeLazyImages(grid);
       }
 
       function updateSettingsClock() {
@@ -1886,7 +1996,13 @@
         if (matchCard) {
           const filtered = state.matches.filter(m => normalizeMatchStatus(m.status) === state.matchStatus);
           const m = filtered[Number(matchCard.dataset.openMatch)];
-          if (m) showToast(`${m.team1} × ${m.team2}${m.channel ? ' • ' + m.channel : ''}`);
+          if (m) {
+            if (m.id_live) {
+              openLiveStream(m.id_live, `${m.team1} × ${m.team2}`);
+            } else {
+              showToast(`${m.team1} × ${m.team2} • البث غير متوفر حالياً`);
+            }
+          }
           return;
         }
 
@@ -1895,7 +2011,7 @@
           const id = chCube.dataset.openChannel;
           const list = state.searchResults || (state.activeTopic === 'fav' ? state.favorites : (state.channelsByTopic[state.activeTopic] || []));
           const ch = list.find(c => c.id_live === id);
-          if (ch) showToast(ch.name);
+          if (ch) openLiveStream(ch.id_live, ch.name);
         }
       });
 
