@@ -1191,6 +1191,9 @@
       <div class="cat-bar-wrap">
         <div class="cat-row" id="channelCats" aria-label="أقسام القنوات"></div>
       </div>
+      <div style="text-align:center;font-size:0.78rem;color:var(--text-dim);margin:-8px 0 12px;font-weight:700;">
+        للتلفاز والكيبورد: اضغط مطولاً على موافق (Enter) أو حرف F لإضافة القناة للمفضلة ★
+      </div>
       <div class="channels-grid" id="channelsGrid"></div>
     </section>
 
@@ -1952,17 +1955,7 @@
         const favBtn = e.target.closest('[data-toggle-fav]');
         if (favBtn) {
           e.stopPropagation();
-          const id = favBtn.dataset.toggleFav;
-          const idx = state.favorites.findIndex(f => f.id_live === id);
-          if (idx > -1) {
-            state.favorites.splice(idx, 1);
-          } else {
-            const sourceList = state.searchResults || state.channelsByTopic[state.activeTopic] || [];
-            const chObj = sourceList.find(c => c.id_live === id);
-            if (chObj) state.favorites.push(chObj);
-          }
-          saveStore('yacine_fav_channels_v2', state.favorites);
-          renderChannels();
+          toggleChannelFavorite(favBtn.dataset.toggleFav, false);
           return;
         }
 
@@ -2142,6 +2135,31 @@
         }
       }
 
+      function toggleChannelFavorite(id, restoreFocus) {
+        if (!id) return;
+        const idx = state.favorites.findIndex(f => f.id_live === id);
+        if (idx > -1) {
+          state.favorites.splice(idx, 1);
+          showToast('تمت الإزالة من المفضلة');
+        } else {
+          const sourceList = state.searchResults || state.channelsByTopic[state.activeTopic] || [];
+          const chObj = sourceList.find(c => c.id_live === id);
+          if (chObj) {
+            state.favorites.push(chObj);
+            showToast('تمت الإضافة إلى المفضلة ★');
+          }
+        }
+        saveStore('yacine_fav_channels_v2', state.favorites);
+        renderChannels();
+        if (restoreFocus) {
+          const el = document.querySelector(`[data-open-channel="${CSS.escape(id)}"]`);
+          if (el) el.focus({ preventScroll: true });
+        }
+      }
+
+      let enterHoldTimer = null;
+      let enterLongPressed = false;
+
       document.addEventListener('keydown', (e) => {
         const active = document.activeElement;
         const isTyping = active && ((active.tagName === 'INPUT' && !active.hasAttribute('readonly')) || active.tagName === 'SELECT');
@@ -2153,6 +2171,27 @@
           return;
         }
 
+        // Quick shortcut: F or * on a focused channel toggles Favorite immediately
+        if (!isTyping && active && active.classList.contains('channel-cube') && (e.key === 'f' || e.key === 'F' || e.key === '*')) {
+          e.preventDefault();
+          toggleChannelFavorite(active.dataset.openChannel, true);
+          return;
+        }
+
+        // Long-press Enter (450ms) on a focused channel toggles Favorite without opening stream
+        if (e.key === 'Enter' && active && active.classList.contains('channel-cube')) {
+          e.preventDefault();
+          if (!e.repeat && !enterHoldTimer) {
+            enterLongPressed = false;
+            const chId = active.dataset.openChannel;
+            enterHoldTimer = setTimeout(() => {
+              enterLongPressed = true;
+              toggleChannelFavorite(chId, true);
+            }, 450);
+          }
+          return;
+        }
+
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
           if (isTyping && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
           if (active && active.tagName === 'SELECT' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
@@ -2161,12 +2200,21 @@
           }
           e.preventDefault();
           moveFocusSpatial(e.key);
-        } else if (e.key === 'Enter' && active && active.classList.contains('channel-cube')) {
-          e.preventDefault();
-          active.click();
         } else if ((e.key === 'Escape' || (e.key === 'Backspace' && !isTyping)) && state.page === 'settings') {
           e.preventDefault();
           switchPage(state.prevPage || 'matches');
+        }
+      });
+
+      document.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter' && enterHoldTimer) {
+          clearTimeout(enterHoldTimer);
+          enterHoldTimer = null;
+          const active = document.activeElement;
+          if (!enterLongPressed && active && active.classList.contains('channel-cube')) {
+            active.click();
+          }
+          enterLongPressed = false;
         }
       });
 
