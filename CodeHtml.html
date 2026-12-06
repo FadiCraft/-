@@ -1262,7 +1262,7 @@
 
   <main class="container">
     <!-- Attractive Clickable Telegram Ad Banner -->
-    <a id="adBanner" class="ad-banner" href="https://t.me/Yacinetv_plus" target="_blank" rel="noopener noreferrer" data-focusable="true">
+    <a id="adBanner" class="ad-banner" href="https://t.me/Yacinetv_plus" onclick="event.preventDefault(); if(window.AndroidBridge){ AndroidBridge.openBrowser(this.href); }" data-focusable="true">
       <div class="ad-left-group">
         <div class="ad-tg-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -1824,7 +1824,12 @@
 
         overlay.classList.remove('open');
         streamBusy = false;
-        showStreamResponseModal(title, rawText, parsedJson, lastEndpoint);
+
+        if (rawText && window.AndroidBridge) {
+          AndroidBridge.openPlayer(title || 'بث مباشر', rawText);
+        } else {
+          showStreamResponseModal(title, rawText, parsedJson, lastEndpoint);
+        }
       }
 
       function normalizeMatchStatus(rawStatus) {
@@ -2226,8 +2231,11 @@
       });
 
       document.getElementById('settingShareBtn').addEventListener('click', () => {
-        if (navigator.share) {
-          navigator.share({ title: 'Yacine TV PLUS', text: 'ياسين تيفي بلس' }).catch(() => {});
+        const shareUrl = 'https://ytvplus.buzz';
+        if (window.AndroidBridge) {
+          AndroidBridge.openBrowser(shareUrl);
+        } else if (navigator.share) {
+          navigator.share({ title: 'Yacine TV PLUS', text: 'ياسين تيفي بلس', url: shareUrl }).catch(() => {});
         } else {
           showToast('Yacine TV PLUS');
         }
@@ -2260,7 +2268,12 @@
       });
 
       document.getElementById('settingInstaBtn').addEventListener('click', () => {
-        showToast('@Yacinetv_plus');
+        const supportUrl = 'https://www.instagram.com/Yacinetv_plus';
+        if (window.AndroidBridge) {
+          AndroidBridge.openBrowser(supportUrl);
+        } else {
+          showToast('@Yacinetv_plus');
+        }
       });
 
       // Spatial D-Pad / Smart TV Remote Control Navigation
