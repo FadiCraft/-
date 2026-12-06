@@ -346,23 +346,98 @@
       padding: 14px clamp(12px, 3vw, 32px);
     }
 
-    /* Attractive Telegram Ad Banner */
+    /* TikTok-style Floating Top Notification (Drops Down & Slides Back Up) */
+    .notif-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      width: min(92vw, 540px);
+      z-index: 160;
+      background: rgba(18, 18, 24, 0.96);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      transform: translate3d(-50%, -130%, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s var(--ease-spring), opacity 0.25s var(--ease-120);
+      will-change: transform, opacity;
+    }
+
+    .notif-bar.show {
+      transform: translate3d(-50%, 14px, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .notif-bar-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      text-align: start;
+      min-width: 0;
+    }
+
+    .notif-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-mid);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .notif-msg {
+      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Prominent Responsive Telegram Ad Banner */
     .ad-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(120deg, #0b1e33 0%, #113a5d 45%, var(--accent-dark) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 11px 16px;
-      margin-bottom: 16px;
+      background: linear-gradient(120deg, #0b2239 0%, #0e4a73 48%, var(--accent-dark) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      min-height: 62px;
+      min-height: 78px;
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(14, 116, 144, 0.22);
+      box-shadow: 0 14px 34px rgba(14, 165, 233, 0.24);
+    }
+
+    @media (min-width: 768px) {
+      .ad-banner {
+        padding: 18px 26px;
+        min-height: 94px;
+        border-radius: 20px;
+      }
     }
 
     .ad-banner:hover {
@@ -389,15 +464,30 @@
     }
 
     .ad-tg-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.5);
       color: #fff;
+    }
+
+    @media (min-width: 768px) {
+      .ad-tg-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+      .ad-text {
+        font-size: 1.12rem;
+      }
+      .ad-cta {
+        padding: 9px 22px;
+        font-size: 0.9rem;
+      }
     }
 
     .ad-copy {
@@ -603,6 +693,7 @@
       cursor: pointer;
       text-align: start;
       width: 100%;
+      contain: layout style;
     }
 
     .match-card:hover {
@@ -765,6 +856,7 @@
       text-align: center;
       cursor: pointer;
       aspect-ratio: 1 / 0.88;
+      contain: layout style;
     }
 
     .channel-cube:hover {
@@ -1261,6 +1353,15 @@
   </header>
 
   <main class="container">
+    <!-- Smart Match Notification Bar -->
+    <div id="matchNotifBar" class="notif-bar" role="region" aria-label="تنبيه المباريات">
+      <button id="notifBarAction" class="notif-bar-btn" data-focusable="true">
+        <span class="notif-badge" id="notifBadge">قريباً</span>
+        <span class="notif-msg" id="notifMsg"></span>
+      </button>
+      <button id="notifCloseBtn" class="notif-close" data-focusable="true" aria-label="إغلاق التنبيه">✕</button>
+    </div>
+
     <!-- Attractive Clickable Telegram Ad Banner -->
     <a id="adBanner" class="ad-banner" href="https://t.me/Yacinetv_plus" onclick="event.preventDefault(); if(window.AndroidBridge){ AndroidBridge.openBrowser(this.href); }" data-focusable="true">
       <div class="ad-left-group">
@@ -1372,17 +1473,17 @@
           </div>
         </button>
 
-        <button class="setting-row" data-focusable="true" id="settingPipBtn" role="switch" aria-checked="true">
+        <button class="setting-row" data-focusable="true" id="settingNotifBtn" role="switch" aria-checked="true">
           <div class="setting-left">
             <div class="setting-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="10" width="7" height="5" rx="1" fill="currentColor"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </div>
             <div>
-              <span class="setting-title" data-i18n="pipTitle">النافذة المنبثقة (PiP)</span>
-              <span class="setting-desc" data-i18n="pipDesc">تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى</span>
+              <span class="setting-title" data-i18n="notifTitle">الإشعارات</span>
+              <span class="setting-desc" data-i18n="notifDesc">تنبيهك بالمباريات المهمة قبل بدئها بـ 10 دقائق أو عند انطلاقها</span>
             </div>
           </div>
-          <div class="switch-track on" id="pipSwitch"><div class="switch-thumb"></div></div>
+          <div class="switch-track on" id="notifSwitch"><div class="switch-thumb"></div></div>
         </button>
 
         <button class="setting-row" data-focusable="true" id="settingClearFavBtn">
@@ -1411,14 +1512,26 @@
 
         <div class="settings-group-label" data-i18n="supportLabel">قنوات التواصل والدعم</div>
 
-        <button class="setting-row" data-focusable="true" id="settingInstaBtn">
+        <button class="setting-row" data-focusable="true" id="settingWebBtn">
           <div class="setting-left">
             <div class="setting-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
             <div>
-              <span class="setting-title" data-i18n="instaTitle">انستغرام للإعلانات</span>
-              <span class="setting-desc" data-i18n="instaDesc">تواصل معنا للحجز والإعلانات التجارية</span>
+              <span class="setting-title" data-i18n="webTitle">الموقع الرسمي</span>
+              <span class="setting-desc">https://www.ytvplus.buzz/</span>
+            </div>
+          </div>
+        </button>
+
+        <button class="setting-row" data-focusable="true" id="settingTgBtn">
+          <div class="setting-left">
+            <div class="setting-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div>
+              <span class="setting-title" data-i18n="tgTitle">قناة تلجرام</span>
+              <span class="setting-desc">@Yacinetv_plus</span>
             </div>
           </div>
         </button>
@@ -1454,9 +1567,8 @@
         <button id="closeRespModalBtn" class="close-x-btn" data-focusable="true" aria-label="إغلاق">✕</button>
       </div>
       <div id="respServersList" class="resp-servers"></div>
-      <pre id="respRawJson" class="resp-raw"></pre>
+      <div id="respErrorMsg" style="display:none;text-align:center;padding:18px;font-weight:800;color:var(--accent);">حدث خطأ</div>
       <div class="resp-actions">
-        <button id="copyRespBtn" class="resp-btn sec" data-focusable="true">نسخ الرد</button>
         <button id="okRespBtn" class="resp-btn" data-focusable="true">إغلاق</button>
       </div>
     </div>
@@ -1512,10 +1624,10 @@
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
           themeTitle: 'المظهر والثيمات', themeDesc: 'يتم حفظ الثيم المختار تلقائياً عند إعادة الفتح',
           matchTimeTitle: 'توقيت المباريات (حسب جهازك)', shareTitle: 'مشاركة التطبيق', shareDesc: 'ادعُ أصدقاءك لمتابعة المباريات معاً',
-          pipTitle: 'النافذة المنبثقة (PiP)', pipDesc: 'تتيح لك متابعة المباراة في نافذة صغيرة أثناء استخدام تطبيقات أخرى',
+          notifTitle: 'الإشعارات', notifDesc: 'تنبيهك بالمباريات المهمة قبل بدئها بـ 10 دقائق أو عند انطلاقها',
           clearFavTitle: 'مسح سجل المفضلة', clearFavDesc: 'إزالة جميع القنوات الفضائية المحفوظة',
           resetTitle: 'إعادة الضبط', resetDesc: 'إعادة ضبط التطبيق وحذف الملفات المؤقتة',
-          supportLabel: 'قنوات التواصل والدعم', instaTitle: 'انستغرام للإعلانات', instaDesc: 'تواصل معنا للحجز والإعلانات التجارية',
+          supportLabel: 'قنوات التواصل والدعم', webTitle: 'الموقع الرسمي', tgTitle: 'قناة تلجرام',
           emptyMatches: 'لا توجد مباريات في هذا القسم حالياً.', emptyChannels: 'لا توجد قنوات مطابقة في هذا القسم.',
           themes: { 'amoled-black': 'أسود', 'yacine-red': 'أحمر', 'royal-gold': 'ذهبي', 'emerald-pitch': 'أخضر', 'midnight-blue': 'أزرق', 'purple-vip': 'بنفسجي', 'pearl-light': 'فاتح' }
         },
@@ -1527,10 +1639,10 @@
           settingsTitle: 'Settings', tzLabel: 'Time Zone', langTitle: 'App Language', langDesc: 'Saved automatically for your next visit',
           themeTitle: 'Themes', themeDesc: 'Selected theme is saved automatically',
           matchTimeTitle: 'Match Time (Local)', shareTitle: 'Share App', shareDesc: 'Invite friends to watch matches together',
-          pipTitle: 'Picture-in-Picture (PiP)', pipDesc: 'Watch matches in a floating mini window',
+          notifTitle: 'Notifications', notifDesc: 'Alert 10 min before or when key matches start',
           clearFavTitle: 'Clear Favorites', clearFavDesc: 'Remove all saved satellite channels',
           resetTitle: 'Reset App', resetDesc: 'Restore default settings and clear cache',
-          supportLabel: 'Support & Contact', instaTitle: 'Instagram for Ads', instaDesc: 'Contact us for sponsorships & ads',
+          supportLabel: 'Support & Contact', webTitle: 'Official Website', tgTitle: 'Telegram Channel',
           emptyMatches: 'No matches available in this tab.', emptyChannels: 'No matching channels found.',
           themes: { 'amoled-black': 'Black', 'yacine-red': 'Red', 'royal-gold': 'Gold', 'emerald-pitch': 'Green', 'midnight-blue': 'Blue', 'purple-vip': 'Purple', 'pearl-light': 'Light' }
         },
@@ -1542,10 +1654,10 @@
           settingsTitle: 'Paramètres', tzLabel: 'Fuseau horaire', langTitle: 'Langue', langDesc: 'Enregistrée automatiquement',
           themeTitle: 'Thèmes', themeDesc: 'Thème sauvegardé automatiquement',
           matchTimeTitle: 'Heure locale des matchs', shareTitle: 'Partager', shareDesc: 'Invitez vos amis',
-          pipTitle: 'Image dans l’image (PiP)', pipDesc: 'Regardez en mini-fenêtre flottante',
+          notifTitle: 'Notifications', notifDesc: 'Alerte 10 min avant ou au début des matchs',
           clearFavTitle: 'Vider les favoris', clearFavDesc: 'Supprimer toutes les chaînes enregistrées',
           resetTitle: 'Réinitialiser', resetDesc: 'Restaurer les paramètres par défaut',
-          supportLabel: 'Contact & Support', instaTitle: 'Instagram Publicité', instaDesc: 'Contactez-nous pour la publicité',
+          supportLabel: 'Contact & Support', webTitle: 'Site officiel', tgTitle: 'Chaîne Telegram',
           emptyMatches: 'Aucun match disponible.', emptyChannels: 'Aucune chaîne trouvée.',
           themes: { 'amoled-black': 'Noir', 'yacine-red': 'Rouge', 'royal-gold': 'Or', 'emerald-pitch': 'Vert', 'midnight-blue': 'Bleu', 'purple-vip': 'Violet', 'pearl-light': 'Clair' }
         },
@@ -1626,7 +1738,8 @@
         searchResults: null,
         channelQuery: '',
         favorites: loadStore('yacine_fav_channels_v2', []),
-        pipEnabled: loadStore('yacine_pip', true),
+        notifEnabled: loadStore('yacine_notif', true),
+        dismissedNotifs: loadStore('yacine_dismissed_notifs', []),
         hour12: loadStore('yacine_h12', false),
         lang: loadStore('yacine_lang_v2', 'ar'),
         theme: loadStore('yacine_theme_v2', 'amoled-black')
@@ -1754,35 +1867,37 @@
         }
       }
 
-      function showStreamResponseModal(title, rawText, parsedJson, endpointUsed) {
-        document.getElementById('respModalTitle').textContent = title || 'رد الخادم';
+      function showStreamResponseModal(title, rawText, parsedJson) {
+        document.getElementById('respModalTitle').textContent = title || 'السيرفرات المتاحة';
         const serversEl = document.getElementById('respServersList');
-        const rawEl = document.getElementById('respRawJson');
+        const errEl = document.getElementById('respErrorMsg');
 
         let serversHtml = '';
-        if (Array.isArray(parsedJson)) {
+        if (Array.isArray(parsedJson) && parsedJson.length > 0) {
           serversHtml = parsedJson.map((item, idx) => {
             const srvName = item.name || (item.data && item.data.name) || `سيرفر ${idx + 1}`;
-            const inner = item.data ? parseNestedStreamData(item.data.url) : null;
-            const realUrl = (inner && inner.url) || (item.data && item.data.url) || '';
-            const msgAr = (item.message && (item.message.ar || item.message.en)) || '';
+            const msgAr = (item.message && (item.message.ar || item.message.en)) || 'جاهز';
             return `
               <div class="resp-srv-item">
                 <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;">
-                  <span>${srvName}</span>
-                  <span style="color:var(--emerald);font-size:0.76rem;">${msgAr}</span>
+                  <span>📡 ${srvName}</span>
+                  <span style="color:var(--emerald);font-size:0.78rem;">${msgAr}</span>
                 </div>
-                <div class="resp-srv-url">${realUrl || '—'}</div>
               </div>
             `;
           }).join('');
         }
-        serversEl.innerHTML = serversHtml;
-        serversEl.style.display = serversHtml ? 'flex' : 'none';
 
-        rawEl.textContent = parsedJson
-          ? JSON.stringify(parsedJson, null, 2)
-          : (rawText || `تعذر الاتصال بـ: ${endpointUsed}`);
+        if (serversHtml) {
+          serversEl.innerHTML = serversHtml;
+          serversEl.style.display = 'flex';
+          errEl.style.display = 'none';
+        } else {
+          serversEl.innerHTML = '';
+          serversEl.style.display = 'none';
+          errEl.textContent = 'حدث خطأ';
+          errEl.style.display = 'block';
+        }
 
         document.getElementById('streamResultModal').classList.add('open');
         setTimeout(() => document.getElementById('okRespBtn').focus(), 40);
@@ -1828,7 +1943,7 @@
         if (rawText && window.AndroidBridge) {
           AndroidBridge.openPlayer(title || 'بث مباشر', rawText);
         } else {
-          showStreamResponseModal(title, rawText, parsedJson, lastEndpoint);
+          showStreamResponseModal(title, rawText, parsedJson);
         }
       }
 
@@ -1852,6 +1967,7 @@
           state.matchStatus = 'upcoming';
           document.querySelectorAll('[data-mstatus]').forEach(b => b.classList.toggle('active', b.dataset.mstatus === 'upcoming'));
         }
+        checkImportantMatchNotification();
         if (state.page === 'matches') renderMatches();
       }
 
@@ -2085,11 +2201,79 @@
         document.getElementById('liveClockDesc').textContent = `${gmt} | ${timeStr}`;
       }
 
-      function syncPipUI() {
-        const track = document.getElementById('pipSwitch');
-        const btn = document.getElementById('settingPipBtn');
-        track.classList.toggle('on', state.pipEnabled);
-        btn.setAttribute('aria-checked', String(state.pipEnabled));
+      function isFamousMatchChannel(chName) {
+        const c = String(chName || '').toLowerCase();
+        return /bein\s*(s\.?|sports?)?\s*[1-6]\b|بي\s*ا?ن\s*(سبورت)?\s*[1-6]|الوان|ألوان|alwan/i.test(c);
+      }
+
+      function getMinutesUntilIstanbulMatch(timeStr) {
+        const m = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+        if (!m) return null;
+        const hh = m[1].padStart(2, '0');
+        const mm = m[2].padStart(2, '0');
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const matchDate = new Date(`${yyyy}-${mo}-${dd}T${hh}:${mm}:00+03:00`);
+        if (isNaN(matchDate.getTime())) return null;
+        return Math.round((matchDate.getTime() - now.getTime()) / 60000);
+      }
+
+      let activeNotifMatch = null;
+      let notifHideTimer = null;
+      function hideNotifBar() {
+        const bar = document.getElementById('matchNotifBar');
+        bar.classList.remove('show');
+        clearTimeout(notifHideTimer);
+      }
+
+      function checkImportantMatchNotification() {
+        const bar = document.getElementById('matchNotifBar');
+        if (!state.notifEnabled || !state.matches.length || state.page === 'settings') {
+          hideNotifBar();
+          return;
+        }
+        const candidate = state.matches.find(m => {
+          const key = `${m.team1}_${m.team2}_${m.time}`;
+          if (state.dismissedNotifs.includes(key)) return false;
+          if (!isFamousMatchChannel(m.channel)) return false;
+          const norm = normalizeMatchStatus(m.status);
+          if (norm === 'live') return true;
+          if (norm === 'upcoming') {
+            const diff = getMinutesUntilIstanbulMatch(m.time);
+            return diff !== null && diff >= 0 && diff <= 10;
+          }
+          return false;
+        });
+
+        if (!candidate) {
+          hideNotifBar();
+          activeNotifMatch = null;
+          return;
+        }
+        activeNotifMatch = candidate;
+        const key = `${candidate.team1}_${candidate.team2}_${candidate.time}`;
+        if (!state.dismissedNotifs.includes(key)) {
+          state.dismissedNotifs.push(key);
+          saveStore('yacine_dismissed_notifs', state.dismissedNotifs);
+        }
+        const norm = normalizeMatchStatus(candidate.status);
+        const diff = getMinutesUntilIstanbulMatch(candidate.time);
+        document.getElementById('notifBadge').textContent = norm === 'live' ? 'مباشر الآن' : `تبدأ خلال ${Math.max(1, diff)} د`;
+        document.getElementById('notifMsg').textContent = `${candidate.team1} × ${candidate.team2} • ${candidate.channel}`;
+
+        requestAnimationFrame(() => bar.classList.add('show'));
+        clearTimeout(notifHideTimer);
+        notifHideTimer = setTimeout(hideNotifBar, 4500);
+      }
+
+      function syncNotifUI() {
+        const track = document.getElementById('notifSwitch');
+        const btn = document.getElementById('settingNotifBtn');
+        track.classList.toggle('on', state.notifEnabled);
+        btn.setAttribute('aria-checked', String(state.notifEnabled));
+        checkImportantMatchNotification();
       }
 
       // Smart Page Switcher: frees DOM of hidden pages & lazy-loads only active page
@@ -2100,6 +2284,7 @@
           b.classList.toggle('active', b.dataset.page === page);
         });
         document.getElementById('adBanner').classList.toggle('hidden', page === 'settings');
+        checkImportantMatchNotification();
         document.getElementById('page-matches').classList.toggle('hidden', page !== 'matches');
         document.getElementById('page-channels').classList.toggle('hidden', page !== 'channels');
         document.getElementById('page-settings').classList.toggle('hidden', page !== 'settings');
@@ -2205,19 +2390,7 @@
       document.getElementById('streamResultModal').addEventListener('click', (e) => {
         if (e.target.id === 'streamResultModal') closeStreamResponseModal();
       });
-      document.getElementById('copyRespBtn').addEventListener('click', () => {
-        const txt = document.getElementById('respRawJson').textContent;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الرد')).catch(() => {});
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); showToast('تم نسخ الرد'); } catch (e) {}
-          document.body.removeChild(ta);
-        }
-      });
+
 
       document.getElementById('closeSettingsBtn').addEventListener('click', () => {
         switchPage(state.prevPage || 'matches');
@@ -2241,10 +2414,29 @@
         }
       });
 
-      document.getElementById('settingPipBtn').addEventListener('click', () => {
-        state.pipEnabled = !state.pipEnabled;
-        saveStore('yacine_pip', state.pipEnabled);
-        syncPipUI();
+      document.getElementById('settingNotifBtn').addEventListener('click', () => {
+        state.notifEnabled = !state.notifEnabled;
+        saveStore('yacine_notif', state.notifEnabled);
+        syncNotifUI();
+      });
+
+      document.getElementById('notifCloseBtn').addEventListener('click', () => {
+        if (activeNotifMatch) {
+          const key = `${activeNotifMatch.team1}_${activeNotifMatch.team2}_${activeNotifMatch.time}`;
+          if (!state.dismissedNotifs.includes(key)) {
+            state.dismissedNotifs.push(key);
+            saveStore('yacine_dismissed_notifs', state.dismissedNotifs);
+          }
+        }
+        hideNotifBar();
+      });
+
+      document.getElementById('notifBarAction').addEventListener('click', () => {
+        if (activeNotifMatch && activeNotifMatch.id_live) {
+          openLiveStream(activeNotifMatch.id_live, `${activeNotifMatch.team1} × ${activeNotifMatch.team2}`);
+        } else if (activeNotifMatch) {
+          showToast(`${activeNotifMatch.team1} × ${activeNotifMatch.team2}`);
+        }
       });
 
       document.getElementById('settingClearFavBtn').addEventListener('click', () => {
@@ -2256,23 +2448,34 @@
 
       document.getElementById('settingResetBtn').addEventListener('click', () => {
         state.favorites = [];
-        state.pipEnabled = true;
+        state.notifEnabled = true;
+        state.dismissedNotifs = [];
         state.hour12 = false;
         saveStore('yacine_fav_channels_v2', []);
-        saveStore('yacine_pip', true);
+        saveStore('yacine_notif', true);
+        saveStore('yacine_dismissed_notifs', []);
         saveStore('yacine_h12', false);
         applyTheme('amoled-black');
         applyLanguage('ar');
-        syncPipUI();
+        syncNotifUI();
         showToast('تمت إعادة الضبط');
       });
 
-      document.getElementById('settingInstaBtn').addEventListener('click', () => {
-        const supportUrl = 'https://www.instagram.com/Yacinetv_plus';
+      document.getElementById('settingWebBtn').addEventListener('click', () => {
+        const webUrl = 'https://www.ytvplus.buzz/';
         if (window.AndroidBridge) {
-          AndroidBridge.openBrowser(supportUrl);
+          AndroidBridge.openBrowser(webUrl);
         } else {
-          showToast('@Yacinetv_plus');
+          window.open(webUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      document.getElementById('settingTgBtn').addEventListener('click', () => {
+        const tgUrl = 'https://t.me/Yacinetv_plus';
+        if (window.AndroidBridge) {
+          AndroidBridge.openBrowser(tgUrl);
+        } else {
+          window.open(tgUrl, '_blank', 'noopener,noreferrer');
         }
       });
 
@@ -2440,7 +2643,7 @@
       // Init: Only load Matches on startup (Channels lazy-load when opened)
       applyTheme(state.theme);
       applyLanguage(state.lang);
-      syncPipUI();
+      syncNotifUI();
       ensureMatchesLoaded();
     })();
   </script>
