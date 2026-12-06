@@ -394,12 +394,32 @@
       flex-shrink: 0;
     }
 
-    .notif-msg {
-      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
-      font-weight: 800;
+    .notif-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notif-title {
+      font-size: clamp(0.82rem, 1.5vw, 0.94rem);
+      font-weight: 900;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .notif-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
     .notif-close {
@@ -1356,8 +1376,11 @@
     <!-- Smart Match Notification Bar -->
     <div id="matchNotifBar" class="notif-bar" role="region" aria-label="تنبيه المباريات">
       <button id="notifBarAction" class="notif-bar-btn" data-focusable="true">
-        <span class="notif-badge" id="notifBadge">قريباً</span>
-        <span class="notif-msg" id="notifMsg"></span>
+        <span class="notif-badge" id="notifBadge">مباشر</span>
+        <div class="notif-text-col">
+          <span class="notif-title" id="notifTitle"></span>
+          <span class="notif-sub" id="notifSub"></span>
+        </div>
       </button>
       <button id="notifCloseBtn" class="notif-close" data-focusable="true" aria-label="إغلاق التنبيه">✕</button>
     </div>
@@ -1369,8 +1392,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </div>
         <div class="ad-copy">
-          <span class="ad-text" data-i18n="adText">انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث الروابط والمباريات</span>
-          <span class="ad-handle">@Yacinetv_plus</span>
+          <span class="ad-text" data-i18n="adText">انضم لقناة التلغرام لمتابعة آخر التحديثات</span>
+          <span class="ad-handle">القناة الرسمية • @Yacinetv_plus</span>
         </div>
       </div>
       <span class="ad-cta" data-i18n="adCta">انضم الآن ↗</span>
@@ -1618,7 +1641,7 @@
       const I18N = {
         ar: {
           dir: 'rtl', brand: 'ياسين تيفي بلس', matches: 'المباريات', channels: 'القنوات الفضائية', channelsShort: 'القنوات',
-          adText: 'انضم لقناتنا الرسمية على تلجرام لمتابعة أحدث الروابط والمباريات', adCta: 'انضم الآن ↗',
+          adText: 'انضم لقناة التلغرام لمتابعة آخر التحديثات', adCta: 'انضم الآن ↗',
           upcoming: 'لم تبدأ', live: 'جارية الآن', done: 'انتهت', searchPh: 'ابحث عن قناة فضائية (اضغط للكتابة)...',
           catFav: 'المفضلة', loading: 'جاري تحميل البيانات...',
           settingsTitle: 'الإعدادات', tzLabel: 'المنطقة الزمنية', langTitle: 'لغة التطبيق', langDesc: 'اختر اللغة المفضلة ويتم حفظها تلقائياً',
@@ -1958,7 +1981,15 @@
         if (state.matchesLoaded) return renderMatches();
         state.matchesLoading = true;
         renderMatches();
-        const data = await fetchWithFallback('/mach');
+        const [data, hotNowData] = await Promise.all([
+          fetchWithFallback('/mach'),
+          state.channelsByTopic['hot_now']
+            ? Promise.resolve(state.channelsByTopic['hot_now'])
+            : fetchWithFallback('/channels?topic=hot_now')
+        ]);
+        if (hotNowData && hotNowData.length) {
+          state.channelsByTopic['hot_now'] = hotNowData;
+        }
         state.matchesLoading = false;
         state.matchesLoaded = true;
         state.matches = (data && data.length) ? data : FALLBACK_MATCHES;
@@ -2203,7 +2234,29 @@
 
       function isFamousMatchChannel(chName) {
         const c = String(chName || '').toLowerCase();
-        return /bein\s*(s\.?|sports?)?\s*[1-6]\b|بي\s*ا?ن\s*(سبورت)?\s*[1-6]|الوان|ألوان|alwan/i.test(c);
+        return /bein\s*(s\.?|sports?)?\s*[1-6]\b|beinsport[1-6]\b|بي\s*ا?ن\s*(سبورت)?\s*[1-6]|الوان|ألوان|alwan/i.test(c);
+      }
+
+      function normalizeChannelKey(chName) {
+        const c = String(chName || '').toLowerCase();
+        const beinMatch = c.match(/(?:bein|beinsport|بي\s*ا?ن)\D*([1-6])/i);
+        if (beinMatch) return `bein_${beinMatch[1]}`;
+        if (/الوان|ألوان|alwan/i.test(c)) return 'alwan';
+        return c.replace(/[^a-z0-9\u0600-\u06ff]+/g, '');
+      }
+
+      function getHotNowRank(matchObj, hotList) {
+        if (!hotList || !hotList.length) return 999;
+        const matchId = String(matchObj.id_live || '').toLowerCase();
+        const matchKey = normalizeChannelKey(matchObj.channel);
+        for (let i = 0; i < hotList.length; i++) {
+          const ch = hotList[i];
+          const chId = String(ch.id_live || '').toLowerCase();
+          if (matchId && chId && matchId === chId) return i;
+          const chKey = normalizeChannelKey(ch.name || ch.id_live);
+          if (matchKey && chKey && matchKey === chKey) return i;
+        }
+        return 999;
       }
 
       function getMinutesUntilIstanbulMatch(timeStr) {
@@ -2222,6 +2275,7 @@
 
       let activeNotifMatch = null;
       let notifHideTimer = null;
+      let notifShownOnce = false;
       function hideNotifBar() {
         const bar = document.getElementById('matchNotifBar');
         bar.classList.remove('show');
@@ -2230,14 +2284,25 @@
 
       function checkImportantMatchNotification() {
         const bar = document.getElementById('matchNotifBar');
-        if (!state.notifEnabled || !state.matches.length || state.page === 'settings') {
-          hideNotifBar();
+        if (notifShownOnce || !state.notifEnabled || !state.matches.length || state.page === 'settings') {
+          if (!state.notifEnabled || state.page === 'settings') hideNotifBar();
           return;
         }
-        const candidate = state.matches.find(m => {
+
+        const hotList = state.channelsByTopic['hot_now'] || [];
+        // If hot_now list is available, show notification only when the #1 most-watched channel is beIN Sports or Alwan
+        if (hotList.length > 0) {
+          const topCh = hotList[0];
+          if (!isFamousMatchChannel(topCh.name) && !isFamousMatchChannel(topCh.id_live)) {
+            hideNotifBar();
+            return;
+          }
+        }
+
+        const candidates = state.matches.filter(m => {
           const key = `${m.team1}_${m.team2}_${m.time}`;
           if (state.dismissedNotifs.includes(key)) return false;
-          if (!isFamousMatchChannel(m.channel)) return false;
+          if (!isFamousMatchChannel(m.channel) && !isFamousMatchChannel(m.id_live)) return false;
           const norm = normalizeMatchStatus(m.status);
           if (norm === 'live') return true;
           if (norm === 'upcoming') {
@@ -2247,21 +2312,41 @@
           return false;
         });
 
-        if (!candidate) {
+        if (!candidates.length) {
           hideNotifBar();
           activeNotifMatch = null;
           return;
         }
+
+        // Priority 1: Live matches first; Priority 2: Most-watched channel order from hot_now
+        candidates.sort((a, b) => {
+          const aLive = normalizeMatchStatus(a.status) === 'live' ? 0 : 1;
+          const bLive = normalizeMatchStatus(b.status) === 'live' ? 0 : 1;
+          if (aLive !== bLive) return aLive - bLive;
+          const aRank = getHotNowRank(a, hotList);
+          const bRank = getHotNowRank(b, hotList);
+          if (aRank !== bRank) return aRank - bRank;
+          return (getMinutesUntilIstanbulMatch(a.time) ?? 99) - (getMinutesUntilIstanbulMatch(b.time) ?? 99);
+        });
+
+        const candidate = candidates[0];
         activeNotifMatch = candidate;
+        notifShownOnce = true;
+
         const key = `${candidate.team1}_${candidate.team2}_${candidate.time}`;
         if (!state.dismissedNotifs.includes(key)) {
           state.dismissedNotifs.push(key);
           saveStore('yacine_dismissed_notifs', state.dismissedNotifs);
         }
+
         const norm = normalizeMatchStatus(candidate.status);
         const diff = getMinutesUntilIstanbulMatch(candidate.time);
-        document.getElementById('notifBadge').textContent = norm === 'live' ? 'مباشر الآن' : `تبدأ خلال ${Math.max(1, diff)} د`;
-        document.getElementById('notifMsg').textContent = `${candidate.team1} × ${candidate.team2} • ${candidate.channel}`;
+        const chLabel = candidate.channel || 'بي إن سبورت';
+        document.getElementById('notifBadge').textContent = norm === 'live' ? 'مباشر' : 'قريباً';
+        document.getElementById('notifTitle').textContent = `مباراة ${candidate.team1} ضد ${candidate.team2}`;
+        document.getElementById('notifSub').textContent = norm === 'live'
+          ? `الآن على قناة ${chLabel}`
+          : `ستبدأ خلال ${Math.max(1, diff)} د على قناة ${chLabel}`;
 
         requestAnimationFrame(() => bar.classList.add('show'));
         clearTimeout(notifHideTimer);
