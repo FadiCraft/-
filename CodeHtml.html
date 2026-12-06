@@ -15,7 +15,7 @@
     :root {
       --bg-base: #070709;
       --bg-surface: #111115;
-      --bg-card: #16161b;ش
+--bg-card: #16161b;
       --bg-card-2: #121216;
       --bg-card-hover: #1f1f27;
       --bg-header: rgba(12, 12, 16, 0.96);
@@ -1824,24 +1824,23 @@
         });
       }
 
-      // Multi-stage Smart TV image error recovery (HTTP <-> HTTPS, then referrerPolicy toggle, then SVG)
-      window.__ytvImgErr = function (img) {
-        const stage = Number(img.dataset.errStage || '0');
-        const src = img.getAttribute('src') || '';
-        if (stage === 0 && src.startsWith('http://')) {
-          img.dataset.errStage = '1';
-          img.src = src.replace('http://', 'https://');
-          return;
-        }
-        if (stage <= 1 && img.hasAttribute('referrerpolicy')) {
-          img.dataset.errStage = '2';
-          img.removeAttribute('referrerpolicy');
-          img.src = src;
-          return;
-        }
-        img.style.display = 'none';
-        if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
-      };
+   // Multi-stage Smart TV image error recovery (HTTPS <-> HTTP, then SVG)
+    window.__ytvImgErr = function (img) {
+      const stage = Number(img.dataset.errStage || '0');
+      const src = img.getAttribute('src') || '';
+      if (stage === 0 && src.startsWith('https://')) {
+        img.dataset.errStage = '1';
+        img.src = src.replace('https://', 'http://');
+        return;
+      }
+      if (stage === 0 && src.startsWith('http://')) {
+        img.dataset.errStage = '1';
+        img.src = src.replace('http://', 'https://');
+        return;
+      }
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.style.display = 'block';
+    };
 
       // Convert Istanbul (UTC+03:00) match time to the user's device local timezone
       function formatMatchLocalTime(timeStr) {
@@ -2174,7 +2173,7 @@
       function teamLogoHtml(url, alt) {
         const cleanUrl = (url || '').trim();
         const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L20 6v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>`;
-        const imgTag = cleanUrl ? `<img class="team-logo-img" data-src="${cleanUrl}" alt="${alt}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+        const imgTag = cleanUrl ? `<img class="team-logo-img" data-src="${cleanUrl}" alt="${alt}" decoding="async" onerror="window.__ytvImgErr(this)" />` : '';
         return `<span class="team-logo-wrap">${imgTag}${fallbackSvg}</span>`;
       }
 
@@ -2273,7 +2272,8 @@
           const isFav = state.favorites.some(f => f.id_live === c.id_live);
           const cleanUrl = (c.img_url || '').trim();
           const fallbackSvg = `<svg class="mono-icon" style="${cleanUrl ? 'display:none;' : ''}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 5-4-5"/></svg>`;
-          const imgTag = cleanUrl ? `<img class="channel-logo-img" data-src="${cleanUrl}" alt="${c.name}" decoding="async" referrerpolicy="no-referrer" onerror="window.__ytvImgErr(this)" />` : '';
+          const imgTag = cleanUrl ? `<img class="channel-logo-img" data-src="${cleanUrl}" alt="${c.name}" decoding="async" onerror="window.__ytvImgErr(this)" />` : '';
+
 
           return `
             <div class="channel-cube anim-card" style="animation-delay:${Math.min(idx, 12) * 15}ms" tabindex="0" role="button" data-focusable="true" data-open-channel="${c.id_live}">
