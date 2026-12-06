@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ياسين تيفي بلس | Yacine TV PLUS</title>
+  <link rel="dns-prefetch" href="https://mob.ytvplus.buzz" />
+  <link rel="preconnect" href="https://mob.ytvplus.buzz" crossorigin />
+  <link rel="dns-prefetch" href="https://ytv-42qp.onrender.com" />
+  <link rel="dns-prefetch" href="http://logo.twoapistack.work" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -11,7 +15,7 @@
     :root {
       --bg-base: #070709;
       --bg-surface: #111115;
-      --bg-card: #16161b;
+      --bg-card: #16161b;ش
       --bg-card-2: #121216;
       --bg-card-hover: #1f1f27;
       --bg-header: rgba(12, 12, 16, 0.96);
@@ -699,6 +703,9 @@
     }
 
     .match-card {
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 165px;
       background-color: var(--bg-card);
       background-image:
         radial-gradient(circle at 50% 110%, var(--accent-soft), transparent 65%),
@@ -860,6 +867,9 @@
 
     .channel-cube {
       position: relative;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 145px;
       background-color: var(--bg-card-2);
       background-image:
         radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 55%),
@@ -1858,11 +1868,16 @@
         return `GMT${sign}${h}:${m}`;
       }
 
+      let preferredBase = API_BASES[0];
+      function getOrderedBases() {
+        return preferredBase === API_BASES[0] ? API_BASES : [preferredBase, ...API_BASES.filter(b => b !== preferredBase)];
+      }
+
       async function fetchWithFallback(endpoint, externalSignal) {
-        for (const base of API_BASES) {
+        for (const base of getOrderedBases()) {
           if (externalSignal && externalSignal.aborted) return null;
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 6500);
+          const timer = setTimeout(() => controller.abort(), 4000);
           const onAbort = () => controller.abort();
           if (externalSignal) externalSignal.addEventListener('abort', onAbort, { once: true });
           try {
@@ -1870,7 +1885,10 @@
             clearTimeout(timer);
             if (!res.ok) continue;
             const data = await res.json();
-            if (Array.isArray(data)) return data;
+            if (Array.isArray(data)) {
+              preferredBase = base;
+              return data;
+            }
           } catch (err) {
             clearTimeout(timer);
           } finally {
@@ -1940,11 +1958,11 @@
         let parsedJson = null;
         let lastEndpoint = `${API_BASES[0]}/stream?id_live=${encodeURIComponent(idLive)}`;
 
-        for (const base of API_BASES) {
+        for (const base of getOrderedBases()) {
           const endpoint = `${base}/stream?id_live=${encodeURIComponent(idLive)}`;
           lastEndpoint = endpoint;
           const ctrl = new AbortController();
-          const tmr = setTimeout(() => ctrl.abort(), 8000);
+          const tmr = setTimeout(() => ctrl.abort(), 5500);
           try {
             const res = await fetch(endpoint, { signal: ctrl.signal });
             clearTimeout(tmr);
@@ -1954,7 +1972,7 @@
             } catch (e) {
               parsedJson = null;
             }
-            if (res.ok && (parsedJson || rawText)) break;
+            if (res.ok && (parsedJson || rawText)) { preferredBase = base; break; }
           } catch (err) {
             clearTimeout(tmr);
           }
@@ -1977,40 +1995,75 @@
         return 'upcoming';
       }
 
-      async function ensureMatchesLoaded() {
-        if (state.matchesLoaded) return renderMatches();
-        state.matchesLoading = true;
-        renderMatches();
-        const [data, hotNowData] = await Promise.all([
-          fetchWithFallback('/mach'),
-          state.channelsByTopic['hot_now']
-            ? Promise.resolve(state.channelsByTopic['hot_now'])
-            : fetchWithFallback('/channels?topic=hot_now')
-        ]);
-        if (hotNowData && hotNowData.length) {
-          state.channelsByTopic['hot_now'] = hotNowData;
-        }
+      function applyMatchesData(list) {
         state.matchesLoading = false;
         state.matchesLoaded = true;
-        state.matches = (data && data.length) ? data : FALLBACK_MATCHES;
+        state.matches = (list && list.length) ? list : FALLBACK_MATCHES;
         const hasLive = state.matches.some(m => normalizeMatchStatus(m.status) === 'live');
         if (!hasLive && state.matchStatus === 'live') {
           state.matchStatus = 'upcoming';
           document.querySelectorAll('[data-mstatus]').forEach(b => b.classList.toggle('active', b.dataset.mstatus === 'upcoming'));
         }
-        checkImportantMatchNotification();
         if (state.page === 'matches') renderMatches();
+      }
+
+      async function ensureMatchesLoaded() {
+        if (state.matchesLoaded) return renderMatches();
+
+        // Instant cache-first render (0ms)
+        const cachedMatches = loadStore('yacine_cache_mach', null);
+        const cachedHot = loadStore('yacine_cache_hot_now', null);
+        if (Array.isArray(cachedHot) && cachedHot.length && !state.channelsByTopic['hot_now']) {
+          state.channelsByTopic['hot_now'] = cachedHot;
+        }
+        if (Array.isArray(cachedMatches) && cachedMatches.length) {
+          applyMatchesData(cachedMatches);
+        } else {
+          state.matchesLoading = true;
+          renderMatches();
+        }
+
+        // Fetch /mach immediately without waiting for hot_now
+        const machPromise = fetchWithFallback('/mach').then(data => {
+          if (data && data.length) saveStore('yacine_cache_mach', data);
+          applyMatchesData(data && data.length ? data : (cachedMatches || FALLBACK_MATCHES));
+        });
+
+        // Fetch hot_now in background solely for notification ranking
+        const hotPromise = state.channelsByTopic['hot_now']
+          ? Promise.resolve(state.channelsByTopic['hot_now'])
+          : fetchWithFallback('/channels?topic=hot_now').then(hotNowData => {
+              if (hotNowData && hotNowData.length) {
+                state.channelsByTopic['hot_now'] = hotNowData;
+                saveStore('yacine_cache_hot_now', hotNowData);
+              }
+            });
+
+        Promise.all([machPromise, hotPromise]).then(() => {
+          checkImportantMatchNotification();
+        });
       }
 
       async function ensureChannelsLoaded() {
         if (!state.topicsLoaded) {
-          const topics = await fetchWithFallback('/get-all-topics');
-          state.topics = (topics && topics.length) ? topics : FALLBACK_TOPICS;
-          state.topicsLoaded = true;
-          if (state.topics.length && state.activeTopic !== 'fav' && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
-            state.activeTopic = state.topics[0].id_topic;
+          const cachedTopics = loadStore('yacine_cache_topics', null);
+          if (Array.isArray(cachedTopics) && cachedTopics.length) {
+            state.topics = cachedTopics;
+            renderChannelCats();
           }
-          renderChannelCats();
+          // Fetch topics and active topic channels in parallel
+          const topicsReq = fetchWithFallback('/get-all-topics').then(topics => {
+            state.topics = (topics && topics.length) ? topics : (cachedTopics || FALLBACK_TOPICS);
+            if (topics && topics.length) saveStore('yacine_cache_topics', topics);
+            state.topicsLoaded = true;
+            if (state.topics.length && state.activeTopic !== 'fav' && !state.topics.some(tp => tp.id_topic === state.activeTopic)) {
+              state.activeTopic = state.topics[0].id_topic;
+            }
+            renderChannelCats();
+          });
+          const chReq = state.page === 'channels' ? loadChannelsForTopic(state.activeTopic) : Promise.resolve();
+          await Promise.all([topicsReq, chReq]);
+          return;
         }
         if (state.page === 'channels') {
           await loadChannelsForTopic(state.activeTopic);
@@ -2024,15 +2077,27 @@
 
         if (activeChannelCtrl) activeChannelCtrl.abort();
         activeChannelCtrl = new AbortController();
+        const signal = activeChannelCtrl.signal;
 
-        state.channelsLoading = true;
-        renderChannels();
-        const list = await fetchWithFallback(`/channels?topic=${encodeURIComponent(topicId)}`, activeChannelCtrl.signal);
-        if (activeChannelCtrl.signal.aborted) return;
+        const cacheKey = `yacine_cache_topic_${topicId}`;
+        const cached = loadStore(cacheKey, null);
+        if (Array.isArray(cached) && cached.length) {
+          state.channelsByTopic[topicId] = cached;
+          state.channelsLoading = false;
+          if (state.page === 'channels') renderChannels();
+        } else {
+          state.channelsLoading = true;
+          renderChannels();
+        }
+
+        const list = await fetchWithFallback(`/channels?topic=${encodeURIComponent(topicId)}`, signal);
+        if (signal.aborted) return;
 
         state.channelsLoading = false;
-        state.channelsByTopic[topicId] = list || (topicId === 'hot_now' ? FALLBACK_CHANNELS : []);
-        if (state.page === 'channels') renderChannels();
+        const finalData = (list && list.length) ? list : (cached || (topicId === 'hot_now' ? FALLBACK_CHANNELS : []));
+        state.channelsByTopic[topicId] = finalData;
+        if (list && list.length) saveStore(cacheKey, list);
+        if (state.page === 'channels' && state.activeTopic === topicId) renderChannels();
       }
 
       async function runChannelSearch(q) {
