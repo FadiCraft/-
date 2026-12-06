@@ -2422,6 +2422,21 @@
         }
       });
 
+
+      // التعامل مع زر الرجوع في أندرويد وريموت التلفاز
+      window.__handleAndroidBack = function () {
+        if (document.getElementById('streamResultModal').classList.contains('open')) {
+          closeStreamResponseModal();
+          return 'handled';
+        }
+        if (state.page !== 'matches') {
+          switchPage('matches');
+          return 'handled';
+        }
+        return 'exit';
+      };
+
+      
       // Init: Only load Matches on startup (Channels lazy-load when opened)
       applyTheme(state.theme);
       applyLanguage(state.lang);
