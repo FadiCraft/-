@@ -1125,6 +1125,112 @@
       font-weight: 800;
       color: #ffffff;
     }
+
+    /* Stream Response Message Modal */
+    .resp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(5, 5, 8, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .resp-modal.open {
+      display: flex;
+    }
+
+    .resp-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .resp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resp-head h3 {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .resp-servers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 36vh;
+    }
+
+    .resp-srv-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .resp-srv-url {
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      color: #fca5a5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    .resp-raw {
+      background: #09090c;
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      direction: ltr;
+      text-align: left;
+      overflow: auto;
+      max-height: 28vh;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .resp-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .resp-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--accent-mid);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .resp-btn.sec {
+      background: rgba(128, 128, 128, 0.2);
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body data-theme="amoled-black">
@@ -1339,6 +1445,21 @@
   <div id="streamLoadingOverlay" class="loading-blocker" role="alertdialog" aria-modal="true" aria-busy="true">
     <div class="spinner-ring"></div>
     <span class="loading-text" id="loadingText">جاري تجهيز البث...</span>
+  </div>
+
+  <div id="streamResultModal" class="resp-modal" role="dialog" aria-modal="true" aria-labelledby="respModalTitle">
+    <div class="resp-panel">
+      <div class="resp-head">
+        <h3 id="respModalTitle">رد الخادم</h3>
+        <button id="closeRespModalBtn" class="close-x-btn" data-focusable="true" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="respServersList" class="resp-servers"></div>
+      <pre id="respRawJson" class="resp-raw"></pre>
+      <div class="resp-actions">
+        <button id="copyRespBtn" class="resp-btn sec" data-focusable="true">نسخ الرد</button>
+        <button id="okRespBtn" class="resp-btn" data-focusable="true">إغلاق</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1623,41 +1744,87 @@
         return null;
       }
 
+      function parseNestedStreamData(dataUrlStr) {
+        if (!dataUrlStr) return null;
+        if (typeof dataUrlStr === 'object') return dataUrlStr;
+        try {
+          return JSON.parse(dataUrlStr);
+        } catch (e) {
+          return { url: String(dataUrlStr) };
+        }
+      }
+
+      function showStreamResponseModal(title, rawText, parsedJson, endpointUsed) {
+        document.getElementById('respModalTitle').textContent = title || 'رد الخادم';
+        const serversEl = document.getElementById('respServersList');
+        const rawEl = document.getElementById('respRawJson');
+
+        let serversHtml = '';
+        if (Array.isArray(parsedJson)) {
+          serversHtml = parsedJson.map((item, idx) => {
+            const srvName = item.name || (item.data && item.data.name) || `سيرفر ${idx + 1}`;
+            const inner = item.data ? parseNestedStreamData(item.data.url) : null;
+            const realUrl = (inner && inner.url) || (item.data && item.data.url) || '';
+            const msgAr = (item.message && (item.message.ar || item.message.en)) || '';
+            return `
+              <div class="resp-srv-item">
+                <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;">
+                  <span>${srvName}</span>
+                  <span style="color:var(--emerald);font-size:0.76rem;">${msgAr}</span>
+                </div>
+                <div class="resp-srv-url">${realUrl || '—'}</div>
+              </div>
+            `;
+          }).join('');
+        }
+        serversEl.innerHTML = serversHtml;
+        serversEl.style.display = serversHtml ? 'flex' : 'none';
+
+        rawEl.textContent = parsedJson
+          ? JSON.stringify(parsedJson, null, 2)
+          : (rawText || `تعذر الاتصال بـ: ${endpointUsed}`);
+
+        document.getElementById('streamResultModal').classList.add('open');
+        setTimeout(() => document.getElementById('okRespBtn').focus(), 40);
+      }
+
+      function closeStreamResponseModal() {
+        document.getElementById('streamResultModal').classList.remove('open');
+      }
+
       let streamBusy = false;
       async function openLiveStream(idLive, title) {
         if (streamBusy || !idLive) return;
         streamBusy = true;
         const overlay = document.getElementById('streamLoadingOverlay');
         overlay.classList.add('open');
-        let streamUrl = '';
+        let rawText = '';
+        let parsedJson = null;
+        let lastEndpoint = `${API_BASES[0]}/stream?id_live=${encodeURIComponent(idLive)}`;
+
         for (const base of API_BASES) {
+          const endpoint = `${base}/stream?id_live=${encodeURIComponent(idLive)}`;
+          lastEndpoint = endpoint;
           const ctrl = new AbortController();
-          const tmr = setTimeout(() => ctrl.abort(), 7500);
+          const tmr = setTimeout(() => ctrl.abort(), 8000);
           try {
-            const res = await fetch(`${base}/stream?id_live=${encodeURIComponent(idLive)}`, { signal: ctrl.signal });
+            const res = await fetch(endpoint, { signal: ctrl.signal });
             clearTimeout(tmr);
-            if (!res.ok) continue;
-            const data = await res.json();
-            if (typeof data === 'string' && data.startsWith('http')) {
-              streamUrl = data;
-              break;
+            rawText = await res.text();
+            try {
+              parsedJson = JSON.parse(rawText);
+            } catch (e) {
+              parsedJson = null;
             }
-            const obj = Array.isArray(data) ? data[0] : data;
-            if (obj && (obj.url || obj.stream || obj.stream_url || obj.link)) {
-              streamUrl = obj.url || obj.stream || obj.stream_url || obj.link;
-              break;
-            }
+            if (res.ok && (parsedJson || rawText)) break;
           } catch (err) {
             clearTimeout(tmr);
           }
         }
+
         overlay.classList.remove('open');
         streamBusy = false;
-        if (streamUrl) {
-          window.location.href = `player.html?url=${encodeURIComponent(streamUrl)}&title=${encodeURIComponent(title || '')}`;
-        } else {
-          showToast('تعذر جلب رابط البث حالياً');
-        }
+        showStreamResponseModal(title, rawText, parsedJson, lastEndpoint);
       }
 
       function normalizeMatchStatus(rawStatus) {
@@ -2004,7 +2171,7 @@
           const id = chCube.dataset.openChannel;
           const list = state.searchResults || (state.activeTopic === 'fav' ? state.favorites : (state.channelsByTopic[state.activeTopic] || []));
           const ch = list.find(c => c.id_live === id);
-          if (ch) openLiveStream(ch.id_live, ch.name);
+          if (id) openLiveStream(id, ch ? ch.name : '');
         }
       });
 
@@ -2028,6 +2195,25 @@
       });
 
       // Settings Actions
+      document.getElementById('closeRespModalBtn').addEventListener('click', closeStreamResponseModal);
+      document.getElementById('okRespBtn').addEventListener('click', closeStreamResponseModal);
+      document.getElementById('streamResultModal').addEventListener('click', (e) => {
+        if (e.target.id === 'streamResultModal') closeStreamResponseModal();
+      });
+      document.getElementById('copyRespBtn').addEventListener('click', () => {
+        const txt = document.getElementById('respRawJson').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الرد')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('تم نسخ الرد'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+
       document.getElementById('closeSettingsBtn').addEventListener('click', () => {
         switchPage(state.prevPage || 'matches');
       });
@@ -2200,9 +2386,14 @@
           }
           e.preventDefault();
           moveFocusSpatial(e.key);
-        } else if ((e.key === 'Escape' || (e.key === 'Backspace' && !isTyping)) && state.page === 'settings') {
-          e.preventDefault();
-          switchPage(state.prevPage || 'matches');
+        } else if (e.key === 'Escape' || (e.key === 'Backspace' && !isTyping)) {
+          if (document.getElementById('streamResultModal').classList.contains('open')) {
+            e.preventDefault();
+            closeStreamResponseModal();
+          } else if (state.page === 'settings') {
+            e.preventDefault();
+            switchPage(state.prevPage || 'matches');
+          }
         }
       });
 
