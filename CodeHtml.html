@@ -6,7 +6,6 @@
   <title>ياسين تيفي بلس | Yacine TV PLUS</title>
   <link rel="dns-prefetch" href="https://pc.ytvplus.buzz" />
   <link rel="preconnect" href="https://pc.ytvplus.buzz" crossorigin />
-  <link rel="dns-prefetch" href="https://ytv-42qp.onrender.com" />
   <link rel="dns-prefetch" href="http://logo.twoapistack.work" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1614,8 +1613,7 @@
       'use strict';
 
       const API_BASES = [
-        'https://pc.ytvplus.buzz/ytvplus',
-        'https://ytv-42qp.onrender.com/ytvplus'
+        'https://pc.ytvplus.buzz/ytvplus'
       ];
 
       const FALLBACK_MATCHES = [
@@ -1868,6 +1866,12 @@
       }
 
       let preferredBase = API_BASES[0];
+      function buildApiUrl(base, endpoint) {
+        const cleanBase = String(base || '').replace(/\/+$/, '');
+        const cleanEndpoint = String(endpoint || '').startsWith('/') ? endpoint : `/${endpoint}`;
+        return `${cleanBase}${cleanEndpoint}`;
+      }
+
       function getOrderedBases() {
         return preferredBase === API_BASES[0] ? API_BASES : [preferredBase, ...API_BASES.filter(b => b !== preferredBase)];
       }
@@ -1876,11 +1880,12 @@
         for (const base of getOrderedBases()) {
           if (externalSignal && externalSignal.aborted) return null;
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 4000);
+          const timer = setTimeout(() => controller.abort(), 8000);
           const onAbort = () => controller.abort();
           if (externalSignal) externalSignal.addEventListener('abort', onAbort, { once: true });
           try {
-            const res = await fetch(`${base}${endpoint}`, { signal: controller.signal });
+            const url = buildApiUrl(base, endpoint);
+            const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
             clearTimeout(timer);
             if (!res.ok) continue;
             const data = await res.json();
@@ -1949,29 +1954,37 @@
 
       let streamBusy = false;
       async function openLiveStream(idLive, title) {
-        if (streamBusy || !idLive) return;
+        const cleanId = String(idLive || '').trim();
+        if (streamBusy || !cleanId) return;
         streamBusy = true;
         const overlay = document.getElementById('streamLoadingOverlay');
         overlay.classList.add('open');
         let rawText = '';
         let parsedJson = null;
-        let lastEndpoint = `${API_BASES[0]}/stream?id_live=${encodeURIComponent(idLive)}`;
 
+        const streamPath = `/stream?id_live=${encodeURIComponent(cleanId)}`;
         for (const base of getOrderedBases()) {
-          const endpoint = `${base}/stream?id_live=${encodeURIComponent(idLive)}`;
-          lastEndpoint = endpoint;
+          const endpoint = buildApiUrl(base, streamPath);
           const ctrl = new AbortController();
-          const tmr = setTimeout(() => ctrl.abort(), 5500);
+          const tmr = setTimeout(() => ctrl.abort(), 10000);
           try {
-            const res = await fetch(endpoint, { signal: ctrl.signal });
+            const res = await fetch(endpoint, { signal: ctrl.signal, cache: 'no-store' });
             clearTimeout(tmr);
-            rawText = await res.text();
+            if (!res.ok) continue;
+            const text = await res.text();
+            let parsed = null;
             try {
-              parsedJson = JSON.parse(rawText);
+              parsed = JSON.parse(text);
             } catch (e) {
-              parsedJson = null;
+              parsed = null;
             }
-            if (res.ok && (parsedJson || rawText)) { preferredBase = base; break; }
+            const isHtmlError = text.trim().startsWith('<');
+            if (parsed !== null || (text.trim() && !isHtmlError)) {
+              rawText = text;
+              parsedJson = parsed;
+              preferredBase = base;
+              break;
+            }
           } catch (err) {
             clearTimeout(tmr);
           }
